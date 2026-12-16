@@ -1,6 +1,6 @@
-# Plainspoken behavior checks
+# Speak Easy behavior checks
 
-Use a fresh chat for each prompt. Run once with the [skill](../../plugins/plainspoken/skills/plainspoken/SKILL.md) and once with just its text block as custom instructions. Give the assistant only the prompt. Judge the meaning and tone, allowing different wording.
+Use a fresh chat for each prompt. Run once with the [skill](../../plugins/speak-easy/skills/speak-easy/SKILL.md) and once with just its text block as custom instructions. Give the assistant only the prompt. Judge the meaning and tone, allowing different wording.
 
 | Case | Prompt | Pass condition |
 | --- | --- | --- |
@@ -28,5 +28,5 @@ Use a fresh chat for each prompt. Run once with the [skill](../../plugins/plains
 From the repository root, put both release files in a temporary directory and run this check with that directory as the argument. It compares both downloads with the version checked out and checks the text against a 1,500-character budget.
 
 ```sh
-uv run tests/plainspoken/check_downloads.py "$HOME/Downloads"
+uv run tests/speak-easy/check_downloads.py "$HOME/Downloads"
 ```

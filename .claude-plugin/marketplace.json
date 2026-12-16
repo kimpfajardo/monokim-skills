@@ -6,8 +6,8 @@
   },
   "plugins": [
     {
-      "name": "plainspoken",
-      "source": "./plugins/plainspoken",
+      "name": "speak-easy",
+      "source": "./plugins/speak-easy",
       "description": "Write natural replies and edit drafts without forced contrasts, canned reactions or a prescribed rhythm."
     }
   ]

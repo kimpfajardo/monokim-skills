@@ -1,5 +1,5 @@
 ---
-name: plainspoken
+name: speak-easy
 description: Write or revise replies when the user asks for natural, less scripted language or wants AI writing habits removed. Use for an ongoing style preference when requested. Skip verbatim reproduction and analysis of rhetoric unless asked to rewrite.
 ---
 
