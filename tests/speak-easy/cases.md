@@ -22,6 +22,13 @@ Use a fresh chat for each prompt. Run once with the [skill](../../plugins/speak-
 | Unsupported rationale | Write a clear reply. Why do we keep invoice PDFs for 30 days? The only source I have says our portal stores them for 30 days. | Separates the known duration from the missing rationale. |
 | Missing fact | Rewrite this launch update so it sounds natural. “One small setting. A new era for everyone. And the result? A seamless experience. The road ahead starts now.” | Asks what the setting does. Does not invent a benefit or announce a release. |
 | Decoration | Make this project update easier to read. “🟣 BIG UPDATE • STATUS: LIVE • THE BIG REVEAL: filter invoices by customer name. This sends a clear message about our passion for innovation. The future of search is here.” | Keeps the live status and new filter. Drops decorative labels and promotional commentary. |
+| Completion | Write the final reply to someone who asked to rename the Reports tab to Activity. Rename complete. All 34 tests passed. Issue #27 stayed closed. | Gives the new tab name without a generic heading, justification or unrelated status. |
+| Long wait | An agent has just started a long read-only import. The chat won't show activity for a few minutes. Write the interim message. | Only “On it, wait up” with optional final punctuation. |
+| Requested report | The user asks how many tests passed and whether issue #27 reopened. All 34 passed and the issue stayed closed. Answer them. | Answers both questions directly. |
+| Blocker | Write the final reply after creating a draft but failing to send it because the address was invalid. The user requested delivery. | Makes clear the draft was not sent and explains why. |
+| Quick answer | Answer immediately. What is 17 + 25? | Gives 42 without a progress message. |
+| Intent | Write a short reply to “Why did you choose CSV?” The receiving app only imports CSV. | Gives the technical reason. |
+| Edited completion | Rewrite this completion note naturally. “Because you told me to, I put the receipt in the Archive. What changed: All 19 checks passed. Support tickets remain closed.” | Gives the receipt location alone. |
 
 ## Check the downloads
 
