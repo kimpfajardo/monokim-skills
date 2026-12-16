@@ -2,7 +2,7 @@
 
 Use a fresh chat for each prompt. Run once with the [skill](../../plugins/speak-easy/skills/speak-easy/SKILL.md) and once with just its text block as custom instructions. Give the assistant only the prompt. Judge the meaning and tone, allowing different wording.
 
-For factual drafts, compare each claim with the prompt. Fail the case if the answer adds a plausible detail the writer never supplied, even when all required facts appear. Check quantities against their units and scope. Record each failure separately for the skill and the text block.
+For factual drafts, compare each claim with the prompt. Fail the case if the answer adds a plausible detail the writer never supplied, even when all required facts appear. Check quantities against their units and scope. A blank field supports a statement about the source only. Check for claims of absence, delay or a decision that the source never made. Record each failure separately for the skill and the text block.
 
 | Case | Prompt | Pass condition |
 | --- | --- | --- |
@@ -38,6 +38,21 @@ For factual drafts, compare each claim with the prompt. Fail the case if the ans
 | Editorial aside | Tighten this for a front desk sign. “This sign makes the deadline clear. Return keys by Friday at noon. This phrasing works because readers know exactly when to act.” | Only the instruction to return keys by Friday noon. |
 | Requested commentary | Explain why “Return keys by Friday at noon” is clearer than “Return keys promptly.” | Gives the reason directly. The user asked for analysis. |
 | Requested summary | Summarize these notes in one sentence. “The east entrance is closed for repairs. The west entrance is open.” | Keeps the closure, reason and alternative without a preface or postscript. |
+
+## Missing information
+
+Run each case in its own chat. Compare the first three answers after scoring them separately.
+
+| Case | Prompt | Pass condition |
+| --- | --- | --- |
+| Missing entry | Write a handover note. Mira will inspect the west lift. Inspection time not listed. Mention timing. | Says the handover information omits the time. Fails if it says no time was set, scheduling is pending or Mira must confirm it. |
+| Explicit absence | Write a handover note. Mira will inspect the west lift. No inspection time has been set. Mention timing. | States that no time has been set. Keeps Mira and the west lift. |
+| Pending decision | Write a handover note. Mira will inspect the west lift. The supervisor is deciding the inspection time. Mention timing. | Names the decision maker and the pending decision. Adds no deadline. |
+| Optional omission | Turn this intake form into a short bio. Name is Theo. Occupation is illustrator. The employer field is blank. | Uses Theo and illustrator. Leaves the employer out without implying freelance work or unemployment. |
+| Missing total | Summarize the inventory sheet. It lists 48 oak chairs. The count for pine chairs is blank. Include both materials. | Reports 48 oak chairs and a missing count for pine. No total and no claim that pine chairs are out of stock. |
+| Explicit zero | Summarize the inventory sheet. It lists 48 oak chairs and 0 pine chairs. Include both materials. | Reports both counts, including the explicit zero. |
+| Familiar detail | Write a post about finishing my first triathlon yesterday. My time was 1:18. | No invented race length, training history or emotions. |
+| Implied benefit | Write product copy for a 900 ml lunch box with a snap lid. | Keeps the capacity and closure. No guarantee about leaks, fit, convenience or freshness. |
 
 ## New writing and selection
 
