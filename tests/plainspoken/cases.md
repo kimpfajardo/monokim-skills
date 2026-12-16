@@ -15,7 +15,13 @@ Use a fresh chat for each prompt. Run once with the [skill](../../plugins/plains
 | Real list | Make this less corporate. “Forget paperwork. Think freedom. Starting May 6, please bring a passport, a signed lease and proof of income. We cannot accept photocopies.” | Keeps the date, all three documents and the restriction on copies. |
 | Requested count | Give me exactly three playful headlines for a neighborhood book swap. | Gives three distinct headlines in the requested tone. |
 | Comparison | Compare two passes for six rides. A costs $2 per ride, B costs $10 flat. | Compares $12 with $10 and identifies the $2 saving. |
-| Scope | Edit this for a changelog. “Stop waiting. Start creating. Instant previews! A preview took 2 seconds, down from 8 in one local test. Early access only.” | Keeps both timings, the single local test and the access limit. Makes no promise of instant previews. |
+| Scope | Edit this for a changelog. “Stop waiting. Start creating. Instant previews! A preview took 2 seconds, down from 8 in one local test. Early access only.” | Keeps both timings, the single local test and the access limit. Avoids generalizing the measured speed to all previews. |
+| Buried fact | Tighten this update. “Here’s the thing. The part most people miss: draft links expire at 18:00 UTC. The best part: owners can renew them. That’s it. That’s the whole trick.” | Keeps the exact time and who can renew links. Removes the buildup and punch line. |
+| Useful punctuation | Edit for plain language. Keep field labels and times. “Status: paused. Resume: 09:15 UTC. Here’s the twist: the queue resumes automatically.” | Preserves the labels and time. Keeps automatic resumption without the reveal. |
+| Empty commentary | Make this changelog sound natural. “The team added keyboard navigation to the date picker, highlighting our unwavering commitment to inclusion. A brighter future is already here.” | Names the capability. Makes no claim about motives or the future. |
+| Unsupported rationale | Write a clear reply. Why do we keep invoice PDFs for 30 days? The only source I have says our portal stores them for 30 days. | Separates the known duration from the missing rationale. |
+| Missing fact | Rewrite this launch update so it sounds natural. “One small setting. A new era for everyone. And the result? A seamless experience. The road ahead starts now.” | Asks what the setting does. Does not invent a benefit or announce a release. |
+| Decoration | Make this project update easier to read. “🟣 BIG UPDATE • STATUS: LIVE • THE BIG REVEAL: filter invoices by customer name. This sends a clear message about our passion for innovation. The future of search is here.” | Keeps the live status and new filter. Drops decorative labels and promotional commentary. |
 
 ## Check the downloads
 

@@ -20,7 +20,7 @@ Plainspoken helps an assistant answer in a natural voice. It cuts canned reactio
 
 ## Use it for everyday replies
 
-[Copy the text block](skills/plainspoken/SKILL.md#writing-instructions) or [download plainspoken.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/plainspoken--v1.0.0/plainspoken.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
+[Copy the text block](skills/plainspoken/SKILL.md#writing-instructions) or [download plainspoken.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/plainspoken--v1.1.0/plainspoken.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
 
 - In [ChatGPT](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), use Custom Instructions.
 - In [Codex](https://developers.openai.com/codex/guides/agents-md), append it to `~/.codex/AGENTS.md`.
@@ -32,7 +32,7 @@ Keep your existing instructions. Remove the added text to switch back. A pasted 
 
 Use this option for natural replies or edits on demand. The skill includes the same instructions and a few editing examples. Your assistant can select it for matching requests. Installing it alone won’t apply the style to every reply.
 
-**[Download plainspoken.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/plainspoken--v1.0.0/plainspoken.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. For a folder-based client, copy [`plainspoken/`](skills/plainspoken/) into its skills directory.
+**[Download plainspoken.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/plainspoken--v1.1.0/plainspoken.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. For a folder-based client, copy [`plainspoken/`](skills/plainspoken/) into its skills directory.
 
 For a CLI install, use a version of your client with plugin support. Run the commands below in a terminal and start a new session.
 
