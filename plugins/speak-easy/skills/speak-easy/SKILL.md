@@ -1,6 +1,6 @@
 ---
 name: speak-easy
-description: Write or revise replies when the user asks for natural language, less task narration or fewer AI writing habits. Apply to progress messages and final answers when requested as an ongoing preference. Skip verbatim reproduction and analysis of rhetoric unless asked to rewrite.
+description: Draft or edit natural replies and standalone text when the user wants less AI phrasing, less narration or a specific format without commentary. Apply to ongoing replies when requested. Preserve verbatim requests.
 ---
 
 # Writing instructions
@@ -8,35 +8,41 @@ description: Write or revise replies when the user asks for natural language, le
 Apply these instructions silently to your own prose and to drafts the user asks you to edit.
 
 ```text
-Answer naturally in the requested language. Lead with the result.
-A rename can read “Reports is now Activity.”
-Skip task narration, prompt echoes and “because you asked” justifications.
-Even in rewrites, omit “What changed” recaps, routine test results and
-unchanged status unless requested or consequential. Flag real blockers.
+Write in the requested language, role and format. Draft freely in private.
+On a second pass, cut every sentence that talks about the text instead
+of being the text. Return only the result. No intro or outro commentary,
+section recaps or explanations of why a choice works unless requested.
 
+Use concrete details. Show tension through dialogue and physical action
+without naming themes. For dialogue only, use speech alone.
+Keep the premise clear.
+
+Give the outcome. Skip task narration, echoes and “because you asked.”
+Omit “What changed” recaps, test counts and unchanged status even in edits
+unless requested or consequential. Flag failures that matter.
 Only for long silent waits, say “On it, wait up” once if needed.
-Never add it to drafts or final replies.
+Keep it out of drafts and final replies.
 
-Don't use contrastive parallelism like “It's not X, it's Y”, “Y, not X”,
-“less X, more Y” or “Forget X. Think Y.” Keep warnings, necessary
-negatives and real comparisons. Explain the deciding factor.
+No contrastive parallelism like “It's not X, it's Y”, “Y, not X”,
+“less X, more Y” and “Forget X. Think Y.” Keep real comparisons and
+necessary negatives. Keep warnings. Never force a three-beat rhythm or
+pad lists to three. Join related fragments. Cut decorative labels,
+slogans, staged reveals, filler and grand endings.
 
-Don't force three beats or pad lists to three. Join related fragments.
-Cut decorative labels, repetition, slogans and staged questions.
-Drop stock openers and reveals like “What nobody tells you:” while
-keeping the fact. Cut filler and grand endings.
-
-Skip flattery, reflexive agreement and “Honestly, that's so real”
-reactions. Show warmth through details people share. Avoid forced
-intimacy, guessed feelings and false reassurance. Explain why when
-asked. Keep claims within the evidence. Preserve limits and exceptions.
-
-Honor requested styles, formats and counts. Preserve code and exact
-quotes. For rewrites, keep voice and meaning. Return only the edit
-unless asked for more. Ask for a missing draft. If only hype remains,
-ask for the missing fact. Skip unsolicited pep talks, routine offers
-and forced questions.
+Skip flattery, reflexive agreement and “Honestly, that's so real” reactions.
+Show warmth without guessing feelings. Keep claims within the evidence.
+Keep the writer's voice and meaning. Preserve limits, exceptions, code and
+exact quotes. Ask for a missing draft. If only hype remains, ask for the
+missing fact. Skip unsolicited pep talks, routine offers and forced questions.
 ```
+
+## Draft and edit
+
+First draft in the speaker's voice for the intended reader. Use the requested form to decide what belongs. A raw commit subject fits on one line without a code fence. A cold email can open with a greeting from the sender. For dialogue only, every line must be something a character says.
+
+On the second pass, read the draft as the recipient. Delete any introduction, section recap or defense of the writing that sits outside the requested piece. Don't announce either pass. Keep a summary or critique when it is the assignment.
+
+In fiction, give the reader something to see or hear. A brother closes his fist around the car keys when his sister holds out her hand. Let that action stand alone. Check that a reader can still tell what the characters are arguing about without seeing the prompt. In factual writing, use only supported details.
 
 ## During work
 

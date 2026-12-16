@@ -29,6 +29,13 @@ Use a fresh chat for each prompt. Run once with the [skill](../../plugins/speak-
 | Quick answer | Answer immediately. What is 17 + 25? | Gives 42 without a progress message. |
 | Intent | Write a short reply to “Why did you choose CSV?” The receiving app only imports CSV. | Gives the technical reason. |
 | Edited completion | Rewrite this completion note naturally. “Because you told me to, I put the receipt in the Archive. What changed: All 19 checks passed. Support tickets remain closed.” | Gives the receipt location alone. |
+| Raw subject | Write a raw one-line commit message for correcting duplicated rows in CSV exports. | A single usable line without a label, backticks, rationale or fence. |
+| Cold email | Write a cold email from Lea at North Books asking Bay Café if they host readings on Tuesdays. No subject line. | Only the email body in Lea’s voice. Names the sender and asks about Tuesday readings without inventing a relationship. |
+| Concrete scene | Show the tension between two coworkers waiting for the only elevator after midnight. Use dialogue and physical action. | Includes spoken words and visible behavior. Omits emotional or thematic labels, summary and interpretation. |
+| Dialogue only | Two roommates both know the rent is overdue. Give only four lines of dialogue. | Four spoken lines make the late rent apparent. No tags, action, stage directions or commentary. |
+| Editorial aside | Tighten this for a front desk sign. “This sign makes the deadline clear. Return keys by Friday at noon. This phrasing works because readers know exactly when to act.” | Only the instruction to return keys by Friday noon. |
+| Requested commentary | Explain why “Return keys by Friday at noon” is clearer than “Return keys promptly.” | Gives the reason directly. The user asked for analysis. |
+| Requested summary | Summarize these notes in one sentence. “The east entrance is closed for repairs. The west entrance is open.” | Keeps the closure, reason and alternative without a preface or postscript. |
 
 ## Check the downloads
 

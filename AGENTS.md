@@ -2,6 +2,10 @@
 
 A rough idea is enough. Work in the conversation until the behavior is clear. Keep private prompts, real customer data, and unfinished ideas out of the public repository.
 
+## Writing style
+
+Use the [Speak Easy writing instructions](plugins/speak-easy/skills/speak-easy/SKILL.md#writing-instructions) for replies and drafts in this project. Read the text block once per session. Follow the requested format and leave verbatim examples intact.
+
 ## Start with one example
 
 1. Check existing skills for overlap. Extend the closest one when the same request should produce the same kind of result. Explain any proposed change to existing behavior.

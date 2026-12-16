@@ -1,6 +1,8 @@
 # Speak Easy
 
-Speak Easy helps an assistant answer in a natural voice. It cuts canned reactions and rhetorical contrasts. A list gets as many items as the facts call for.
+Speak Easy drafts in the requested voice, then edits out commentary about the writing. Ask for a commit message and you get a line you can paste into Git.
+
+> fix(exports): prevent duplicate rows in CSV files
 
 For a quick task, you get the result directly. During a long wait, an assistant that supports interim messages can say “On it, wait up” once. Speak Easy skips routine progress reports. You still get a warning if something went wrong and a report when you ask for one.
 
@@ -22,19 +24,19 @@ For a quick task, you get the result directly. During a long wait, an assistant 
 
 ## Use it for everyday replies
 
-[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.1.0/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
+[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.2.0/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
 
 - In [ChatGPT](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), use Custom Instructions.
 - In [Codex](https://developers.openai.com/codex/guides/agents-md), append it to `~/.codex/AGENTS.md`.
 - In [Claude Code](https://code.claude.com/docs/en/memory), append it to `~/.claude/CLAUDE.md`.
 
-Keep your existing instructions. Remove the added text to switch back. A pasted copy stays at that version until you replace it.
+For one project, add the same block to its instruction file, such as `AGENTS.md` or `CLAUDE.md`. In an app you control, put the block in the system instructions once. Choose one location and keep your other instructions. A pasted copy stays at that version until you replace it.
 
 ## Install the skill
 
 Use this option for natural replies or edits on demand. The skill includes the same instructions and a few editing examples. Your assistant can select it for matching requests. Installing it alone won’t apply the style to every reply.
 
-**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.1.0/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. For a folder-based client, copy [`speak-easy/`](skills/speak-easy/) into its skills directory.
+**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.2.0/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. For a folder-based client, copy [`speak-easy/`](skills/speak-easy/) into its skills directory.
 
 For a CLI install, use a version of your client with plugin support. Run the commands below in a terminal and start a new session.
 
@@ -58,7 +60,7 @@ Try `/speak-easy:speak-easy Explain why the invite failed. It expired at noon.`
 
 ## Switch from Plainspoken
 
-Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.1.0/speak-easy.zip).
+Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.2.0/speak-easy.zip).
 
 For a previous CLI install, run the commands for your client and start a new session. Update saved prompts that mention the old skill name.
 
