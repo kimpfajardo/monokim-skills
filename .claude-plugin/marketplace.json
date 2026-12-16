@@ -1,0 +1,8 @@
+{
+  "name": "monokim-skills",
+  "description": "Individually installable agent skills by monokim.",
+  "owner": {
+    "name": "monokim"
+  },
+  "plugins": []
+}
