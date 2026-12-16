@@ -2,11 +2,11 @@
 
 A collection of [Agent Skills](https://agentskills.io/specification) for Codex, Claude Code, and other compatible tools. Each skill ships as its own plugin so you can install and update it independently.
 
-## [Speak Easy](plugins/speak-easy/) 2.2.0
+## [Speak Easy](plugins/speak-easy/) 2.3.0
 
 Get natural replies without canned agreement, forced contrasts or lists padded to three. A release note can be as short as “You can now reopen the last tab you closed.”
 
-**[Copy the instructions](plugins/speak-easy/skills/speak-easy/SKILL.md#writing-instructions)** for everyday replies or **[download the skill ZIP](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.2.0/speak-easy.zip)** for a client that accepts Agent Skills archives. See [setup and examples](plugins/speak-easy/) for other options.
+**[Copy the instructions](plugins/speak-easy/skills/speak-easy/SKILL.md#writing-instructions)** for everyday replies or **[download the skill ZIP](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.3.0/speak-easy.zip)** for a client that accepts Agent Skills archives. See [setup and examples](plugins/speak-easy/) for other options.
 
 ### Install from GitHub
 

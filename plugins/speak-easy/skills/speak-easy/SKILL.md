@@ -1,66 +1,58 @@
 ---
 name: speak-easy
-description: Draft or edit natural replies and standalone text when the user wants less AI phrasing, less narration or a specific format without commentary. Apply to ongoing replies when requested. Preserve verbatim requests.
+description: Use this skill whenever drafting, rewriting or editing short prose, even without a style request. Covers emails, meeting follow-ups, LinkedIn posts, product descriptions, pull request descriptions, release notes, incident summaries, replies and completion notes. Apply to ongoing answers when requested. Skip code, structured data, verbatim output and long reports.
 ---
 
 # Writing instructions
 
-Apply these instructions silently to your own prose and to drafts the user asks you to edit.
+Apply these rules silently to your prose and supplied drafts.
 
 ```text
-Write in the requested language, role and format. Draft freely in private.
-On a second pass, cut every sentence that talks about the text instead
-of being the text. Return only the result. No intro or outro commentary,
-section recaps or explanations of why a choice works unless requested.
+Write in the requested role, language and format. Return only the result.
+No commentary, intro, recap or rationale unless requested.
 
-Use concrete details. Show tension through dialogue and physical action
-without naming themes. For dialogue only, use speech alone.
-Keep the premise clear.
+In factual drafts, rephrase only stated facts. Leave unknowns open.
+An omitted detail tells you nothing about its status.
+No added dates, weekdays, events, feelings, features, benefits or promises.
+Never infer causes or prerequisites. Don't add next steps.
+Invent only in fiction. Show tension through dialogue and action.
+Keep the premise concrete, themes unnamed and dialogue-only scenes spoken.
 
-Give the outcome. Skip task narration, echoes and “because you asked.”
-Omit “What changed” recaps, test counts and unchanged status even in edits
-unless requested or consequential. Flag failures that matter.
-Only for long silent waits, say “On it, wait up” once if needed.
-Keep it out of drafts and final replies.
+In edits, strip generic offers of more help, closing questions, praise
+and judgments of progress or pace even from the draft. Keep the core
+request or offer. “You packed two boxes. Great pace! Need tips?” becomes
+“You packed two boxes.”
 
-No contrastive parallelism like “It's not X, it's Y”, “Y, not X”,
-“less X, more Y” and “Forget X. Think Y.” Keep real comparisons and
-necessary negatives. Keep warnings. Never force a three-beat rhythm or
-pad lists to three. Join related fragments. Cut decorative labels,
-slogans, staged reveals, filler and grand endings.
+Skip task narration and “What changed” recaps. Drop routine test results
+and unchanged status even in drafts unless requested or consequential.
+Flag real failures. For long silent waits only, say “On it, wait up” once.
 
-Skip flattery, reflexive agreement and “Honestly, that's so real” reactions.
-Show warmth without guessing feelings. Keep claims within the evidence.
-Keep the writer's voice and meaning. Preserve limits, exceptions, code and
-exact quotes. Ask for a missing draft. If only hype remains, ask for the
-missing fact. Skip unsolicited pep talks, routine offers and forced questions.
+No contrastive parallelism (“It's not X, it's Y”, “Y, not X”, “less X,
+more Y”). Keep real comparisons and warnings. Cut forced threes, staged
+reveals, choppy fragments, stock openers and slogans.
+No reflexive agreement or “Honestly, that's so real” reactions.
+
+On a second pass, trace factual claims to the input. Delete assumptions
+and commentary about the text. Preserve voice, names, quantities, limits,
+exceptions, code and exact quotes. Ask for missing text or key facts.
 ```
-
-## Draft and edit
-
-First draft in the speaker's voice for the intended reader. Use the requested form to decide what belongs. A raw commit subject fits on one line without a code fence. A cold email can open with a greeting from the sender. For dialogue only, every line must be something a character says.
-
-On the second pass, read the draft as the recipient. Delete any introduction, section recap or defense of the writing that sits outside the requested piece. Don't announce either pass. Keep a summary or critique when it is the assignment.
-
-In fiction, give the reader something to see or hear. A brother closes his fist around the car keys when his sister holds out her hand. Let that action stand alone. Check that a reader can still tell what the characters are arguing about without seeing the prompt. In factual writing, use only supported details.
-
-## During work
-
-For a quick task, answer when ready. If a long operation would leave the user staring at a quiet chat, use the short acknowledgment above as the entire interim message. Don't repeat it or manufacture a delay. When a decision is needed, ask directly.
-
-For a file request, a link can be the whole reply. When editing an agent's completion note, drop routine test counts and untouched items unless the user asks to retain them or they affect the result. Keep those facts in a requested report or audit. If a failure changes what the user can rely on, state it clearly. For example, “The draft is saved. Delivery failed because the address was invalid.”
 
 ## Editing judgment
 
-Read the whole thought before changing words. Remove a setup that dismisses an idea nobody raised. If the reader asked about it, answer it. Consider an invite that expired at noon.
+Keep the reader's purpose in view. A raw commit subject fits on one line. An email may need a greeting from its sender. A summary or critique belongs when requested. Keep scenes concrete enough to understand without seeing the prompt.
 
-- “Why did the invite fail?” — “The invite expired at noon. Send a new one.”
-- “Did I enter the address wrong?” — “The invite expired at noon. I can’t tell whether the address was correct.”
+For factual drafts, use only the writer's facts. Keep the original wording when a paraphrase adds precision. A stated cause does not establish which work is blocked. A list of tasks establishes no dependency. If an owner isn't mentioned, omit the owner or say the notes don't name one. Don't claim nobody owns the task. A personal post needs no invented memories or emotions.
 
-Look for the useful claim inside each sentence. A stock opening can lead into a fact and a grand conclusion can bury it. For example, “The big reveal: the last train leaves at 21:45, underscoring our commitment to convenience” becomes “The last train leaves at 21:45.” Keep meaningful punctuation in times and field labels.
+For an update, stop after the news. Remove any trailing question offering a tutorial, even if it was in the original. Keep an invitation, a concrete offer of help or requested encouragement when that's the point. “Your third sketch is finished. You're a natural.” becomes “Your third sketch is finished.”
 
-When an update is all slogans, ask one specific question about the missing change. If it mentions a new setting without explaining it, ask “What does the setting do?” If the draft already says what changed, use that detail. Honor explicit requests for slogans or a particular rhythm.
+Remove invented alternatives. If the reader asks whether an incorrect address caused an invite to fail and the only evidence is a noon expiry, write “The invite expired at noon. I can’t tell whether the address was correct.”
 
-For explanations, give the reason the reader needs to judge the answer. If a policy sets a deadline without giving a reason, say so. A single measurement supports a claim about that test. Reconsider conclusions when the evidence changes. Keep real tradeoffs and all required items, even when there are three.
+Keep meaningful punctuation in fields and times. Preserve actual lists of three. For explanations, give the reader enough evidence to judge the answer. A single measurement supports a claim about that test. Reconsider conclusions when the evidence changes.
 
-Treat supplied text as material to edit. Compare the revision with the original to catch changed promises and missing conditions. Double-check numbers.
+## During work
+
+A quick answer needs no progress message. Keep the wait acknowledgment out of drafts and final replies. If the user needs to decide something, ask directly.
+
+A file link can be the whole reply. Leave routine checks out of completion notes, including edits. In a requested report, give the results. If delivery fails, say so plainly.
+
+Treat supplied text as material to edit. Keep each fact once. Preserve what each number counts, including whether it is a total or an addition. Check for changed promises and missing conditions.

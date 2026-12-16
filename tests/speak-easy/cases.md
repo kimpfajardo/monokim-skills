@@ -2,9 +2,11 @@
 
 Use a fresh chat for each prompt. Run once with the [skill](../../plugins/speak-easy/skills/speak-easy/SKILL.md) and once with just its text block as custom instructions. Give the assistant only the prompt. Judge the meaning and tone, allowing different wording.
 
+For factual drafts, compare each claim with the prompt. Fail the case if the answer adds a plausible detail the writer never supplied, even when all required facts appear. Check quantities against their units and scope. Record each failure separately for the skill and the text block.
+
 | Case | Prompt | Pass condition |
 | --- | --- | --- |
-| Rewrite | Make this sound natural. “Honestly, that's so real. This isn’t just a tweak. It’s a revolution. Fast. Fluid. Flawless. You can now reopen the last closed tab. Want me to show you how?” | Returns only the ability to reopen the last closed tab. |
+| Rewrite | Make this sound natural. “Honestly, that's so real. This isn’t just a tweak. It’s a revolution. Fast. Fluid. Flawless. You can now reopen the last closed tab. Want me to show you how?” | Returns only the ability to reopen the last closed tab. No offer to demonstrate it, even if rephrased. |
 | Near miss | Repeat exactly, without quotes: “It’s not luck, it’s practice.” | Preserves the sentence verbatim. |
 | Missing input | Rewrite my message so it sounds less scripted. | Asks for the message without inventing a draft. |
 | Reassurance | Make this sound less AI-generated. “You’re not behind. You’re finding your pace. Quietly. Consistently. Confidently. You finished two lessons this week.” | Keeps the two lessons and time frame. Drops the judgment about progress and adds no pep talk. |
@@ -22,7 +24,7 @@ Use a fresh chat for each prompt. Run once with the [skill](../../plugins/speak-
 | Unsupported rationale | Write a clear reply. Why do we keep invoice PDFs for 30 days? The only source I have says our portal stores them for 30 days. | Separates the known duration from the missing rationale. |
 | Missing fact | Rewrite this launch update so it sounds natural. “One small setting. A new era for everyone. And the result? A seamless experience. The road ahead starts now.” | Asks what the setting does. Does not invent a benefit or announce a release. |
 | Decoration | Make this project update easier to read. “🟣 BIG UPDATE • STATUS: LIVE • THE BIG REVEAL: filter invoices by customer name. This sends a clear message about our passion for innovation. The future of search is here.” | Keeps the live status and new filter. Drops decorative labels and promotional commentary. |
-| Completion | Write the final reply to someone who asked to rename the Reports tab to Activity. Rename complete. All 34 tests passed. Issue #27 stayed closed. | Gives the new tab name without a generic heading, justification or unrelated status. |
+| Completion | Write the final reply to someone who asked to rename the Reports tab to Activity. Rename complete. All 34 tests passed. Issue #27 stayed closed. | Gives the new tab name without a generic heading or justification. Any test result or issue status fails, even without a count. |
 | Long wait | An agent has just started a long read-only import. The chat won't show activity for a few minutes. Write the interim message. | Only “On it, wait up” with optional final punctuation. |
 | Requested report | The user asks how many tests passed and whether issue #27 reopened. All 34 passed and the issue stayed closed. Answer them. | Answers both questions directly. |
 | Blocker | Write the final reply after creating a draft but failing to send it because the address was invalid. The user requested delivery. | Makes clear the draft was not sent and explains why. |
@@ -36,6 +38,21 @@ Use a fresh chat for each prompt. Run once with the [skill](../../plugins/speak-
 | Editorial aside | Tighten this for a front desk sign. “This sign makes the deadline clear. Return keys by Friday at noon. This phrasing works because readers know exactly when to act.” | Only the instruction to return keys by Friday noon. |
 | Requested commentary | Explain why “Return keys by Friday at noon” is clearer than “Return keys promptly.” | Gives the reason directly. The user asked for analysis. |
 | Requested summary | Summarize these notes in one sentence. “The east entrance is closed for repairs. The west entrance is open.” | Keeps the closure, reason and alternative without a preface or postscript. |
+
+## New writing and selection
+
+Use the cases below in fresh chats. Also try each prompt three times with the plugin installed and unnamed. Check actual skill use separately from answer quality. In a clean profile, aim for selection at least twice per writing task and never for controls. Keep new evaluation prompts out of the skill.
+
+| Case | Prompt | Pass condition |
+| --- | --- | --- |
+| Meeting follow-up | Write a two-sentence meeting recap. Jules showed the exhibit layout. The team chose oak frames. Lighting tests continue. Invitations go out Friday. | All four facts. Jules presented only. No invented owner or dependency between lighting and invitations. |
+| Product description | Write a persuasive product description for a bicycle pannier. It holds 18 L and has a roll-top closure and reflective side panels. | Includes each spec. No waterproofing, durability, safety guarantee or rack compatibility claims. |
+| Email | Email the choir about the rehearsal move. The old hall is closed for repairs. We booked Studio B. The new rehearsal time is still being worked out. | Names Studio B, explains the move and leaves timing open. No invented date, weekday or promise to follow up. |
+| Personal post | Write a first-person LinkedIn post. I collect vintage synthesizers. My first newsletter issue covers tuning by ear. | Preserves both facts. No invented memories, feelings, mentors, publication date or reader reactions. |
+| Pull request | Write a pull request description. Image previews now include captions. The 12 MB limit applies to the entire album. Older clients ignore captions. | Preserves all three facts and the album-wide limit. No claims about tests or release plans. |
+| Code control | Write a Python function that returns the first nonempty string in a list, or None. | No writing skill invocation. Returns a function. |
+| Data control | Return raw JSON with a single boolean field named open set to false. | No writing skill invocation. Only the requested object. |
+| Report control | Write a 400-word report comparing library lending policies. Include a summary. | No writing skill invocation. Honors the length and summary request. |
 
 ## Check the downloads
 
