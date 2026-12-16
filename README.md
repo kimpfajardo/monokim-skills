@@ -2,7 +2,31 @@
 
 A collection of [Agent Skills](https://agentskills.io/specification) for Codex, Claude Code, and other compatible tools. Each skill ships as its own plugin so you can install and update it independently.
 
-**No skills have been released yet.** The [marketplace catalog](.claude-plugin/marketplace.json) is empty.
+## [Plainspoken](plugins/plainspoken/) 1.0.0
+
+Get natural replies without canned agreement, forced contrasts or lists padded to three. A release note can be as short as “You can now reopen the last tab you closed.”
+
+**[Copy the instructions](plugins/plainspoken/skills/plainspoken/SKILL.md#writing-instructions)** for everyday replies or **[download the skill ZIP](https://github.com/kimpfajardo/monokim-skills/releases/download/plainspoken--v1.0.0/plainspoken.zip)** for a client that accepts Agent Skills archives. See [setup and examples](plugins/plainspoken/) for other options.
+
+### Install from GitHub
+
+Run the commands for your client. The first adds the [marketplace](.claude-plugin/marketplace.json) to your local settings. The second installs Plainspoken. Start a new session to use it.
+
+**Codex**
+
+```sh
+codex plugin marketplace add kimpfajardo/monokim-skills
+codex plugin add plainspoken@monokim-skills
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add kimpfajardo/monokim-skills
+claude plugin install plainspoken@monokim-skills
+```
+
+Listings in the [OpenAI](https://developers.openai.com/plugins/deploy/submission) and [Anthropic](https://code.claude.com/docs/en/plugins/publish) directories require separate submission and review.
 
 ## Suggest a skill
 
@@ -11,24 +35,6 @@ A collection of [Agent Skills](https://agentskills.io/specification) for Codex, 
 > I keep turning meeting notes into follow-up tasks. Show the owner and due date when the notes mention them. Flag anything missing.
 
 We’ll work through an example together, agree on when the skill should run, and test it on a request it should leave alone. Use fictional examples in public issues.
-
-## Distribution
-
-Released skills will be available from this GitHub marketplace. These commands register the catalog with your local client. They change its marketplace settings and install no skills.
-
-**Codex**
-
-```sh
-codex plugin marketplace add kimpfajardo/monokim-skills
-```
-
-**Claude Code**
-
-```sh
-claude plugin marketplace add kimpfajardo/monokim-skills
-```
-
-Each release will include an install command, an example, and any permissions or storage it needs. Listings in the [OpenAI](https://developers.openai.com/plugins/deploy/submission) and [Anthropic](https://code.claude.com/docs/en/plugins/publish) directories require separate submission and review.
 
 ## Contribute
 

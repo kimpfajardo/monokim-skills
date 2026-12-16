@@ -4,5 +4,11 @@
   "owner": {
     "name": "monokim"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "plainspoken",
+      "source": "./plugins/plainspoken",
+      "description": "Write natural replies and edit drafts without forced contrasts, canned reactions or a prescribed rhythm."
+    }
+  ]
 }

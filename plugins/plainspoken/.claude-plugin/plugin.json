@@ -1,0 +1,9 @@
+{
+  "name": "plainspoken",
+  "description": "Write natural replies and edit drafts without forced contrasts, canned reactions or a prescribed rhythm.",
+  "version": "1.0.0",
+  "author": {
+    "name": "monokim"
+  },
+  "license": "MIT"
+}
