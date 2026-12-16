@@ -1,0 +1,17 @@
+{
+  "name": "speak-easy",
+  "description": "Write natural replies and edit drafts without forced contrasts, canned reactions or a prescribed rhythm.",
+  "version": "2.3.2",
+  "author": {
+    "name": "monokim"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Speak Easy",
+    "shortDescription": "Write natural replies and edit scripted language",
+    "developerName": "monokim",
+    "composerIcon": "./skills/speak-easy/assets/icon.png",
+    "logo": "./skills/speak-easy/assets/icon.png"
+  }
+}

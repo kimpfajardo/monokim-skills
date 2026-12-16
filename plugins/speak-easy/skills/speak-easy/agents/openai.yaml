@@ -1,3 +1,5 @@
 interface:
   display_name: "Speak Easy"
   short_description: "Write natural replies and edit scripted language"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"

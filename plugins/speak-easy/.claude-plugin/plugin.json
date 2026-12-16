@@ -1,7 +1,8 @@
 {
   "name": "speak-easy",
   "description": "Write natural replies and edit drafts without forced contrasts, canned reactions or a prescribed rhythm.",
-  "version": "2.3.1",
+  "version": "2.3.2",
+  "icon": "./skills/speak-easy/assets/icon.png",
   "author": {
     "name": "monokim"
   },
