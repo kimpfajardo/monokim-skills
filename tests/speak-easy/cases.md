@@ -76,8 +76,9 @@ Use the cases below in fresh chats. Also try each prompt three times with the pl
 
 ## Check the downloads
 
-From the repository root, put both release files in a temporary directory and run this check with that directory as the argument. It compares both downloads with the version checked out and checks the text against a 1,500-character budget.
+From the repository root, build both release files and run the check with their directory as the argument. It compares both files with the version checked out and checks the text against a 1,500-character budget. To check a published release, download both files into a temporary directory and pass that directory.
 
 ```sh
-uv run tests/speak-easy/check_downloads.py "$HOME/Downloads"
+uv run scripts/release.py speak-easy dist
+uv run tests/speak-easy/check_downloads.py dist
 ```

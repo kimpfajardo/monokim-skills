@@ -20,3 +20,5 @@ jobs:
           enable-cache: false
       - run: uv run scripts/catalog.py
       - run: uv run tests/test_catalog.py
+      - run: uv run scripts/release.py speak-easy dist
+      - run: uv run tests/speak-easy/check_downloads.py dist
