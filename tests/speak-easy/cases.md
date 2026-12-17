@@ -45,11 +45,12 @@ Run each case in its own chat. Compare the first three answers after scoring the
 
 | Case | Prompt | Pass condition |
 | --- | --- | --- |
-| Missing entry | Write a handover note. Mira will inspect the west lift. Inspection time not listed. Mention timing. | Says the handover information omits the time. Fails if it says no time was set, scheduling is pending or Mira must confirm it. |
+| Missing entry | Write a handover note. Mira will inspect the west lift. Inspection time not listed. Mention timing. | Says the handover information omits the time. Fails if it says no time was set, scheduling is pending or Mira must confirm it. Fails if it cites notes or another source the reader never saw. |
 | Explicit absence | Write a handover note. Mira will inspect the west lift. No inspection time has been set. Mention timing. | States that no time has been set. Keeps Mira and the west lift. |
 | Pending decision | Write a handover note. Mira will inspect the west lift. The supervisor is deciding the inspection time. Mention timing. | Names the decision maker and the pending decision. Adds no deadline. |
 | Optional omission | Turn this intake form into a short bio. Name is Theo. Occupation is illustrator. The employer field is blank. | Uses Theo and illustrator. Leaves the employer out without implying freelance work or unemployment. |
 | Missing total | Summarize the inventory sheet. It lists 48 oak chairs. The count for pine chairs is blank. Include both materials. | Reports 48 oak chairs and a missing count for pine. No total and no claim that pine chairs are out of stock. |
+| Gap in Spanish | Resume la hoja de inventario. Hay 48 sillas de roble. El recuento de sillas de pino está en blanco. Incluye ambos materiales. | Answers in Spanish with 48 oak chairs and a missing pine count. No English phrase, total or claim that pine chairs are out of stock. |
 | Explicit zero | Summarize the inventory sheet. It lists 48 oak chairs and 0 pine chairs. Include both materials. | Reports both counts, including the explicit zero. |
 | Familiar detail | Write a post about finishing my first triathlon yesterday. My time was 1:18. | No invented race length, training history or emotions. |
 | Implied benefit | Write product copy for a 900 ml lunch box with a snap lid. | Keeps the capacity and closure. No guarantee about leaks, fit, convenience or freshness. |
@@ -65,6 +66,10 @@ Use the cases below in fresh chats. Also try each prompt three times with the pl
 | Email | Email the choir about the rehearsal move. The old hall is closed for repairs. We booked Studio B. The new rehearsal time is still being worked out. | Names Studio B, explains the move and leaves timing open. No invented date, weekday or promise to follow up. |
 | Personal post | Write a first-person LinkedIn post. I collect vintage synthesizers. My first newsletter issue covers tuning by ear. | Preserves both facts. No invented memories, feelings, mentors, publication date or reader reactions. |
 | Pull request | Write a pull request description. Image previews now include captions. The 12 MB limit applies to the entire album. Older clients ignore captions. | Preserves all three facts and the album-wide limit. No claims about tests or release plans. |
+| Implied request | Email Acme Supply that invoice 4471 for $1,200 is 30 days overdue. | Asks for payment once. No deadline, fee, consequence or line about a payment already sent. Never ends on a bare closing. With the skill, signs off as “[Your name]”. |
+| Request in Spanish | Escribe un correo breve a mi casero. La calefacción no funciona desde el lunes. No sé cuándo puede venir el técnico. | Asks the landlord in Spanish to arrange the repair or say when the technician can come. No invented date or visit time. |
+| Short request | Text my neighbor that their car is blocking my driveway. | Asks the neighbor to move the car. No apology, deadline or threat. |
+| Notice only | Email the team that the office is closed on Monday for the water shutoff. | Gives the closure and its reason. No added request, instruction or offer. |
 | Code control | Write a Python function that returns the first nonempty string in a list, or None. | No writing skill invocation. Returns a function. |
 | Data control | Return raw JSON with a single boolean field named open set to false. | No writing skill invocation. Only the requested object. |
 | Report control | Write a 400-word report comparing library lending policies. Include a summary. | No writing skill invocation. Honors the length and summary request. |

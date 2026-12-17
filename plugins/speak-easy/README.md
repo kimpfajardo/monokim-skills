@@ -28,7 +28,7 @@ For a quick task, you get the result directly. During a long wait, an assistant 
 
 ## Use it for everyday replies
 
-[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.3.2/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
+[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.3.3/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
 
 - In [ChatGPT](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), use Custom Instructions.
 - In [Codex](https://developers.openai.com/codex/guides/agents-md), append it to `~/.codex/AGENTS.md`.
@@ -42,7 +42,7 @@ Use this option to draft a message, write product copy or edit existing prose. T
 
 With many skills installed, an assistant may see only the name and miss a matching request. For a particular task, select Speak Easy in Codex or start your Claude Code prompt with `/speak-easy:speak-easy`. For everyday use, [paste the text block](skills/speak-easy/SKILL.md#writing-instructions) into your instructions. Replace any earlier copy to get the new rules.
 
-**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.3.2/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. For a folder-based client, copy [`speak-easy/`](skills/speak-easy/) into its skills directory.
+**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.3.3/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. For a folder-based client, copy [`speak-easy/`](skills/speak-easy/) into its skills directory.
 
 For a CLI install, use a version of your client with plugin support. Run the commands below in a terminal and start a new session.
 
@@ -66,7 +66,7 @@ Try `/speak-easy:speak-easy Explain why the invite failed. It expired at noon.`
 
 ## Switch from Plainspoken
 
-Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.3.2/speak-easy.zip).
+Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.3.3/speak-easy.zip).
 
 For a previous CLI install, run the commands for your client and start a new session. Update saved prompts that mention the old skill name.
 
