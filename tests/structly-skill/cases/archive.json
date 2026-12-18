@@ -1,0 +1,85 @@
+{
+  "pageUrl": "https://paper.example/archive",
+  "pageTitle": "Archive records",
+  "pageType": "account",
+  "auditedAt": "2026-10-09T12:00:00.000Z",
+  "overallScore": 80,
+  "band": "Good, with targeted fixes",
+  "categories": [
+    {
+      "id": "metadata",
+      "label": "Metadata and technical basics",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "content",
+      "label": "Content structure and answerability",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "structured-data",
+      "label": "Structured data",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "rendering-risk",
+      "label": "Rendering and hydration risk",
+      "score": 0,
+      "maxScore": 20,
+      "issues": [
+        {
+          "id": "rendering.low-initial-text",
+          "category": "rendering-risk",
+          "severity": "high",
+          "status": "fail",
+          "title": "Primary content appears to depend on client-side rendering",
+          "whyItMatters": "When primary text is missing from the server HTML, systems that do not execute JavaScript may not see it.",
+          "evidence": [
+            "Server HTML main text: 9 chars; rendered main text: 780 chars."
+          ],
+          "recommendedFix": "Render the main summary and core content on the server where possible.",
+          "selectors": [
+            "main"
+          ],
+          "scoreImpact": 10
+        },
+        {
+          "id": "rendering.app-shell-empty-raw",
+          "category": "rendering-risk",
+          "severity": "high",
+          "status": "fail",
+          "title": "Server HTML is nearly empty (app-shell pattern)",
+          "whyItMatters": "An empty server response means all content depends on client execution, a risk for indexing and retrieval.",
+          "evidence": [
+            "Server HTML body text is only 37 characters."
+          ],
+          "recommendedFix": "Server-render meaningful content instead of shipping an empty shell.",
+          "selectors": [
+            "body"
+          ],
+          "scoreImpact": 10
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "label": "CTA and action clarity",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "accessibility",
+      "label": "Agent and accessibility signals",
+      "score": 10,
+      "maxScore": 10,
+      "issues": []
+    }
+  ]
+}

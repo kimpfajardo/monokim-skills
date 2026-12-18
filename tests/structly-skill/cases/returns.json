@@ -1,0 +1,71 @@
+{
+  "pageUrl": "https://paper.example/returns",
+  "pageTitle": "Return preferences",
+  "pageType": "account",
+  "auditedAt": "2026-10-09T12:00:00.000Z",
+  "overallScore": 90,
+  "band": "Strong readiness",
+  "categories": [
+    {
+      "id": "metadata",
+      "label": "Metadata and technical basics",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "content",
+      "label": "Content structure and answerability",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "structured-data",
+      "label": "Structured data",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "rendering-risk",
+      "label": "Rendering and hydration risk",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "cta",
+      "label": "CTA and action clarity",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "accessibility",
+      "label": "Agent and accessibility signals",
+      "score": 0,
+      "maxScore": 10,
+      "issues": [
+        {
+          "id": "a11y.unlabeled-controls",
+          "category": "accessibility",
+          "severity": "high",
+          "status": "fail",
+          "title": "Form controls without accessible labels",
+          "whyItMatters": "Unlabeled controls cannot be reliably identified by agents or screen readers.",
+          "evidence": [
+            "<select> has no associated label or accessible name."
+          ],
+          "recommendedFix": "Associate a <label> with each control or add an accessible name.",
+          "selectors": [
+            "input",
+            "select",
+            "textarea"
+          ],
+          "scoreImpact": 10
+        }
+      ]
+    }
+  ]
+}

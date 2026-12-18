@@ -22,3 +22,6 @@ jobs:
       - run: uv run tests/test_catalog.py
       - run: uv run scripts/release.py speak-easy dist
       - run: uv run tests/speak-easy/check_downloads.py dist
+      - run: node --test tests/structly-skill/report.test.mjs
+      - run: uv run scripts/release.py structly-skill dist
+      - run: uv run tests/structly-skill/check_downloads.py dist

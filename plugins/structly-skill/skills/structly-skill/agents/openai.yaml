@@ -1,0 +1,5 @@
+interface:
+  display_name: "Structly"
+  short_description: "Trace Structly findings to source and recheck repairs"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"

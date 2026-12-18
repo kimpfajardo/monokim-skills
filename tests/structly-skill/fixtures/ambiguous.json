@@ -1,0 +1,69 @@
+{
+  "pageUrl": "https://library.example/account/tools",
+  "pageTitle": "Reading tools",
+  "pageType": "account",
+  "auditedAt": "2026-08-12T09:00:00.000Z",
+  "overallScore": 90,
+  "band": "Strong readiness",
+  "categories": [
+    {
+      "id": "metadata",
+      "label": "Metadata and technical basics",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "content",
+      "label": "Content structure and answerability",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "structured-data",
+      "label": "Structured data",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "rendering-risk",
+      "label": "Rendering and hydration risk",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "cta",
+      "label": "CTA and action clarity",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "accessibility",
+      "label": "Agent and accessibility signals",
+      "score": 0,
+      "maxScore": 10,
+      "issues": [
+        {
+          "id": "a11y.icon-button-no-name",
+          "category": "accessibility",
+          "severity": "high",
+          "status": "fail",
+          "title": "Icon-only buttons without accessible names",
+          "whyItMatters": "Icon-only buttons with no name are unusable for agents and screen readers.",
+          "evidence": [
+            "1 icon-only button(s) have no accessible name."
+          ],
+          "recommendedFix": "Add an aria-label or visually hidden text naming each icon button's action.",
+          "selectors": [
+            "button"
+          ],
+          "scoreImpact": 10
+        }
+      ]
+    }
+  ]
+}

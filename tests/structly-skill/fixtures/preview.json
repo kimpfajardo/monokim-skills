@@ -1,0 +1,69 @@
+{
+  "pageUrl": "https://library.example/preview",
+  "pageTitle": "Reading list preview",
+  "pageType": "unknown",
+  "auditedAt": "2026-08-12T09:00:00.000Z",
+  "overallScore": 95,
+  "band": "Strong readiness",
+  "categories": [
+    {
+      "id": "metadata",
+      "label": "Metadata and technical basics",
+      "score": 15,
+      "maxScore": 20,
+      "issues": [
+        {
+          "id": "meta.robots-noindex",
+          "category": "metadata",
+          "severity": "high",
+          "status": "warn",
+          "title": "Page is set to noindex",
+          "whyItMatters": "noindex removes the page from search indexes. This may be intentional; confirm it is.",
+          "evidence": [
+            "meta robots content is \"noindex, nofollow\"."
+          ],
+          "recommendedFix": "If this page should be discoverable, remove noindex from the robots directive.",
+          "selectors": [
+            "meta[name=\"robots\"]"
+          ],
+          "scoreImpact": 5
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "label": "Content structure and answerability",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "structured-data",
+      "label": "Structured data",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "rendering-risk",
+      "label": "Rendering and hydration risk",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "cta",
+      "label": "CTA and action clarity",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "accessibility",
+      "label": "Agent and accessibility signals",
+      "score": 10,
+      "maxScore": 10,
+      "issues": []
+    }
+  ]
+}

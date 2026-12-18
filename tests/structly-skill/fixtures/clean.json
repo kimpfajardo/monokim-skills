@@ -1,0 +1,52 @@
+{
+  "pageUrl": "https://library.example/account/newsletter",
+  "pageTitle": "Newsletter settings",
+  "pageType": "account",
+  "auditedAt": "2026-08-12T09:20:00.000Z",
+  "overallScore": 100,
+  "band": "Strong readiness",
+  "categories": [
+    {
+      "id": "metadata",
+      "label": "Metadata and technical basics",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "content",
+      "label": "Content structure and answerability",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "structured-data",
+      "label": "Structured data",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "rendering-risk",
+      "label": "Rendering and hydration risk",
+      "score": 20,
+      "maxScore": 20,
+      "issues": []
+    },
+    {
+      "id": "cta",
+      "label": "CTA and action clarity",
+      "score": 15,
+      "maxScore": 15,
+      "issues": []
+    },
+    {
+      "id": "accessibility",
+      "label": "Agent and accessibility signals",
+      "score": 10,
+      "maxScore": 10,
+      "issues": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "structly-skill",
+  "description": "Trace Structly audit findings to website code, repair them on request, and compare a later JSON export.",
+  "version": "1.0.0",
+  "icon": "./skills/structly-skill/assets/icon.png",
+  "author": {
+    "name": "monokim"
+  },
+  "license": "MIT"
+}

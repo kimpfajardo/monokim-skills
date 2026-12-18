@@ -9,6 +9,11 @@
       "name": "speak-easy",
       "source": "./plugins/speak-easy",
       "description": "Write natural replies and edit drafts without forced contrasts, canned reactions or a prescribed rhythm."
+    },
+    {
+      "name": "structly-skill",
+      "source": "./plugins/structly-skill",
+      "description": "Trace Structly audit findings to website code, repair them on request, and compare a later JSON export."
     }
   ]
 }

@@ -30,6 +30,24 @@ claude plugin install speak-easy@monokim-skills
 
 Listings in the [OpenAI](https://developers.openai.com/plugins/deploy/submission) and [Anthropic](https://code.claude.com/docs/en/plugins/publish) directories require separate submission and review.
 
+## <img src="plugins/structly-skill/skills/structly-skill/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Structly](plugins/structly-skill/) 1.0.0
+
+Trace a Structly audit finding to the website component that produced it. Ask for a fix, then compare two JSON exports to see which issues disappeared or appeared, even when the score stayed the same.
+
+Requires Node.js 22 or newer. With the marketplace registered, run the command for your client. See [local installation and examples](plugins/structly-skill/).
+
+**Codex**
+
+```sh
+codex plugin add structly-skill@monokim-skills
+```
+
+**Claude Code**
+
+```sh
+claude plugin install structly-skill@monokim-skills
+```
+
 ## Suggest a skill
 
 [Open an issue](https://github.com/kimpfajardo/monokim-skills/issues/new) with a task you repeat and an example of the result you want. A sentence is enough.
