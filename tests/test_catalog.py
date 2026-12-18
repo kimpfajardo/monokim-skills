@@ -42,6 +42,13 @@ class CatalogTest(unittest.TestCase):
             before = catalog.read_bytes()
             entries = json.loads(before)["plugins"]
             self.assertEqual([p["source"] for p in entries], ["./plugins/test-a", "./plugins/test-b"])
+            extra = folder / "skills/companion/SKILL.md"
+            extra.parent.mkdir()
+            extra.write_text("---\nname: companion\ndescription: Another task\n---\nTest\n", encoding="utf-8")
+            run()
+            extra.write_text(extra.read_text().replace("name: companion", "name: other"), encoding="utf-8")
+            run("--write", success=False)
+            extra.unlink()
             skill.write_text("---\nname: wrong\ndescription: Test\n---\nTest\n", encoding="utf-8")
             run("--write", success=False)
             self.assertEqual(catalog.read_bytes(), before)

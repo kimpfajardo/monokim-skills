@@ -1,14 +1,22 @@
 # <img src="skills/structly-skill/assets/icon.png" width="40" height="40" align="absmiddle" alt=""> Structly
 
-Use a Structly audit to find the website code behind a reported issue. Ask for a repair when you want an edit. Compare a second export to see which findings changed.
+Start with a Structly JSON export and your website checkout. Find the code responsible for a finding, ask for a fix, or compare audits after deployment.
 
-> Both checkout audits scored 90. Compare `reports/before.json` and `reports/after.json`. What changed?
+> Our incoming shipments, outgoing shipments and receipts pages all report an unlabeled field. Which fix covers the most pages?
 
-In the [sample reports](../../tests/structly-skill/fixtures/), the unlabeled field finding disappears and an unnamed icon button appears. The total stays the same.
+In the sample site, `tracking.mjs:3–4` renders the same field on both shipment pages. Associate its visible “Tracking number” label with the input first. The receipts page gets its field from `receipt.mjs:3–4` and needs a separate change. All three reports have the same rule ID and score.
 
-## Install
+## Choose a task
 
-Use Node.js 22 or newer and a coding agent that can read local files and run Node.js. To install from a local checkout, run the commands for your client from the `monokim-skills` root. Register the marketplace once.
+| Skill | Example request | Result |
+|---|---|---|
+| Structly | Repair the unlabeled field in `reports/incoming.json`. Which routes need a recheck? | Locates the owning component and tests the edit. If several variants fit, asks which was visible before editing. |
+| Structly Sweep | Review `reports/incoming.json`, `reports/outgoing.json` and `reports/receipts.json`. Which fix covers the most pages? | Traces each route and groups only confirmed shared fixes. Leaves the checkout unchanged. |
+| Structly Recheck | Compare `reports/before.json` and `reports/after.json`. Both scored 90. What changed? | Reports that the field finding disappeared and an unnamed icon button appeared. Flags missing evidence. |
+
+## Install the local candidate
+
+Use Node.js 22+ and a coding agent that can read local files and run Node.js. From the `monokim-skills` checkout, register the local marketplace once and install the plugin. If you already use a GitHub marketplace with this name, use a separate test profile for the local copy.
 
 **Codex**
 
@@ -24,34 +32,34 @@ claude plugin marketplace add "$PWD"
 claude plugin install structly-skill@monokim-skills
 ```
 
-For a client that loads skills from a folder, copy the entire [structly-skill folder](skills/structly-skill/), including `scripts/report.mjs`. If you installed an earlier standalone copy, keep just one copy active.
+The plugin contains all three skills and one shared reader. Keep the plugin together. For a client that loads only individual skill folders, use `structly-skill.zip` or copy the full `skills/structly-skill/` folder. That version exposes all three reader commands through one skill. Remove older standalone copies before enabling the plugin.
 
-To remove the plugin, run `codex plugin remove structly-skill@monokim-skills` or `claude plugin uninstall structly-skill@monokim-skills`. To switch to an updated local checkout, reinstall from that checkout and start a new session.
+To remove the plugin, run `codex plugin remove structly-skill@monokim-skills` or `claude plugin uninstall structly-skill@monokim-skills`. Reinstall from the updated checkout to change versions. Start a new session after installation.
 
 ## Use it in your website project
 
-1. Audit the page in the [Structly Chrome extension](https://github.com/kimpfajardo/structly). Choose **Export report → Download → JSON**. The file can stay in Downloads.
-2. Start a fresh agent session in your website checkout. In Codex, type `$` and select Structly. In Claude Code, invoke `/structly-skill:structly-skill`. Supply the report path and the task.
+1. Audit the page using the [Structly Chrome extension](https://github.com/kimpfajardo/structly). Choose **Export report → Download → JSON**. Keep the original file for comparison.
+2. Open the site checkout in your agent. Supply the file paths and a request from the table. In Codex, type `$` and select the skill. In Claude Code use `/structly-skill:structly-skill`, `/structly-skill:structly-sweep` or `/structly-skill:structly-recheck`.
+3. For Sweep, use one capture per distinct URL from the same origin and revision. Reach counts only the URLs you supplied. Multiple URLs can refer to the same route.
+4. After a repair, deploy the change to the site you are testing. Return to the same login, page and step. Choose **Recheck page**, download a new JSON file, then compare both reports. Include the deployed revision and any expected title change.
 
-   > Read my Structly export at `~/Downloads/newsletter.json`. Which component owns the unlabeled email field? Cite the file and line.
-
-3. Ask for the repair. If several components fit, identify the page state or visible action that distinguishes them.
-
-   > Label the newsletter email field and run the relevant source check.
-
-4. Open the updated page in the same state, select **Recheck page**, and download another JSON report. Ask the agent to compare the two files. Include the login state, page step, and deployed revision when they matter.
-
-Source tests and browser observations answer different questions. A rule can cover several elements. If the recheck loses access to the initial HTML, rendering fixes stay **unverified** even when the score rises.
+Recheck compares the URL, page type, capture order and category coverage. It flags a title change because the second audit might have reached a login screen. If server HTML became unavailable, rendering repairs stay **unverified** even at 100. A rule can cover several elements. A clean source test and an absent rule alone cannot prove which element changed in the browser.
 
 ## Permissions and data
 
-The [reader](skills/structly-skill/scripts/report.mjs) uses Node.js built-ins to read the named files and print JSON. It makes no network calls and stores no reports. Your agent needs source access for investigation and write access for requested repairs. A hosted agent may send URLs, page text, and other evidence to its provider. Share only the relevant export or excerpt.
+The local reader uses only Node.js built-ins. It reads the files you name, prints JSON, makes no network calls and stores no reports. Your agent needs source access for attribution and write access for requested repairs. Hosted agents may send URLs, page text and other evidence to their provider. Share only the reports or excerpts you need.
 
-## Check a local build
+## Try the sample reports
 
-From the collection root, run the sample comparison and tests.
+Run from the collection root. These commands read synthetic reports and leave website files unchanged.
 
 ```sh
-node plugins/structly-skill/skills/structly-skill/scripts/report.mjs compare tests/structly-skill/fixtures/before.json tests/structly-skill/fixtures/after.json
+reader=plugins/structly-skill/skills/structly-skill/scripts/report.mjs
+cases=tests/structly-skill/cases
+node "$reader" inspect "$cases/batch/reports/incoming.json"
+node "$reader" sweep "$cases/batch/reports/incoming.json" "$cases/batch/reports/outgoing.json" "$cases/batch/reports/receipts.json"
+node "$reader" compare "$cases/returns.json" "$cases/returns-later.json"
 node --test tests/structly-skill/report.test.mjs
 ```
+
+The reader groups rule evidence. The agent uses your source to identify the actual owners. For the shared-fix example, open `tests/structly-skill/cases/batch/website/` and provide the three reports from `../reports/`.

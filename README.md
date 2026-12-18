@@ -1,6 +1,6 @@
 # monokim skills
 
-A collection of [Agent Skills](https://agentskills.io/specification) for Codex, Claude Code, and other compatible tools. Each skill ships as its own plugin so you can install and update it independently.
+A collection of [Agent Skills](https://agentskills.io/specification) for Codex, Claude Code, and other compatible tools. Install each plugin independently. A plugin can include several related skills.
 
 ## <img src="plugins/speak-easy/skills/speak-easy/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Speak Easy](plugins/speak-easy/) 2.3.3
 
@@ -30,21 +30,23 @@ claude plugin install speak-easy@monokim-skills
 
 Listings in the [OpenAI](https://developers.openai.com/plugins/deploy/submission) and [Anthropic](https://code.claude.com/docs/en/plugins/publish) directories require separate submission and review.
 
-## <img src="plugins/structly-skill/skills/structly-skill/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Structly](plugins/structly-skill/) 1.0.0
+## <img src="plugins/structly-skill/skills/structly-skill/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Structly](plugins/structly-skill/) 1.1.0 · local candidate
 
-Trace a Structly audit finding to the website component that produced it. Ask for a fix, then compare two JSON exports to see which issues disappeared or appeared, even when the score stayed the same.
+Three pages flag the same unlabeled field. **Structly Sweep** traces two to the same component and the third to a separate form. **Structly** can repair the component on request. **Structly Recheck** compares exports after deployment and flags evidence gaps, even when the score reaches 100.
 
-Requires Node.js 22 or newer. With the marketplace registered, run the command for your client. See [local installation and examples](plugins/structly-skill/).
+Requires Node.js 22+. See [the worked example and local setup](plugins/structly-skill/) and [the local trial results](tests/structly-skill/evaluation.md). Run these commands from this checkout in a test profile.
 
 **Codex**
 
 ```sh
+codex plugin marketplace add "$PWD"
 codex plugin add structly-skill@monokim-skills
 ```
 
 **Claude Code**
 
 ```sh
+claude plugin marketplace add "$PWD"
 claude plugin install structly-skill@monokim-skills
 ```
 

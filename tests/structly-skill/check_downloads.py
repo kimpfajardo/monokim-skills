@@ -1,4 +1,4 @@
-"""Check that the Structly ZIP contains the installed reader and its skill files."""
+"""Check the standalone Structly skill and full plugin ZIP against their release file lists."""
 
 import json
 import sys
@@ -27,4 +27,19 @@ with ZipFile(Path(sys.argv[1]) / "structly-skill.zip") as archive:
     assert sorted(archive.namelist()) == sorted(f"structly-skill/{name}" for name in files)
     for name, path in files.items():
         assert archive.read(f"structly-skill/{name}") == path.read_bytes(), name
-print("Structly ZIP matches")
+bundle = {
+    "LICENSE": root / "LICENSE",
+    "README.md": plugin / "README.md",
+    ".claude-plugin/plugin.json": plugin / ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json": plugin / ".codex-plugin/plugin.json",
+}
+bundle.update({f"skills/structly-skill/{name}": source for name, source in files.items() if name != "LICENSE"})
+for name in ("structly-recheck", "structly-sweep"):
+    for path in ("SKILL.md", "agents/openai.yaml"):
+        key = f"skills/{name}/{path}"
+        bundle[key] = plugin / key
+with ZipFile(Path(sys.argv[1]) / "structly-skill-plugin.zip") as archive:
+    assert sorted(archive.namelist()) == sorted(bundle)
+    for name, path in bundle.items():
+        assert archive.read(name) == path.read_bytes(), name
+print("Structly standalone and plugin ZIPs match")

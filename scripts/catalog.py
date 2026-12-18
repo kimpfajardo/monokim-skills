@@ -37,9 +37,20 @@ def entry(folder: Path) -> dict:
     if not (folder / "README.md").read_text(encoding="utf-8").strip():
         raise ValueError(f"{name}: add usage instructions")
 
-    skill = folder / "skills" / name / "SKILL.md"
-    if list(folder.rglob("SKILL.md")) != [skill]:
-        raise ValueError(f"{name}: expected exactly one skills/{name}/SKILL.md")
+    skills = folder / "skills"
+    if not (skills / name / "SKILL.md").is_file():
+        raise ValueError(f"{name}: missing primary skills/{name}/SKILL.md")
+    for skill in folder.rglob("SKILL.md"):
+        if skill.parent.parent != skills:
+            raise ValueError(f"{name}: put each skill under skills/<name>/SKILL.md")
+        validate_skill(skill)
+    return {"name": name, "source": f"./plugins/{name}", "description": description}
+
+
+def validate_skill(skill: Path) -> None:
+    name = skill.parent.name
+    if len(name) > 64 or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+        raise ValueError(f"Invalid skill name: {name}")
     text = skill.read_text(encoding="utf-8")
     header, separator, body = text.removeprefix("---\n").partition("\n---\n")
     if not text.startswith("---\n") or not separator or not body.strip():
@@ -50,7 +61,6 @@ def entry(folder: Path) -> dict:
     trigger = metadata.get("description")
     if not isinstance(trigger, str) or not 1 <= len(trigger.strip()) <= 1024:
         raise ValueError(f"{name}: skill description must be 1–1024 characters")
-    return {"name": name, "source": f"./plugins/{name}", "description": description}
 
 
 def main() -> None:

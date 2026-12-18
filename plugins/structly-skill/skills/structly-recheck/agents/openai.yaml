@@ -1,0 +1,4 @@
+interface:
+  display_name: "Structly Recheck"
+  short_description: "Compare two audits and flag regressions or missing evidence"
+  default_prompt: "Use $structly-recheck to compare my two Structly exports and tell me what changed."

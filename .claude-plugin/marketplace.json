@@ -13,7 +13,7 @@
     {
       "name": "structly-skill",
       "source": "./plugins/structly-skill",
-      "description": "Trace Structly audit findings to website code, repair them on request, and compare a later JSON export."
+      "description": "Find shared fixes across Structly audits, repair a reported issue in source, and recheck what changed."
     }
   ]
 }

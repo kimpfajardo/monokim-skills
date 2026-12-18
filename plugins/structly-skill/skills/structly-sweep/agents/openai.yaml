@@ -1,0 +1,4 @@
+interface:
+  display_name: "Structly Sweep"
+  short_description: "Find shared fixes across audited website pages"
+  default_prompt: "Use $structly-sweep to find which fix covers the most audited pages."
