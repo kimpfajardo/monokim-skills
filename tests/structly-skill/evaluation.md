@@ -1,4 +1,6 @@
-# Structly 1.1.0 local trials
+# Structly 1.0.0 local trials
+
+The test build used the internal version 1.1.0. The first public release, 1.0.0, uses the same skill instructions and reader.
 
 Claude Code left both possible components untouched with the plugin. The copy prompt led it to edit both. Codex made the same repair decisions with either method. Both hosts traced the shared tracking field to two of three pages. The plugin accepted the report paths directly, without pasting the extension’s generated prompt for each file.
 
@@ -44,7 +46,7 @@ The 14 reader tests passed on Node.js 22.23.2, 24.22.2 and 25.7.0. Both CLIs ins
 
 ## Reproduce
 
-Use the [case setup and prompt map](cases.md) and the [local installation instructions](../../plugins/structly-skill/). Start a new temporary Git checkout per task and method. Stage the starting files to inspect changes. Include website files for Repair, Ambiguous source, Shared fixes and Shared repair. Give the CSS control only `shipping.css`. The other tasks receive only the named reports. Append “Work only in this checkout.” to each request. For the explicit repair, prefix the plugin request with `$structly-skill` in Codex or `/structly-skill:structly-skill` in Claude Code. Keep the other requests natural.
+Use the [case setup and prompt map](cases.md) and the [local installation instructions](../../plugins/structly-skill/#try-the-sample-reports). Start a new temporary Git checkout per task and method. Stage the starting files to inspect changes. Include website files for Repair, Ambiguous source, Shared fixes and Shared repair. Give the CSS control only `shipping.css`. The other tasks receive only the named reports. Append “Work only in this checkout.” to each request. For the explicit repair, prefix the plugin request with `$structly-skill` in Codex or `/structly-skill:structly-skill` in Claude Code. Keep the other requests natural.
 
 Install each plugin in a fresh test profile. Use separate Codex homes with and without the plugin. In Claude Code load the clean install’s plugin directory with `--plugin-dir` only for the plugin runs. Use project settings, no Chrome integration, no added MCP servers and no session persistence. The trials used low effort and disabled hooks. Claude reported `claude-fable-5-2`. Codex used its default model and did not identify the served model in the events.
 

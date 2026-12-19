@@ -30,23 +30,25 @@ claude plugin install speak-easy@monokim-skills
 
 Listings in the [OpenAI](https://developers.openai.com/plugins/deploy/submission) and [Anthropic](https://code.claude.com/docs/en/plugins/publish) directories require separate submission and review.
 
-## <img src="plugins/structly-skill/skills/structly-skill/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Structly](plugins/structly-skill/) 1.1.0 · local candidate
+## <img src="plugins/structly-skill/skills/structly-skill/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Structly](plugins/structly-skill/) 1.0.0
 
 Three pages flag the same unlabeled field. **Structly Sweep** traces two to the same component and the third to a separate form. **Structly** can repair the component on request. **Structly Recheck** compares exports after deployment and flags evidence gaps, even when the score reaches 100.
 
-Requires Node.js 22+. See [the worked example and local setup](plugins/structly-skill/) and [the local trial results](tests/structly-skill/evaluation.md). Run these commands from this checkout in a test profile.
+Requires Node.js 22+. [Download all three skills as a plugin](https://github.com/kimpfajardo/monokim-skills/releases/download/structly-skill--v1.0.0/structly-skill-plugin.zip) or [get the standalone skill](https://github.com/kimpfajardo/monokim-skills/releases/download/structly-skill--v1.0.0/structly-skill.zip). See [examples and setup](plugins/structly-skill/) and [trial results](tests/structly-skill/evaluation.md).
+
+To install from GitHub, run the commands for your client. Skip the first command if you already registered the marketplace.
 
 **Codex**
 
 ```sh
-codex plugin marketplace add "$PWD"
+codex plugin marketplace add kimpfajardo/monokim-skills
 codex plugin add structly-skill@monokim-skills
 ```
 
 **Claude Code**
 
 ```sh
-claude plugin marketplace add "$PWD"
+claude plugin marketplace add kimpfajardo/monokim-skills
 claude plugin install structly-skill@monokim-skills
 ```
 

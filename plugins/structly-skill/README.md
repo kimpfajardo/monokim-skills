@@ -14,27 +14,27 @@ In the sample site, `tracking.mjs:3–4` renders the same field on both shipment
 | Structly Sweep | Review `reports/incoming.json`, `reports/outgoing.json` and `reports/receipts.json`. Which fix covers the most pages? | Traces each route and groups only confirmed shared fixes. Leaves the checkout unchanged. |
 | Structly Recheck | Compare `reports/before.json` and `reports/after.json`. Both scored 90. What changed? | Reports that the field finding disappeared and an unnamed icon button appeared. Flags missing evidence. |
 
-## Install the local candidate
+## Install from GitHub
 
-Use Node.js 22+ and a coding agent that can read local files and run Node.js. From the `monokim-skills` checkout, register the local marketplace once and install the plugin. If you already use a GitHub marketplace with this name, use a separate test profile for the local copy.
+Use Node.js 22+ and a coding agent that can read local files and run Node.js. Run the commands for your client. Skip the first command if you already registered the marketplace.
 
 **Codex**
 
 ```sh
-codex plugin marketplace add "$PWD"
+codex plugin marketplace add kimpfajardo/monokim-skills
 codex plugin add structly-skill@monokim-skills
 ```
 
 **Claude Code**
 
 ```sh
-claude plugin marketplace add "$PWD"
+claude plugin marketplace add kimpfajardo/monokim-skills
 claude plugin install structly-skill@monokim-skills
 ```
 
-The plugin contains all three skills and one shared reader. Keep the plugin together. For a client that loads only individual skill folders, use `structly-skill.zip` or copy the full `skills/structly-skill/` folder. That version exposes all three reader commands through one skill. Remove older standalone copies before enabling the plugin.
+The [plugin ZIP](https://github.com/kimpfajardo/monokim-skills/releases/download/structly-skill--v1.0.0/structly-skill-plugin.zip) contains all three skills and one shared reader. Keep the plugin together. For a client that loads only individual skill folders, use the [standalone ZIP](https://github.com/kimpfajardo/monokim-skills/releases/download/structly-skill--v1.0.0/structly-skill.zip) or copy the full `skills/structly-skill/` folder. That version exposes all three reader commands through one skill. Remove older standalone copies before enabling the plugin.
 
-To remove the plugin, run `codex plugin remove structly-skill@monokim-skills` or `claude plugin uninstall structly-skill@monokim-skills`. Reinstall from the updated checkout to change versions. Start a new session after installation.
+To remove the plugin, run `codex plugin remove structly-skill@monokim-skills` or `claude plugin uninstall structly-skill@monokim-skills`. Start a new session after installation.
 
 ## Use it in your website project
 
@@ -51,7 +51,7 @@ The local reader uses only Node.js built-ins. It reads the files you name, print
 
 ## Try the sample reports
 
-Run from the collection root. These commands read synthetic reports and leave website files unchanged.
+Run from the collection root. For a local install in a separate test profile, replace `kimpfajardo/monokim-skills` in the marketplace command above with `"$PWD"`. These commands read synthetic reports and leave website files unchanged.
 
 ```sh
 reader=plugins/structly-skill/skills/structly-skill/scripts/report.mjs
