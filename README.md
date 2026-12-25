@@ -4,7 +4,7 @@ A collection of [Agent Skills](https://agentskills.io/specification) for Codex, 
 
 ## <img src="plugins/speak-easy/skills/speak-easy/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Speak Easy](plugins/speak-easy/) 2.5.0
 
-Get natural replies without canned agreement, forced contrasts or lists padded to three. **Speak Easy** writes and rewrites. **Speak Easy Voice** learns how you write and uses it in every project. **Speak Easy Check** points out made-up claims and scripted lines before you send.
+Get natural replies without canned agreement, forced contrasts or lists padded to three. **Speak Easy** writes and rewrites. **Speak Easy Style** learns how you write and uses it in every project. **Speak Easy Check** points out made-up claims and scripted lines before you send.
 
 **[Copy the instructions](plugins/speak-easy/skills/speak-easy/SKILL.md#writing-instructions)** for everyday replies or **[download the skill ZIP](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.zip)** for a client that accepts Agent Skills archives. See [setup and examples](plugins/speak-easy/) for other options.
 

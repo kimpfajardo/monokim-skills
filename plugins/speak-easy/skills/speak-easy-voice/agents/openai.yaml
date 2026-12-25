@@ -1,4 +1,0 @@
-interface:
-  display_name: "Speak Easy Voice"
-  short_description: "Teach your assistant how you write, once for every project"
-  default_prompt: "Use $speak-easy-voice to learn my voice from messages I wrote."

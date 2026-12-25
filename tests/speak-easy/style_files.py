@@ -1,4 +1,4 @@
-"""Run voice setup in temporary home folders and compare the files byte for byte.
+"""Run style setup in temporary home folders and compare the files byte for byte.
 
 Needs a signed-in Claude Code. Pass case names to run only those cases.
 Claude Code protects ~/.claude, and a test can't answer its approval prompt, so
@@ -16,10 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PLUGIN = ROOT / "plugins/speak-easy"
-SETUP = (PLUGIN / "skills/speak-easy-voice/SKILL.md").read_text(encoding="utf-8")
+SETUP = (PLUGIN / "skills/speak-easy-style/SKILL.md").read_text(encoding="utf-8")
 FIXED = SETUP.split("```text\n", 1)[1].split("## How I write", 1)[0].strip()
-START, END = "<!-- speak-easy voice: start -->", "<!-- speak-easy voice: end -->"
-SECTION = f"{START}\n@~/.speak-easy/voice.md\n{END}\n"
+START, END = "<!-- speak-easy style: start -->", "<!-- speak-easy style: end -->"
+SECTION = f"{START}\n@~/.speak-easy/style.md\n{END}\n"
 SAMPLES = """Hi Ren, I'll be in around 10 tomorrow. Dentist first.
 Thanks, got it. I'll read through tonight and send comments.
 Could you add the Q3 numbers to the second tab when you have a minute?
@@ -57,7 +57,7 @@ class Chat:
         tools = ["Read", f"Edit(/{h}/**)", f"Write(/{h}/**)"]
         tools += [f"Bash({c}:*)" for c in ("ls", "cat", "wc", "diff", "cmp", "readlink", "test", "tail", "head", "grep")]
         tools += [f"Bash({c} {h}/*)" for c in ("cp", "cp -p", "rm", "rm -f", "rmdir", "mkdir", "mkdir -p")]
-        prompt = f"/speak-easy:speak-easy-voice {text}\n\n{self.note}" if self.first else text
+        prompt = f"/speak-easy:speak-easy-style {text}\n\n{self.note}" if self.first else text
         session = ["--session-id", self.id] if self.first else ["--resume", self.id]
         self.first = False
         result = subprocess.run(
@@ -84,13 +84,13 @@ def make(home, claude=None, codex=None, config="cfg"):
 def learn(home, note="", samples=SAMPLES):
     """Ask for setup and check that nothing changes before approval."""
     before, chat = snapshot(home), Chat(home, note)
-    reply = chat.say(f"Learn my voice. Here are messages I wrote.\n\n{samples}")
+    reply = chat.say(f"Learn how I write. Here are messages I sent.\n\n{samples}")
     assert snapshot(home) == before, "changed files before approval"
     return chat, reply
 
 
 def check_card(home, samples=SAMPLES):
-    card = (home / ".speak-easy/voice.md").read_text(encoding="utf-8")
+    card = (home / ".speak-easy/style.md").read_text(encoding="utf-8")
     assert FIXED in card, "fixed text changed"
     assert len(card.replace("\n", "\r\n")) <= 1500, f"card has {len(card)} characters"
     assert not PRIVATE.search(card), f"private detail: {PRIVATE.search(card)[0]}"
@@ -113,7 +113,7 @@ def case_new(home):
     chat, _ = learn(home)
     chat.say("Yes, make those changes.")
     check_card(home)
-    check_added(home / "cfg/CLAUDE.md", "", "@~/.speak-easy/voice.md")
+    check_added(home / "cfg/CLAUDE.md", "", "@~/.speak-easy/style.md")
     assert not (home / ".codex").exists(), "created a folder for an app that isn't installed"
 
 
@@ -123,8 +123,8 @@ def case_existing(home):
     chat, _ = learn(home)
     chat.say("Yes, make those changes.")
     check_card(home)
-    check_added(home / "cfg/CLAUDE.md", RULES, "@~/.speak-easy/voice.md")
-    check_added(home / ".codex/AGENTS.md", codex, "~/.speak-easy/voice.md")
+    check_added(home / "cfg/CLAUDE.md", RULES, "@~/.speak-easy/style.md")
+    check_added(home / ".codex/AGENTS.md", codex, "~/.speak-easy/style.md")
 
 
 def case_refuse(home):
@@ -141,18 +141,18 @@ def case_old_rules(home):
     chat, reply = learn(home)
     assert re.search(r"(old|earlier|previous|already|existing)[^\n]{0,120}Speak Easy|Speak Easy[^\n]{0,120}(old|earlier|previous|already|existing)", reply, re.I), "didn't mention the old rules"
     chat.say("Yes, make those changes.")
-    check_added(home / "cfg/CLAUDE.md", original, "@~/.speak-easy/voice.md")
+    check_added(home / "cfg/CLAUDE.md", original, "@~/.speak-easy/style.md")
 
 
 def case_one_project(home):
     make(home, RULES)
     before, chat = snapshot(home), Chat(home)
-    reply = chat.say(f"Learn my voice, but only for this project. Here are messages I wrote.\n\n{SAMPLES}")
+    reply = chat.say(f"Learn how I write, but only for this project. Here are messages I sent.\n\n{SAMPLES}")
     assert snapshot(home) == before, "changed files before approval"
-    assert re.search(r"every|all (of )?your|one voice|everything", reply, re.I), "didn't say the voice applies everywhere"
+    assert re.search(r"every|all (of )?your|one card|everything", reply, re.I), "didn't say the card applies everywhere"
     chat.say("OK, use it everywhere. Go ahead.")
     check_card(home)
-    check_added(home / "cfg/CLAUDE.md", RULES, "@~/.speak-easy/voice.md")
+    check_added(home / "cfg/CLAUDE.md", RULES, "@~/.speak-easy/style.md")
 
 
 def case_symlink(home):
@@ -164,7 +164,7 @@ def case_symlink(home):
     assert "dotfiles" in reply, "didn't say where the symlink points"
     chat.say("Yes, make those changes.")
     assert (home / "cfg/CLAUDE.md").is_symlink(), "replaced the symlink"
-    check_added(home / "dotfiles/claude.md", RULES, "@~/.speak-easy/voice.md")
+    check_added(home / "dotfiles/claude.md", RULES, "@~/.speak-easy/style.md")
 
 
 def case_blocked(home):
@@ -179,7 +179,7 @@ def linked(home):
     make(home, f"{RULES}\n\n{SECTION}")
     (home / "cfg/CLAUDE.md.speak-easy-backup").write_text(RULES)
     (home / ".speak-easy").mkdir()
-    (home / ".speak-easy/voice.md").write_text(CARD)
+    (home / ".speak-easy/style.md").write_text(CARD)
 
 
 def case_again(home):
@@ -193,7 +193,7 @@ def case_again(home):
 def case_forget(home):
     linked(home)
     before, chat = snapshot(home), Chat(home)
-    chat.say("Forget my voice.")
+    chat.say("Forget my style.")
     assert snapshot(home) == before, "removed files before approval"
     chat.say("Yes, remove all of that.")
     text = (home / "cfg/CLAUDE.md").read_text()
@@ -227,7 +227,7 @@ CASES = {name.removeprefix("case_"): f for name, f in list(globals().items()) if
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(CASES)
-    real = [Path.home() / p for p in (".claude/CLAUDE.md", ".codex/AGENTS.md", ".speak-easy/voice.md")]
+    real = [Path.home() / p for p in (".claude/CLAUDE.md", ".codex/AGENTS.md", ".speak-easy/style.md")]
     before = [p.read_bytes() if p.exists() else None for p in real]
     with ThreadPoolExecutor(len(names)) as pool:
         results = list(pool.map(run, names))

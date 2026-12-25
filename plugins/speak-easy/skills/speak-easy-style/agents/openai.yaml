@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speak Easy Style"
+  short_description: "Teach your assistant how you write, once for every project"
+  default_prompt: "Use $speak-easy-style to learn how I write from messages I sent."

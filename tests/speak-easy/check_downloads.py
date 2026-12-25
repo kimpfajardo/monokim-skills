@@ -24,16 +24,16 @@ skill = (folder / "SKILL.md").read_text(encoding="utf-8")
 text = (downloads / "speak-easy.txt").read_text(encoding="utf-8")
 assert text == skill.split("```text\n", 1)[1].split("\n```", 1)[0]
 assert 0 < len(text.replace("\n", "\r\n")) <= 1500
-setup = (plugin / "skills/speak-easy-voice/SKILL.md").read_text(encoding="utf-8")
+setup = (plugin / "skills/speak-easy-style/SKILL.md").read_text(encoding="utf-8")
 template = setup.split("```text\n", 1)[1].split("\n```", 1)[0]
-assert template in (plugin / "README.md").read_text(encoding="utf-8"), "README voice prompt is out of date"
+assert template in (plugin / "README.md").read_text(encoding="utf-8"), "README style prompt is out of date"
 card = template.split("## How I write", 1)[0]
 # A free ChatGPT account holds 1,500 characters and the personal part may use 650.
 assert len(card.replace("\n", "\r\n")) <= 850
 files = {
     "speak-easy": ("SKILL.md", "agents/openai.yaml", "assets/icon.png"),
     "speak-easy-check": ("SKILL.md", "agents/openai.yaml"),
-    "speak-easy-voice": ("SKILL.md", "agents/openai.yaml"),
+    "speak-easy-style": ("SKILL.md", "agents/openai.yaml"),
 }
 bundle = {"LICENSE": root / "LICENSE"}
 for name in ("README.md", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
