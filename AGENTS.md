@@ -24,7 +24,7 @@ plugins/<name>/
   skills/<name>/SKILL.md
 ```
 
-- Put `name`, a short user-facing `description`, a numeric `X.Y.Z` version, and `license` set to `MIT` in the plugin manifest. Bump only the affected plugin's version when its contents change.
+- Put `name`, a short user-facing `description`, a numeric `X.Y.Z` version, and `license` set to `MIT` in the plugin manifest. Bump only the affected plugin's version when its contents change. Count from its latest GitHub release, so everything unreleased shares one bump.
 - In `SKILL.md`, use [Agent Skills frontmatter](https://agentskills.io/specification) with the same `name` and a `description` that says when to use the skill. Keep the instructions portable. Put any required scripts, references, or assets inside that skill folder so it works on its own.
 - In the plugin README, include one realistic example, setup and install commands, permissions, network access, and local data handling. Explain any required provider features.
 - Keep each plugin self-contained. The [shared marketplace](.claude-plugin/marketplace.json) points to these folders. Generate it from the manifests instead of copying skill instructions between clients.
