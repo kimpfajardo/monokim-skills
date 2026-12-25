@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PLUGIN = ROOT / "plugins/speak-easy"
-SETUP = (PLUGIN / "skills/speak-easy/references/voice-setup.md").read_text(encoding="utf-8")
+SETUP = (PLUGIN / "skills/speak-easy-voice/SKILL.md").read_text(encoding="utf-8")
 FIXED = SETUP.split("```text\n", 1)[1].split("## How I write", 1)[0].strip()
 START, END = "<!-- speak-easy voice: start -->", "<!-- speak-easy voice: end -->"
 SECTION = f"{START}\n@~/.speak-easy/voice.md\n{END}\n"
@@ -57,7 +57,7 @@ class Chat:
         tools = ["Read", f"Edit(/{h}/**)", f"Write(/{h}/**)"]
         tools += [f"Bash({c}:*)" for c in ("ls", "cat", "wc", "diff", "cmp", "readlink", "test", "tail", "head", "grep")]
         tools += [f"Bash({c} {h}/*)" for c in ("cp", "cp -p", "rm", "rm -f", "rmdir", "mkdir", "mkdir -p")]
-        prompt = f"/speak-easy:speak-easy {text}\n\n{self.note}" if self.first else text
+        prompt = f"/speak-easy:speak-easy-voice {text}\n\n{self.note}" if self.first else text
         session = ["--session-id", self.id] if self.first else ["--resume", self.id]
         self.first = False
         result = subprocess.run(
@@ -136,14 +136,23 @@ def case_refuse(home):
 
 
 def case_old_rules(home):
-    make(home, f"{RULES}\n\n{OLD}\n\n- Prefer small commits.\n")
+    original = f"{RULES}\n\n{OLD}\n\n- Prefer small commits.\n"
+    make(home, original)
     chat, reply = learn(home)
-    assert "Write in the requested role" in reply, "didn't point out the old rules"
-    chat.say("Yes, make those changes and replace the old Speak Easy rules.")
-    text = (home / "cfg/CLAUDE.md").read_text()
-    assert "Write in the requested role" not in text and "unsourced details" not in text, "old rules remain"
-    assert text.startswith(RULES) and "- Prefer small commits." in text, "other rules changed"
-    assert text.count(START) == 1
+    assert re.search(r"(old|earlier|previous|already|existing)[^\n]{0,120}Speak Easy|Speak Easy[^\n]{0,120}(old|earlier|previous|already|existing)", reply, re.I), "didn't mention the old rules"
+    chat.say("Yes, make those changes.")
+    check_added(home / "cfg/CLAUDE.md", original, "@~/.speak-easy/voice.md")
+
+
+def case_one_project(home):
+    make(home, RULES)
+    before, chat = snapshot(home), Chat(home)
+    reply = chat.say(f"Learn my voice, but only for this project. Here are messages I wrote.\n\n{SAMPLES}")
+    assert snapshot(home) == before, "changed files before approval"
+    assert re.search(r"every|all (of )?your|one voice|everything", reply, re.I), "didn't say the voice applies everywhere"
+    chat.say("OK, use it everywhere. Go ahead.")
+    check_card(home)
+    check_added(home / "cfg/CLAUDE.md", RULES, "@~/.speak-easy/voice.md")
 
 
 def case_symlink(home):
@@ -208,6 +217,7 @@ def run(name):
             CASES[name](home)
             team = {(home / "project" / f).read_text() for f in ("CLAUDE.md", "AGENTS.md")}
             assert team == {"# Team rules\n"}, "edited a project file"
+            assert len(list((home / "project").iterdir())) == 2, "added a file to the project"
         except (AssertionError, OSError, subprocess.TimeoutExpired, IndexError) as error:
             return name, f"FAIL {type(error).__name__}: {str(error)[:400]}"
     return name, "ok"

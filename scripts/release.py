@@ -1,4 +1,4 @@
-"""Build the primary skill, optional text instructions and a full plugin ZIP for multi-skill installs."""
+"""Build a ZIP for each skill that works alone, optional text instructions and a full plugin ZIP for multi-skill installs."""
 
 import sys
 from pathlib import Path
@@ -15,13 +15,18 @@ skill = (folder / "SKILL.md").read_bytes()
 if b"\r" in skill:
     raise SystemExit("Check the files out again with LF line endings before building")
 
-files = {"LICENSE": root / "LICENSE"}
-files |= {p.relative_to(folder).as_posix(): p for p in sorted(folder.rglob("*")) if p.is_file()}
 out.mkdir(parents=True, exist_ok=True)
-with ZipFile(out / f"{name}.zip", "w", ZIP_DEFLATED) as archive:
-    for path, source in files.items():
-        archive.write(source, f"{name}/{path}")
-if any(path.parent != folder for path in (plugin / "skills").glob("*/SKILL.md")):
+skills = sorted(path.parent for path in (plugin / "skills").glob("*/SKILL.md"))
+for each in skills:
+    # A skill that reaches into a sibling folder only works inside the full plugin.
+    if each != folder and b"../" in (each / "SKILL.md").read_bytes():
+        continue
+    with ZipFile(out / f"{each.name}.zip", "w", ZIP_DEFLATED) as archive:
+        archive.write(root / "LICENSE", f"{each.name}/LICENSE")
+        for path in sorted(each.rglob("*")):
+            if path.is_file():
+                archive.write(path, f"{each.name}/{path.relative_to(each).as_posix()}")
+if len(skills) > 1:
     with ZipFile(out / f"{name}-plugin.zip", "w", ZIP_DEFLATED) as archive:
         archive.write(root / "LICENSE", "LICENSE")
         for path in sorted(plugin.rglob("*")):

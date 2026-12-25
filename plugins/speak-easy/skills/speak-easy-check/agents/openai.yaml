@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speak Easy Check"
+  short_description: "Find made-up claims and scripted lines before you send"
+  default_prompt: "Use $speak-easy-check to check this draft before I send it."

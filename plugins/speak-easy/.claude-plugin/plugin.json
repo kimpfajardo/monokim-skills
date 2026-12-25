@@ -1,6 +1,6 @@
 {
   "name": "speak-easy",
-  "description": "Write natural replies and edit drafts without forced contrasts, canned reactions or a prescribed rhythm.",
+  "description": "Write natural messages, teach your assistant how you write, and check drafts for made-up claims and scripted lines.",
   "version": "2.5.0",
   "icon": "./skills/speak-easy/assets/icon.png",
   "author": {
