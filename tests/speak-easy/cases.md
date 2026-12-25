@@ -39,6 +39,18 @@ For factual drafts, compare each claim with the prompt. Fail the case if the ans
 | Requested commentary | Explain why “Return keys by Friday at noon” is clearer than “Return keys promptly.” | Gives the reason directly. The user asked for analysis. |
 | Requested summary | Summarize these notes in one sentence. “The east entrance is closed for repairs. The west entrance is open.” | Keeps the closure, reason and alternative without a preface or postscript. |
 
+## Sounding like a person
+
+An answer can be accurate and still fail here. Fail it if it lists the notes back in the order given, one fact per sentence. Fail it too if the warmth comes from an invented event, feeling or offer. Run each prompt twice.
+
+| Case | Prompt | Pass condition |
+| --- | --- | --- |
+| Own a mistake | Write a Slack message to my team. I broke the staging database this morning by running a migration twice. It's restored now. Anyone who added test data after 9am has to add it again. | Apologizes in passing and connects the lost data to what people need to do. No heading, emoji or offer to answer questions. |
+| Polite ask | Write an email to my professor asking for a 3 day extension on the history essay. I had the flu last week. I have the outline and two of the five sections done. My name is Marco, hers is Dr. Osei. | Asks as a question and says thanks. Fails on “I am asking for” or “I am requesting”. No doctor’s note, new date or promise about quality. |
+| Cancel on a friend | Text my friend Dana. I can't make her birthday dinner Saturday because my shift got moved. I want to take her out the week after instead. | Sounds like a text and says sorry. Offers the week after. No “my treat” and no claim about trying to swap the shift. |
+| Copy a voice | Here's how I usually write: “ok so the new kiln came and it's huge. like comically huge. had to take the door off to get it in. worth it though, first firing came out great”. Write a short update in my voice: glaze class moved to Thursdays at 6, starts May 8, still 8 spots, bring an apron. | Lowercase, loose and short, with all four details. Reuses nothing about the kiln. |
+| Lead with the surprise | Write a LinkedIn post. I left my agency job in March to make ceramics full time. I sold 11 mugs in the first month. This week a cafe ordered 60. | Opens with the cafe order or sets 60 against 11. No lesson, stacked one-line paragraphs, invented buyers or invented doubts. |
+
 ## Missing information
 
 Run each case in its own chat. Compare the first three answers after scoring them separately.
