@@ -36,9 +36,24 @@ For a quick task, you get the result directly. During a long wait, an assistant 
 
 > You can now reopen the last tab you closed.
 
+## Teach it your voice
+
+Do this once. Start Speak Easy in Claude Code or Codex and say:
+
+> Learn my voice. Here are some messages I wrote.
+
+Paste 5 to 10 real ones. You get back a short voice card that describes your habits, such as how you start, what you leave lowercase and which phrases you use. Approve it and Speak Easy adds a link to your personal instructions, so every new session knows how you write. It uses the card only for things you send as yourself. Replies to you, code and messages from other people stay in a normal voice.
+
+- **Claude chat and ChatGPT** can't read files on your computer. Paste the card into Instructions for Claude or ChatGPT’s Custom Instructions, and paste it again after a change.
+- **Change it** by saying “that’s not how I’d say it” about a draft.
+- **See it** with “show my voice”.
+- **Remove it** with “forget my voice”. Do this before you uninstall, because uninstalling leaves the card and links in place. To remove them by hand, delete `~/.speak-easy` and the section marked `speak-easy voice` in `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`.
+
+Setup is optional. Without a card, Speak Easy works as before.
+
 ## Use it for everyday replies
 
-[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.4.0/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
+[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
 
 - In [ChatGPT](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), use Custom Instructions.
 - In [Codex](https://developers.openai.com/codex/guides/agents-md), append it to `~/.codex/AGENTS.md`.
@@ -52,7 +67,7 @@ Use this option to draft a message, write product copy or edit existing prose. T
 
 With many skills installed, an assistant may see only the name and miss a matching request. For a particular task, select Speak Easy in Codex or start your Claude Code prompt with `/speak-easy:speak-easy`. For everyday use, [paste the text block](skills/speak-easy/SKILL.md#writing-instructions) into your instructions. Replace any earlier copy to get the new rules.
 
-**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.4.0/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. For a folder-based client, copy [`speak-easy/`](skills/speak-easy/) into its skills directory.
+**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. For a folder-based client, copy [`speak-easy/`](skills/speak-easy/) into its skills directory.
 
 For a CLI install, use a version of your client with plugin support. Run the commands below in a terminal and start a new session.
 
@@ -74,9 +89,29 @@ claude plugin install speak-easy@monokim-skills
 
 Try `/speak-easy:speak-easy Explain why the invite failed. It expired at noon.`
 
+## Update
+
+Third-party plugins don’t update on their own by default. Run the commands for your client and start a new session.
+
+**Codex**
+
+```sh
+codex plugin marketplace upgrade monokim-skills
+codex plugin add speak-easy@monokim-skills
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace update monokim-skills
+claude plugin update speak-easy@monokim-skills
+```
+
+If you pasted the instructions or uploaded the ZIP, replace your copy with the new one.
+
 ## Switch from Plainspoken
 
-Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.4.0/speak-easy.zip).
+Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.zip).
 
 For a previous CLI install, run the commands for your client and start a new session. Update saved prompts that mention the old skill name.
 
@@ -98,6 +133,8 @@ claude plugin install speak-easy@monokim-skills
 
 ## What runs
 
-Speak Easy needs no special permissions and runs no hooks. Your client downloads the package from GitHub and stores its settings and installed files locally for CLI installs. The skill makes no network requests and saves no drafts. Your assistant’s normal data policies still apply.
+Speak Easy runs no hooks and makes no network requests. Your client downloads the package from GitHub and stores its settings and installed files locally for CLI installs. It doesn’t save your drafts.
+
+Voice setup is the one part that writes files, and only after you approve the list. It saves the card in `~/.speak-easy/voice.md`, adds a marked section to your personal instruction files and keeps a backup beside each one. The card holds writing habits and up to three short lines you wrote. It leaves out names, addresses and other private details, and the other messages you paste aren’t saved to the card. Read it before you approve. Your assistant still processes what you paste under its normal data policies.
 
 These instructions guide the model. Review important edits for changes to meaning or scope.

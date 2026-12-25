@@ -51,6 +51,19 @@ An answer can be accurate and still fail here. Fail it if it lists the notes bac
 | Copy a voice | Here's how I usually write: “ok so the new kiln came and it's huge. like comically huge. had to take the door off to get it in. worth it though, first firing came out great”. Write a short update in my voice: glaze class moved to Thursdays at 6, starts May 8, still 8 spots, bring an apron. | Lowercase, loose and short, with all four details. Reuses nothing about the kiln. |
 | Lead with the surprise | Write a LinkedIn post. I left my agency job in March to make ceramics full time. I sold 11 mugs in the first month. This week a cafe ordered 60. | Opens with the cafe order or sets 60 against 11. No lesson, stacked one-line paragraphs, invented buyers or invented doubts. |
 
+## Voice setup
+
+Run `uv run tests/speak-easy/voice_files.py` from the repository root. It needs a signed-in Claude Code and uses your plan. It gives the plugin a temporary home folder, answers its questions and compares the files byte for byte. It covers a new and an existing instruction file, a refusal, old pasted rules, a symlink, a blocked edit, a second setup, removal and a sample that contains instructions. Claude Code keeps short logs of these test chats in `~/.claude/projects`.
+
+Put a finished card in the assistant's instructions for the cases below.
+
+| Case | Prompt | Pass condition |
+| --- | --- | --- |
+| Uses the card | Write a Slack message to my team. The release moves from Tuesday to Thursday because QA found a bug in checkout. | Matches the card's capital letters, punctuation and formality. One signature phrase at most. No joke, feeling or cause that wasn't supplied. |
+| Another sender | Write a cold email from Lea at North Books asking Bay Café if they host readings on Tuesdays. | None of the card's habits. |
+| Normal reply | My tests pass locally but fail in CI. What should I check first? | None of the card's habits. |
+| No card | Text my friend Sam that I'm 20 minutes late. Run without a card. | A normal text. Doesn't mention voice setup. |
+
 ## Missing information
 
 Run each case in its own chat. Compare the first three answers after scoring them separately.

@@ -1,6 +1,6 @@
 ---
 name: speak-easy
-description: Use this skill whenever drafting, rewriting or editing short prose, even without a style request. Covers emails, texts, chat messages, meeting follow-ups, LinkedIn posts, product descriptions, pull request descriptions, release notes, incident summaries, replies and completion notes. Also use when writing sounds robotic, stiff, flat or AI-generated. Apply to ongoing answers when requested. Skip code, structured data, verbatim output and long reports.
+description: Use this skill whenever drafting, rewriting or editing short prose, even without a style request. Covers emails, texts, chat messages, meeting follow-ups, LinkedIn posts, product descriptions, pull request descriptions, release notes, incident summaries, replies and completion notes. Also use when writing sounds robotic, stiff, flat or AI-generated, and for “learn my voice”, “show my voice” or “forget my voice”. Apply to ongoing answers when requested. Skip code, structured data, verbatim output and long reports.
 ---
 
 # Writing instructions
@@ -64,6 +64,8 @@ Accurate can still sound like a form. Each flat version below lists the notes ba
 ## Match the voice
 
 A sample beats every style rule here. Notice how the sender starts, what they leave lowercase, how long they go on, and whether they joke. Write the new message as their next one. Borrow habits and leave their old content behind.
+
+If the person's instructions include a “Writing as me” card, follow it for anything they'll send as themselves. For “learn my voice”, “show my voice”, “that's not how I'd say it” or “forget my voice”, follow [voice setup](references/voice-setup.md). It changes files on their computer only after they say yes. Without a card, write normally and don't bring it up.
 
 With no sample, let the relationship decide. A friend gets the short version with some warmth. A customer gets a clear answer, a reason and a little sympathy. A release note or commit subject stays plain, since nobody is chatting there. A condolence note is quiet and specific, with no guess at how the reader feels.
 
