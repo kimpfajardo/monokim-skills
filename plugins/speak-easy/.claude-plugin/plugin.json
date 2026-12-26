@@ -1,7 +1,7 @@
 {
   "name": "speak-easy",
-  "description": "Write natural messages, teach your assistant how you write, and check drafts for made-up claims and scripted lines.",
-  "version": "2.4.0",
+  "description": "Write natural messages, teach your assistant how you write, check drafts for made-up claims and scripted lines, and clean up the copy inside an app.",
+  "version": "2.5.0",
   "icon": "./skills/speak-easy/assets/icon.png",
   "author": {
     "name": "monokim"

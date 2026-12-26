@@ -1,0 +1,4 @@
+interface:
+  display_name: "Speak Easy UI"
+  short_description: "Clean AI slop out of the text inside your app"
+  default_prompt: "Use $speak-easy-ui to clean up the copy in this app."

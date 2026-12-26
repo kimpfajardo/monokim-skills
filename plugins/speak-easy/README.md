@@ -4,13 +4,14 @@ Speak Easy writes what you'd say to the person reading. It apologizes when you b
 
 > fix(exports): prevent duplicate rows in CSV files
 
-The plugin has three skills. Install it once and use the one you need.
+The plugin has four skills. Install it once and use the one you need.
 
 | Skill | Use it to |
 | --- | --- |
 | **Speak Easy** | Write a message or rewrite a draft |
 | **Speak Easy Style** | Teach your assistant how you write |
 | **Speak Easy Check** | Find made-up claims and scripted lines without changing the draft |
+| **Speak Easy UI** | Clean up the text inside an app you're building |
 
 ## Write or rewrite
 
@@ -116,9 +117,24 @@ Paste a draft and the notes behind it. Start with `/speak-easy:speak-easy-check`
 
 It leaves the draft alone until you ask for a new version. Without notes, it says which facts it couldn't check. It won't tell you whether AI wrote something, because the text alone can't show that.
 
+## Clean up an app's text
+
+Apps built with AI tend to repeat the prompt on screen. Ask for a calm pantry tracker that isn't a spreadsheet and the home page says “Your calm corner. No spreadsheets.” Open the project and start with `/speak-easy:speak-easy-ui` in Claude Code, or select Speak Easy UI in Codex.
+
+> Clean up the copy in this app.
+
+| Before | After |
+| --- | --- |
+| Your Pantry, Organized | Pantry |
+| Browse, search and manage all of your pantry items in one convenient place. | *removed* |
+| Your pantry is feeling a little lonely! | No items yet |
+| Larder stores everything in your browser's localStorage, so there's no backend, no accounts and no complexity. If you clear your browser data, your items are erased. | Saved in this browser only. Clearing your browser data erases your items. |
+
+It edits your source files, so commit your work first and review the diff. It goes through the app three times, by file, by word and by screen. A temporary checklist tracks what's finished, so later passes don't start over. Limits, prices, warnings, consent text and saved values stay. A review or customer count it can't confirm stays too, and it tells you about it. To see the problems without any edits, ask it to list them.
+
 ## Use it for everyday replies
 
-[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.4.0/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
+[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
 
 - In [ChatGPT](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), use Custom Instructions.
 - In [Codex](https://developers.openai.com/codex/guides/agents-md), append it to `~/.codex/AGENTS.md`.
@@ -132,7 +148,7 @@ Use this option to draft a message, write product copy or edit existing prose. T
 
 With many skills installed, an assistant may see only the name and miss a matching request. For a particular task, select Speak Easy in Codex or start your Claude Code prompt with `/speak-easy:speak-easy`. For everyday use, [paste the text block](skills/speak-easy/SKILL.md#writing-instructions) into your instructions. Replace any earlier copy to get the new rules.
 
-**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.4.0/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. Each skill has its own ZIP, so add [speak-easy-style.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.4.0/speak-easy-style.zip) and [speak-easy-check.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.4.0/speak-easy-check.zip) if you want them. For a folder-based client, copy the folders you want from [`skills/`](skills/) into its skills directory.
+**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. Each skill has its own ZIP, so add [speak-easy-style.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy-style.zip), [speak-easy-check.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy-check.zip) and [speak-easy-ui.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy-ui.zip) if you want them. For a folder-based client, copy the folders you want from [`skills/`](skills/) into its skills directory.
 
 For a CLI install, use a version of your client with plugin support. Run the commands below in a terminal and start a new session.
 
@@ -176,7 +192,7 @@ If you pasted the instructions or uploaded the ZIP, replace your copy with the n
 
 ## Switch from Plainspoken
 
-Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.4.0/speak-easy.zip).
+Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.zip).
 
 For a previous CLI install, run the commands for your client and start a new session. Update saved prompts that mention the old skill name.
 
@@ -200,6 +216,6 @@ claude plugin install speak-easy@monokim-skills
 
 Speak Easy runs no hooks and makes no network requests. Your client downloads the package from GitHub and stores its settings and installed files locally for CLI installs. It doesn’t save your drafts.
 
-Speak Easy Style is the one skill that writes files, and only after you approve the list. It saves the card in `~/.speak-easy/style.md`, adds a marked section to your personal instruction files and keeps a backup beside each one. The card holds writing habits and up to three short lines you wrote. It leaves out names, addresses and other private details, and the other messages you paste aren’t saved to the card. Read it before you approve. Your assistant still processes what you paste under its normal data policies.
+Two skills write files. Speak Easy UI edits the text in the project you point it at and deletes its temporary checklist when it's done. Speak Easy Style writes only after you approve the list. It saves the card in `~/.speak-easy/style.md`, adds a marked section to your personal instruction files and keeps a backup beside each one. The card holds writing habits and up to three short lines you wrote. It leaves out names, addresses and other private details, and the other messages you paste aren’t saved to the card. Read it before you approve. Your assistant still processes what you paste under its normal data policies.
 
 These instructions guide the model. Review important edits for changes to meaning or scope.

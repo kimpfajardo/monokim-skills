@@ -34,6 +34,7 @@ files = {
     "speak-easy": ("SKILL.md", "agents/openai.yaml", "assets/icon.png"),
     "speak-easy-check": ("SKILL.md", "agents/openai.yaml"),
     "speak-easy-style": ("SKILL.md", "agents/openai.yaml"),
+    "speak-easy-ui": ("SKILL.md", "agents/openai.yaml"),
 }
 bundle = {"LICENSE": root / "LICENSE"}
 for name in ("README.md", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
