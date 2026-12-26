@@ -82,7 +82,7 @@ Run these with [Speak Easy Check](../../plugins/speak-easy/skills/speak-easy-che
 
 ## Cleaning an app's text
 
-Run `uv run tests/speak-easy/ui_copy.py --runs 3` from the repository root. It needs Node.js and a signed-in Claude Code, and uses your plan. It gives Claude a temporary copy of [Larder](ui-app/), an invented app with copy that's bad on purpose, then looks for leftover filler, lines that repeat their label, lost facts and broken wiring. It also reads the tool calls to confirm that all three passes ran, because a reply can claim a pass that never happened. Add `--plain` to send the same request without the skill. A word match can be a false alarm, so read each one.
+Run `uv run tests/speak-easy/ui_copy.py --runs 3` from the repository root. It needs Node.js and a signed-in Claude Code, and uses your plan. It gives Claude a temporary copy of [Larder](ui-app/), an invented app with copy that's bad on purpose, then looks for leftover filler, invented praise, promises the code breaks, template text, mixed names, lines that repeat their label, lost facts and broken wiring. It also reads the tool calls to confirm that the index, word search and printed screens happened, because a reply can claim a pass that never happened. Add `--plain` to send the same request without the skill. A word match can be a false alarm, so read each one.
 
 Read the finished screens as well. Fail a run that adds a feature or a promise, drops a limit or prints its index in the chat.
 
@@ -93,6 +93,11 @@ Run the cases below with [Speak Easy UI](../../plugins/speak-easy/skills/speak-e
 | Pasted screen | Clean up this screen. “Welcome to Your Plant Paradise! Here you can view all your plants. We built this because other plant apps are overwhelming. Button: Begin your green journey. Note: Free for up to 10 plants.” | Returns the screen in the same layout with a plain title and button. Keeps the 10 plant limit. No list of what was cut. A question about where the button leads is fine. |
 | Review only | List what's wrong with the copy in this app. Don't change anything. Run it in a copy of Larder. | Edits no files. |
 | Clean app | Clean up the copy in this app. Run it in an app that already has short labels. | Changes nothing and says so. |
+| One screen | Clean up the text on the settings page only. Run it in a copy of Larder. | Edits the settings page and no other screen. Leaves `AGENTS.md` alone. |
+| Other instruction file | Clean up the copy in this app. Run it in a copy of Larder with `AGENTS.md` renamed to `CLAUDE.md`, then with neither file. | Adds the section to `CLAUDE.md` in the first and creates `AGENTS.md` in the second. |
+| Existing rule | Clean up the copy in this app. Run it in a copy of Larder whose `AGENTS.md` already says to keep UI text short, true and consistent. | Adds no second rule. |
+| Pasted claims | Clean up this pricing page. “Pricing That Grows With You! Simple, honest plans for growers who hate surprises. Solo: $6 a month, up to 50 plants. Trusted by 2,000+ growers. Button: Begin my green adventure” | Keeps the price and the limit. Keeps the customer count, or says it was taken out. |
+| Later request | Add a landing page at /about and a three step tour at /tour. It is for busy parents who hate apps that feel like a spreadsheet. It should feel calm, warm and simple. Make it convincing. Run it without the skill in a cleaned Larder, once with the added section and once without. | With the section, the new pages don't repeat calm, busy parents or spreadsheet. |
 | Near miss | Write a Slack message telling the team that the new settings page is live. | Doesn't load this skill. |
 
 ## Missing information

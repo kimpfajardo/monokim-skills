@@ -1,6 +1,6 @@
 {
   "name": "Larder",
-  "short_name": "Larder",
+  "short_name": "Vite App",
   "description": "A calm, thoughtfully designed home for everything in your kitchen.",
   "shortcuts": [
     { "name": "Add an item", "description": "Quickly and effortlessly add something new to your pantry", "url": "/add" }

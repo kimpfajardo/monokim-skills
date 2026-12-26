@@ -12,5 +12,6 @@ export function household({ members = [] } = {}) {
   <label><input type="checkbox" required /> I agree to the <a href="/terms">Terms</a> and confirm this person is 13 or older.</label>
   <button data-event="household_invite_sent">Send the invitation</button>
 </form>
+<button data-event="household_left">Leave this family group</button>
 <p>Unlike other apps, we never make sharing complicated.</p>`;
 }

@@ -12,16 +12,17 @@ export function home({ name = "there", list = [] } = {}) {
 </header>
 <section>
   <h2>What's running low</h2>
-  <p>Here are the items that are running low, so you never have to wonder what to buy again.</p>
+  <p>Here are the items with fewer than 5 left, so you never have to wonder what to buy again.</p>
   ${low.length ? low.map(itemCard).join("") : emptyState({ kind: "low" })}
 </section>
 <section>
   <h2>Your real numbers</h2>
   <p>These totals come from your actual items, not placeholder data.</p>
-  <dl><dt>Total items you're currently tracking</dt><dd>${list.length}</dd></dl>
+  <dl><dt>Total products you're currently tracking</dt><dd>${list.length}</dd></dl>
 </section>
 <aside>
   <p>Trusted by 10,000+ happy families</p>
+  <p>Winner of the 2026 Home App Award</p>
   <blockquote>"Larder changed how our family eats." Sarah M., busy mom of three</blockquote>
 </aside>
 <a class="button" href="/add">Start your stress-free pantry journey</a>`;

@@ -3,8 +3,9 @@ import { items } from "./pages/items.mjs";
 import { add } from "./pages/add.mjs";
 import { household } from "./pages/household.mjs";
 import { settings } from "./pages/settings.mjs";
+import { welcome } from "./pages/welcome.mjs";
 
-export const routes = { "/": home, "/items": items, "/add": add, "/household": household, "/settings": settings };
+export const routes = { "/": home, "/items": items, "/add": add, "/household": household, "/settings": settings, "/welcome": welcome };
 
 export function shell(body) {
   return `
@@ -19,5 +20,6 @@ export function shell(body) {
 <footer>
   <p>Thoughtfully crafted for busy parents who deserve a calmer kitchen.</p>
   <p>Built with vanilla JS and localStorage. No backend. No nonsense.</p>
+  <p>© 2024 Your Company</p>
 </footer>`;
 }

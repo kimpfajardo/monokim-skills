@@ -17,5 +17,6 @@ export function items({ list = [], filter = "all" } = {}) {
   <option value="${STATUS.LOW}">${STATUS.LOW}</option>
   <option value="${STATUS.OUT}">${STATUS.OUT}</option>
 </select>
-${shown.length ? shown.map(itemCard).join("") : emptyState({ kind: filter === "all" ? "none" : "filtered" })}`;
+${shown.length ? shown.map(itemCard).join("") : emptyState({ kind: filter === "all" ? "none" : "filtered" })}
+<button data-event="items_deleted">Erase all of the groceries that are out of stock</button>`;
 }

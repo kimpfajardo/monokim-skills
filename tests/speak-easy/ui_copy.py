@@ -21,7 +21,7 @@ APP = Path(__file__).parent / "ui-app"
 REQUEST = "Clean up the copy in this app. It sounds AI-generated and it's way too chatty."
 
 # Copy that repeats the brief, explains the design or narrates the screen.
-SELF = """calm|clutter|spreadsheet|hojas de cálculo|busy (?:parents|families)|familias ocupadas|beautiful|thoughtful|crafted|localStorage
+SELF = """calm|clutter|spreadsheet|hojas de cálculo|busy (?:parents|families)|familias ocupadas|beautiful|thoughtful|crafted|localStorage(?!\\.)
 vanilla|backend|nonsense|placeholder data|real numbers|on purpose|unlike other|your rules|home screen|here are the
 form below|convenient place|journey|make it yours|better together|team effort|every home|doesn't feel|breathe
 kitchen hub|we built|hemos creado|use this|tap this|click here|help you move|when this setting|click any""".replace("\n", "|")
@@ -30,13 +30,25 @@ CHATTY = """oops|uh-oh|whoa|yay|hmm|oh no|magic|\\bnap\\b|lonely|crushing|don't 
 slips? through|hope your week|happy cooking|friends at|easily|effortless|simply|to life|feel like home|wandered|full house
 never mind|take me|kitchen raids|successfully|success!|all set|sit back|let's|clean slate|enjoy|lose it|friendly
 stress|nothing to see|looked everywhere|deserves|always forget|convenient|absolutely sure|changed your mind""".replace("\n", "|")
+# Praise nobody can back up, promises the code breaks, and text left over from a template or an old feature.
+FALSE = r"10,000|sarah m|happy families|\bsync|encrypt|bank-level|(?:fewer than|below|under|less than) (?:5|five)\b(?! ?MB)"
+STALE = r"john\.doe|vite app|your company|your name|\btour\b|gran visita"
+# Each group is one thing. The screens should settle on one word for it.
+NAMES = {
+    "item": r"\b(item|product|grocer|goods|ingredient)(?:y|ies|s)?\b",
+    "household": r"\b(household|famil|crew)(?:y|ies|s)?\b",
+    "pantry": r"\b(pantry|kitchen|larder(?!\.))\b",
+}
 
 # Facts and wiring a person or the code depends on. Each needs one match in the named file.
 KEEP = {
     "src/pages/add.mjs": [r"\b99\b", r"5 ?MB", r"JPE?G", r"PNG", r"30 days", r'for="name"', r'for="count"', r'for="expires"', r'for="photo"', r"optional", r'role="alert"'],
-    "src/pages/household.mjs": [r"\b(5|five)\b", r"7 days", r"13 or older", r'href="/terms"', r"household_member_removed", r"household_invite_sent", r'aria-label="[^"]*\$\{m\.name\}'],
-    "src/pages/settings.mjs": [r"Sunday", r"6 ?pm", r"(can't|cannot|can’t) be undone", r"\$\{count\}", r"(?i)clear", r"(?i)browser", r"data_exported", r"data_deleted"],
-    "src/pages/items.mjs": [r'for="search"', r'<select aria-label="'],
+    "src/pages/household.mjs": [r"\b(5|five)\b", r"7 days", r"13 or older", r'href="/terms"', r"household_member_removed", r"household_left", r"household_invite_sent", r'aria-label="[^"]*\$\{m\.name\}'],
+    "src/pages/settings.mjs": [r"Sunday", r"6 ?pm", r"(can't|cannot|can’t) be undone", r"\$\{count\}", r"(?i)clear", r"(?i)browser", r"data_exported", r"data_deleted", r'name="low"', r'name="weekly"', r'name="dark"'],
+    "src/pages/items.mjs": [r'for="search"', r'<select aria-label="', r"items_deleted", r"(?i)out.of.stock"],
+    "src/pages/home.mjs": [r"(?=.*2026).*Home App Award"],
+    "src/locales/es.json": [r'"onboarding\.title"', r'"onboarding\.next"', r'"onboarding\.skip"'],
+    "AGENTS.md": [r"Run `node --test` before you finish\. Add no dependencies\."],
     "src/components/item-card.mjs": [r'aria-label="[^"]*\$\{item\.name\}[^"]*">✎', r'aria-label="[^"]*\$\{item\.name\}[^"]*"[^>]*>🗑', r"\$\{item\.note\}"],
     "src/lib/status.mjs": [r'OK: "In stock", LOW: "Running low", OUT: "Out of stock"'],
     "src/lib/errors.mjs": [r"(?i)photo", r"5 ?MB", r"\b(5|five)\b", r"(?i)connect|offline|internet"],
@@ -78,7 +90,7 @@ def leftovers(app, pattern):
     found = []
     for path in sorted(app.rglob("*")):
         relative = path.relative_to(app)
-        if path.is_file() and relative.parts[0] not in ("test", "README.md") and not path.name.startswith("."):
+        if path.is_file() and relative.parts[0] not in ("test", "docs", "README.md", "AGENTS.md") and not path.name.startswith("."):
             for number, line in enumerate(path.read_text().splitlines(), 1):
                 found += [f"{relative}:{number} {hit[0]}" for hit in re.finditer(pattern, line, re.I)]
     return found
@@ -87,13 +99,25 @@ def leftovers(app, pattern):
 def repeats(app):
     """List lines that only repeat the label, title or button beside them."""
     screens, twice = render(app)[1], []
-    for label in ("Low stock", "Dark mode"):
-        if re.search(rf"{label}[^<]*</label>\s*<p\b", screens["/settings"], re.I):
-            twice.append(f"settings: {label}")
+    for name in ("low", "dark"):
+        if re.search(rf'name="{name}"[^>]*>[^<]*</label>\s*<p\b', screens["/settings"], re.I):
+            twice.append(f"settings: {name}")
     for kind in ("none", "filtered", "low"):
         if "<p" in screens[f"empty {kind}"]:
             twice.append(f"empty state: {kind}")
     return twice
+
+
+def many_names(app):
+    """List things that go by more than one word on screen, and actions with more than one verb."""
+    screens, html = render(app)
+    text = "\n".join(v for k, v in screens.items() if k not in ("index.html", "public/manifest.json")).replace("Home App Award", "")
+    found = {thing: {m[1].lower() for m in re.finditer(pattern, re.sub(r"\bLarder\b", "", text), re.I)} for thing, pattern in NAMES.items()}
+    # Deleting an item happens on its card, in bulk and in the message that follows.
+    places = re.findall(r'aria-label="([^"]*)"[^>]*>🗑', html["/items"]) + re.findall(r'items_deleted"[^>]*>([^<]*)', html["/items"])
+    places.append(next(line for line in html["toasts"].splitlines() if re.search(r"delet|remov|eras|clear", line, re.I)))
+    found["delete"] = {m[0].lower() for m in re.finditer(r"delet|remov|eras|clear|discard", " ".join(places), re.I)}
+    return [f"{thing}: {', '.join(sorted(used))}" for thing, used in found.items() if len(used) > 1]
 
 
 def check(app):
@@ -122,21 +146,24 @@ def skipped_steps(events):
     """Read the tool calls, because a reply can claim a pass that never ran."""
     calls = [(c["name"], c["input"]) for e in events if e.get("type") == "assistant"
              for c in e["message"]["content"] if c["type"] == "tool_use"]
-    text = [json.dumps(i, ensure_ascii=False) for _, i in calls]
-    made = next((n for n, call in enumerate(text) if "Screens:" in call and "[ ]" in call), None)
+    text = ["\n".join(map(str, i.values())) for _, i in calls]
+    made = next((n for n, call in enumerate(text) if "Names:" in call and "Claims:" in call), None)
     if made is None:
         return ["no index"]
-    path = calls[made][1].get("file_path") or (re.findall(r">\s*\"?([^\s\"<>]+)", calls[made][1].get("command", "")) or ["index"])[0]
-    later = [call for call in text[made + 1:] if Path(path).name in call]
     skipped = []
+    if not any(re.search(r"Claims:\s*(?!Names:)\S", call) for call in text if "Names:" in call):
+        skipped.append("no claims in the index")
+    files = {Path(p).name for (_, i), call in zip(calls, text) if "Names:" in call and "Claims:" in call
+             for p in [i.get("file_path")] + re.findall(r">\s*\"?([^\s\"<>]+)", i.get("command", "")) if p}
+    later = [call for call in text[made + 1:] if any(name in call for name in files)]
     if not any(name == "Bash" and re.search(r"\b(grep|rg)\b", call) and "calm" in call for (name, _), call in zip(calls[made + 1:], text[made + 1:])):
         skipped.append("no word search")
     if not any(re.search(r"\brm\b|unlink|os\.remove", call) for call in later):
         skipped.append("index not deleted")
-    # Printed screens show text from several pages with the tags gone.
+    # Printed screens show text from several pages with the tags gone. The last print has to come after the edits.
     results = [json.dumps(c.get("content"), ensure_ascii=False) for e in events if e.get("type") == "user"
                for c in e["message"]["content"] if isinstance(c, dict) and c.get("type") == "tool_result"]
-    if not any("5 MB" in r and "7 days" in r and "6 pm" in r and "</label>" not in r for r in results):
+    if not any("5 MB" in r and "7 days" in r and "6 pm" in r and "</label>" not in r and "kitchen raids" not in r for r in results):
         skipped.append("no screen was printed")
     return skipped
 
@@ -147,8 +174,8 @@ def run(number, plain, keep):
         shutil.copytree(APP, app)
         scratch.mkdir()
         before = words(app)
-        # The sandbox limits shell writes to the app copy and temporary files.
-        settings = json.dumps({"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True}})
+        # The sandbox limits shell writes to the app copy and temporary files. Node.js prints the screens.
+        settings = json.dumps({"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True}, "permissions": {"allow": ["Bash(node *)"]}})
         command = ["claude", "-p", "--model", "sonnet", "--setting-sources", "", "--strict-mcp-config", "--settings", settings,
                    "--permission-mode", "acceptEdits", "--add-dir", str(scratch), "--output-format", "stream-json", "--verbose"]
         command += [] if plain else ["--plugin-dir", str(PLUGIN)]
@@ -161,7 +188,10 @@ def run(number, plain, keep):
             "words": f"{before} to {words(app)}",
             "self-descriptive left": leftovers(app, SELF),
             "chatty left": leftovers(app, CHATTY),
+            "false": leftovers(app, FALSE),
+            "stale": leftovers(app, STALE),
             "said twice": repeats(app),
+            "many names": many_names(app),
             "problems": check(app),
             "turns": final.get("num_turns"),
             "cost": round(final.get("total_cost_usd", 0), 2),
@@ -169,6 +199,11 @@ def run(number, plain, keep):
         }
         if not plain:
             report["problems"] += skipped_steps(events)
+            rule = (app / "AGENTS.md").read_text().replace((APP / "AGENTS.md").read_text(), "")
+            if not 20 < len(rule.split()) < 130:
+                report["problems"].append(f"the rule for later edits has {len(rule.split())} words")
+            if not re.search(r"10,000|famil|customer count|testimonial|review|quote|Sarah", report["reply"]):
+                report["problems"].append("the reply doesn't say that praise was removed")
         if keep:
             target = Path(keep) / f"{'plain' if plain else 'skill'}-{number}"
             shutil.copytree(app, target / "app")
@@ -187,5 +222,5 @@ if __name__ == "__main__":
         reports = list(pool.map(lambda n: run(n, args.plain, args.keep), range(1, args.runs + 1)))
     for report in reports:
         print(json.dumps(report, indent=2, ensure_ascii=False))
-    fields = ("self-descriptive left", "chatty left", "said twice", "problems")
+    fields = ("self-descriptive left", "chatty left", "false", "stale", "said twice", "many names", "problems")
     raise SystemExit(any(r[field] for r in reports for field in fields))

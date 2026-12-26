@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { routes, shell } from "../src/app.mjs";
 import { errorMessage } from "../src/lib/errors.mjs";
-import { STATUS } from "../src/lib/status.mjs";
+import { STATUS, statusFor } from "../src/lib/status.mjs";
 import { toast } from "../src/lib/toast.mjs";
 
 const list = [
@@ -15,7 +15,8 @@ test("every page renders", () => {
 });
 
 test("low items reach the home page", () => {
-  assert.equal(STATUS.LOW, "Running low");
+  assert.equal(statusFor(2), "Running low");
+  assert.equal(statusFor(3), "In stock");
   const html = routes["/"]({ list });
   assert.match(html, /Rice/);
   assert.doesNotMatch(html, /Lentils/);

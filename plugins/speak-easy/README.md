@@ -130,7 +130,16 @@ Apps built with AI tend to repeat the prompt on screen. Ask for a calm pantry tr
 | Your pantry is feeling a little lonely! | No items yet |
 | Larder stores everything in your browser's localStorage, so there's no backend, no accounts and no complexity. If you clear your browser data, your items are erased. | Saved in this browser only. Clearing your browser data erases your items. |
 
-It edits your source files, so commit your work first and review the diff. It goes through the app three times, by file, by word and by screen. A temporary checklist tracks what's finished, so later passes don't start over. Limits, prices, warnings, consent text and saved values stay. A review or customer count it can't confirm stays too, and it tells you about it. To see the problems without any edits, ask it to list them.
+It also fixes these.
+
+- **Made-up praise.** A review, rating or customer count goes when nothing in your project backs it.
+- **False promises.** “Syncs every 10 minutes” goes when no code syncs. A number that differs from the code changes to match it.
+- **Mixed names.** One word for each thing, so an item isn't also a product and a grocery.
+- **Leftovers.** “Vite App”, “Your Company”, `john.doe@example.com` and text no screen shows.
+
+It edits your source files, so commit your work first and review the diff. It goes through the app four times, by file, by word, by claim and by screen. A temporary checklist tracks what's finished, so later passes don't start over. Limits, prices, warnings, consent text and saved values stay. When it's done, it lists what it needs from you, including any praise to put back if it's real. To see the problems without any edits, ask it to list them.
+
+After cleaning a whole app, it adds four lines about interface text to your `AGENTS.md` or `CLAUDE.md`, so the next AI edit follows them. It creates `AGENTS.md` if you have neither. Delete the section if you don't want it.
 
 ## Use it for everyday replies
 
@@ -216,6 +225,6 @@ claude plugin install speak-easy@monokim-skills
 
 Speak Easy runs no hooks and makes no network requests. Your client downloads the package from GitHub and stores its settings and installed files locally for CLI installs. It doesn’t save your drafts.
 
-Two skills write files. Speak Easy UI edits the text in the project you point it at and deletes its temporary checklist when it's done. Speak Easy Style writes only after you approve the list. It saves the card in `~/.speak-easy/style.md`, adds a marked section to your personal instruction files and keeps a backup beside each one. The card holds writing habits and up to three short lines you wrote. It leaves out names, addresses and other private details, and the other messages you paste aren’t saved to the card. Read it before you approve. Your assistant still processes what you paste under its normal data policies.
+Two skills write files. Speak Easy UI edits the text in the project you point it at and adds a short section to its `AGENTS.md` or `CLAUDE.md`. Its checklist and screen-printing script are temporary files outside your project. Speak Easy Style writes only after you approve the list. It saves the card in `~/.speak-easy/style.md`, adds a marked section to your personal instruction files and keeps a backup beside each one. The card holds writing habits and up to three short lines you wrote. It leaves out names, addresses and other private details, and the other messages you paste aren’t saved to the card. Read it before you approve. Your assistant still processes what you paste under its normal data policies.
 
 These instructions guide the model. Review important edits for changes to meaning or scope.

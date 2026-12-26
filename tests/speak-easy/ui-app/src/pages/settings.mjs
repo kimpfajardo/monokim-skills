@@ -19,6 +19,7 @@ export function settings({ count = 0 } = {}) {
 <section>
   <h2>Your data, your rules</h2>
   <p>Larder stores everything in your browser's localStorage, so there's no backend, no accounts and no complexity. If you clear your browser data, your items are erased.</p>
+  <p>Your pantry syncs across all of your devices every 10 minutes and is protected by bank-level encryption.</p>
   <button data-event="data_exported">Download a copy of all your data</button>
   <button data-event="data_deleted" data-confirm="Whoa there! Are you absolutely sure you want to say goodbye to your pantry? This will delete all ${count} items and can't be undone.">Start fresh with a clean slate</button>
 </section>`;
