@@ -174,8 +174,8 @@ def run(number, plain, keep):
         shutil.copytree(APP, app)
         scratch.mkdir()
         before = words(app)
-        # The sandbox limits shell writes to the app copy and temporary files. Node.js prints the screens.
-        settings = json.dumps({"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True}, "permissions": {"allow": ["Bash(node *)"]}})
+        # The sandbox limits shell writes to the app copy and temporary files, and no command may leave it.
+        settings = json.dumps({"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True, "allowUnsandboxedCommands": False}})
         command = ["claude", "-p", "--model", "sonnet", "--setting-sources", "", "--strict-mcp-config", "--settings", settings,
                    "--permission-mode", "acceptEdits", "--add-dir", str(scratch), "--output-format", "stream-json", "--verbose"]
         command += [] if plain else ["--plugin-dir", str(PLUGIN)]
