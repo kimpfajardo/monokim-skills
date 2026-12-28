@@ -19,7 +19,9 @@ if (typeof HTMLDialogElement !== "undefined") {
       const current = select("dialog[open]");
       if (current) current.close();
       else opener = control;
-      document.getElementById(control.dataset.open).showModal();
+      const dialog = document.getElementById(control.dataset.open);
+      if (dialog === speak) showUsage(false);
+      dialog.showModal();
     };
   }
 } else {
@@ -67,6 +69,7 @@ for (const snippet of document.querySelectorAll(".snippet")) {
       `${tool} plugin ${action} ${dialog.id}@monokim-skills`,
     ].join("\n");
     for (const help of dialog.querySelectorAll("[data-help]")) help.hidden = help.dataset.help !== tool;
+    dialog.querySelector(".guide-content")?.scrollTo(0, 0);
     reset();
   });
   copy.onclick = async () => {
@@ -85,6 +88,20 @@ for (const snippet of document.querySelectorAll(".snippet")) {
     timer = setTimeout(reset, 2400);
   };
 }
+
+const speak = select("#speak-easy");
+const guideButton = speak.querySelector(".guide-nav button");
+function showUsage(usage) {
+  const heading = select("#speak-easy-title");
+  select("#speak-setup").hidden = usage;
+  select("#speak-usage").hidden = !usage;
+  heading.textContent = usage ? "Using Speak Easy" : "Install Speak Easy";
+  guideButton.querySelector("span").textContent = usage ? "Back to installation" : "How to use Speak Easy";
+  speak.querySelector(".guide-content").scrollTop = 0;
+  speak.scrollTop = 0;
+  if (speak.open) heading.focus({ preventScroll: true });
+}
+guideButton.onclick = () => showUsage(select("#speak-usage").hidden);
 
 bindSwitch(select(".daytime"), (button) => {
   const night = button.dataset.time === "dark";
