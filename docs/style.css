@@ -383,13 +383,13 @@ dialog p a,
   border-radius: 40px;
   background: #ffffff19;
 }
-#speak-easy {
+.install-guide {
   --gutter: clamp(18px, 4.5vw, 30px);
   width: min(558px, 100% - 24px);
   max-height: 94dvh;
   overflow: hidden;
 }
-#speak-easy .surface {
+.install-guide .surface {
   display: flex;
   flex-direction: column;
   max-height: calc(94dvh - 2px);
@@ -416,7 +416,7 @@ dialog p a,
   flex: none;
   margin-left: auto;
 }
-#speak-easy .segment {
+.install-guide .segment {
   margin: 18px var(--gutter) 0;
 }
 .guide-content {
@@ -544,8 +544,115 @@ dialog p a,
 #speak-easy:has(#speak-setup[hidden]) .guide-nav svg {
   rotate: 180deg;
 }
+.structly-panels {
+  display: grid;
+  min-height: 0;
+}
+.structly-panels > section {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+}
+.structly-panels [inert] {
+  visibility: hidden;
+}
+#structly-ai .snippet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+#structly-ai pre {
+  grid-column: 1 / -1;
+}
+#structly-ai .copy {
+  grid-area: 1 / 2;
+  margin: 0;
+}
+.tool-picker {
+  display: flex;
+  gap: 4px;
+  margin-left: -6px;
+}
+.tool-picker button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #c2cce2;
+  border-radius: 30px;
+}
+.tool-picker button[aria-pressed="true"] {
+  color: var(--ink);
+  background: #f5f8ff;
+}
+#structly-skill:has(#extension-switch[aria-pressed="true"]) .surface {
+  background:
+    linear-gradient(#f3f6ff 9%, #eef4ffbf 30%, #e4eaff17 85%),
+    url("assets/dawn.webp") center / cover;
+}
+#structly-extension {
+  display: flex;
+  flex-direction: column;
+}
+#structly-extension .guide-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-bottom: 6px;
+}
+#structly-extension .guide-content > p {
+  flex: none;
+  color: #202d4a;
+}
+.feature-bubbles {
+  flex: 1 0 auto;
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+.feature-bubbles li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 12px;
+  border-radius: 23px;
+  background: linear-gradient(120deg, #ffffffd6, #f0f5ffb8);
+  border: 1px solid #ffffffb3;
+  box-shadow:
+    inset 0 1px 1px #fff9,
+    0 4px 16px #16265514;
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+}
+.feature-bubbles img {
+  width: clamp(62px, 15vw, 80px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.feature-bubbles li:first-child img {
+  object-position: left;
+}
+.feature-bubbles li:last-child img {
+  object-position: right;
+}
+.feature-bubbles h3 {
+  margin: 0;
+}
+.feature-bubbles h3 + p {
+  margin-top: 2px;
+}
+#structly-extension .cta {
+  flex: none;
+  margin: 10px var(--gutter) var(--gutter);
+  background: #fff;
+  color: #14274d;
+}
 @media (max-width: 550px), (max-height: 730px) {
-  #speak-easy {
+  .install-guide {
     --gutter: 19px;
   }
   .guide-heading {
@@ -554,12 +661,15 @@ dialog p a,
   .guide-heading .app {
     width: 40px;
   }
-  #speak-easy .segment {
+  .install-guide .segment {
     margin-top: 13px;
   }
   .guide-content h3 {
     margin-top: 14px;
     font-size: 16px;
+  }
+  .feature-bubbles h3 {
+    margin-top: 0;
   }
   .skill-list {
     margin-top: 8px;
@@ -581,6 +691,17 @@ dialog p a,
   }
   .guide-nav {
     padding-block: 11px 14px;
+  }
+}
+@media (max-width: 480px) {
+  #structly-ai .copy {
+    grid-area: auto;
+    justify-self: start;
+  }
+  .feature-bubbles li {
+    gap: 9px;
+    padding: 12px 13px 12px 8px;
+    border-radius: 19px;
   }
 }
 @media (max-width: 557px) {
@@ -614,13 +735,13 @@ dialog p a,
   }
 }
 @media (max-width: 365px) {
-  #structly-skill .surface {
-    padding-inline: 14px;
+  #structly-skill .segment button {
+    font-size: 13px;
   }
   .snippet {
     padding-inline: 12px;
   }
-  #speak-easy {
+  .install-guide {
     --gutter: 14px;
   }
   .guide-heading {
@@ -634,10 +755,10 @@ dialog p a,
   }
 }
 @media (max-height: 465px) {
-  #speak-easy {
+  .install-guide {
     overflow-y: auto;
   }
-  #speak-easy .surface {
+  .install-guide .surface {
     max-height: none;
   }
   .guide-content {
@@ -961,6 +1082,9 @@ footer {
   }
 }
 @media (prefers-reduced-transparency: reduce) {
+  .feature-bubbles li {
+    background: #f5f7ff;
+  }
   article.glass {
     background: #f5f7ff;
   }

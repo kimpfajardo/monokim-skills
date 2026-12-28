@@ -21,6 +21,7 @@ if (typeof HTMLDialogElement !== "undefined") {
       else opener = control;
       const dialog = document.getElementById(control.dataset.open);
       if (dialog === speak) showUsage(false);
+      if (dialog === structly) select("#skill-switch").click();
       dialog.showModal();
     };
   }
@@ -60,14 +61,14 @@ function commandArgument(value) {
 for (const snippet of document.querySelectorAll(".snippet")) {
   const dialog = snippet.closest("dialog");
   const text = snippet.querySelector("code");
-  const copy = snippet.querySelector("button");
+  const copy = snippet.querySelector(".copy");
   const label = copy.querySelector("span");
   let timer;
   function reset() {
     clearTimeout(timer);
     label.textContent = "Copy commands";
   }
-  bindSwitch(dialog.querySelector(".segment"), (button) => {
+  bindSwitch(dialog.querySelector("[data-tool]").parentElement, (button) => {
     const tool = button.dataset.tool;
     const action = tool === "codex" ? "add" : "install";
     text.replaceChildren(
@@ -110,6 +111,15 @@ function showUsage(usage) {
   if (speak.open) heading.focus({ preventScroll: true });
 }
 guideButton.onclick = () => showUsage(select("#speak-usage").hidden);
+
+const structly = select("#structly-skill");
+bindSwitch(structly.querySelector(".segment"), (button) => {
+  for (const panel of structly.querySelectorAll("section")) {
+    panel.toggleAttribute("inert", panel.id !== button.getAttribute("aria-controls"));
+  }
+  for (const content of structly.querySelectorAll(".guide-content")) content.scrollTop = 0;
+  structly.scrollTop = 0;
+});
 
 bindSwitch(select(".daytime"), (button) => {
   const night = button.dataset.time === "dark";

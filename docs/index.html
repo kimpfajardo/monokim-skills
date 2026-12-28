@@ -131,7 +131,7 @@
               >
             </div>
             <h2>Structly</h2>
-            <p>Trace website audit findings back to the code that needs a fix.</p>
+            <p>Audit pages with the Chrome extension. Trace issues to code with the AI skill.</p>
             <a
               class="cta"
               href="https://github.com/kimpfajardo/monokim-skills/tree/main/plugins/structly-skill#install-from-github"
@@ -264,7 +264,7 @@
         ></a>
       </div>
     </dialog>
-    <dialog id="speak-easy" aria-labelledby="speak-easy-title">
+    <dialog class="install-guide" id="speak-easy" aria-labelledby="speak-easy-title">
       <div class="surface">
         <div class="guide-heading">
           <span class="app"><img alt="" width="48" height="48" src="assets/speak-easy.png" /></span>
@@ -385,39 +385,16 @@
         </div>
       </div>
     </dialog>
-    <dialog id="structly-skill" aria-labelledby="structly-skill-title">
+    <dialog class="install-guide" id="structly-skill" aria-labelledby="structly-skill-title">
       <div class="surface">
-        <button class="close round" aria-label="Close" autofocus>
-          <svg
-            aria-hidden="true"
-            width="21"
-            height="21"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M6 6l12 12M6 18L18 6" />
-          </svg></button
-        ><span class="app"><img alt="" width="74" height="74" src="assets/structly-skill.png" /></span>
-        <h2 id="structly-skill-title">Install Structly</h2>
-        <p>
-          Structly requires Node.js 22 or later. Choose your assistant and run these commands in a terminal.
-          Skip the first command if you already added the marketplace.
-        </p>
-        <div class="segment" role="group" aria-label="Choose your assistant">
-          <button aria-pressed="true" data-tool="codex">Codex</button
-          ><button aria-pressed="false" data-tool="claude">Claude Code</button>
-        </div>
-        <div class="snippet">
-          <pre><code></code></pre>
-          <button class="copy">
+        <div class="guide-heading">
+          <span class="app"><img alt="" width="48" height="48" src="assets/structly-skill.png" /></span>
+          <h2 id="structly-skill-title">Install Structly</h2>
+          <button class="close round" aria-label="Close" autofocus>
             <svg
               aria-hidden="true"
-              width="16"
-              height="16"
+              width="21"
+              height="21"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -425,18 +402,115 @@
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path
-                d="M8 10q0-2 2-2h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2ZM16 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"
-              /></svg
-            ><span aria-live="polite">Copy commands</span>
+              <path d="M6 6l12 12M6 18L18 6" />
+            </svg>
           </button>
         </div>
-        <p>
-          Start a new session in your site’s project and open a JSON report from the
-          <a href="https://github.com/kimpfajardo/structly" target="_blank" rel="noopener"
-            >Structly extension</a
-          >.
-        </p>
+        <div class="segment" role="group" aria-label="Choose a Structly product">
+          <button id="skill-switch" aria-pressed="true" aria-controls="structly-ai">AI skill</button>
+          <button id="extension-switch" aria-pressed="false" aria-controls="structly-extension">
+            Chrome extension
+          </button>
+        </div>
+        <div class="structly-panels">
+          <section id="structly-ai" class="guide-content" aria-labelledby="skill-switch" tabindex="0">
+            <p>
+              Use the AI skill to trace a finding to your code, find fixes shared across pages or compare two
+              audits.
+            </p>
+            <h3><span aria-hidden="true">1</span> Install the skill</h3>
+            <p>
+              Run both commands in a terminal with Node.js 22 or later. If you’ve already added the
+              marketplace, run only the second.
+            </p>
+            <div class="snippet">
+              <div class="tool-picker" role="group" aria-label="Choose your assistant">
+                <button aria-pressed="true" data-tool="codex">Codex</button>
+                <button aria-pressed="false" data-tool="claude">Claude Code</button>
+              </div>
+              <pre><code></code></pre>
+              <button class="copy">
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M8 10q0-2 2-2h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2ZM16 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"
+                  /></svg
+                ><span aria-live="polite">Copy commands</span>
+              </button>
+            </div>
+            <h3><span aria-hidden="true">2</span> Download a report</h3>
+            <p>
+              Audit the page with the Chrome extension. Under <strong>Export report</strong>, choose
+              <strong>Download</strong>, then <strong>JSON</strong>.
+            </p>
+            <h3><span aria-hidden="true">3</span> Trace a finding</h3>
+            <p data-help="codex">
+              Start a new chat in your site’s project. Type <kbd>$</kbd> and choose <strong>Structly</strong>.
+            </p>
+            <p data-help="claude" hidden>
+              Start a new session in your site’s project. Type <code>/structly-skill:structly-skill</code>.
+            </p>
+            <p>Include the path to your JSON report and ask where to fix the issue.</p>
+          </section>
+          <section id="structly-extension" aria-labelledby="extension-switch" inert>
+            <div class="guide-content" role="region" aria-label="Extension features" tabindex="0">
+              <p>After installation, open a page in Chrome and select Structly in the toolbar.</p>
+              <ol class="feature-bubbles">
+                <li>
+                  <img src="assets/structly-features.webp" alt="" width="80" height="80" loading="lazy" />
+                  <div>
+                    <h3>Audit a page</h3>
+                    <p>Check the page’s metadata, structure and accessibility in one report.</p>
+                  </div>
+                </li>
+                <li>
+                  <img src="assets/structly-features.webp" alt="" width="80" height="80" loading="lazy" />
+                  <div>
+                    <h3>See what to fix first</h3>
+                    <p>Open a finding to see the evidence and a suggested fix.</p>
+                  </div>
+                </li>
+                <li>
+                  <img src="assets/structly-features.webp" alt="" width="80" height="80" loading="lazy" />
+                  <div>
+                    <h3>Export the report</h3>
+                    <p>Download the report as JSON for the AI skill or copy Markdown for your team.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <a
+              class="cta"
+              href="https://chromewebstore.google.com/detail/structly/ekohebhcpblaflkbpnoocnhkehcnbdno"
+              target="_blank"
+              rel="noopener"
+            >
+              Open Chrome Web Store
+              <svg
+                aria-hidden="true"
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 18 18 6M6 6h12v12" />
+              </svg>
+            </a>
+          </section>
+        </div>
       </div>
     </dialog>
   </body>
