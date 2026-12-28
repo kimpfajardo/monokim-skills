@@ -2,13 +2,13 @@
 
 A collection of [Agent Skills](https://agentskills.io/specification) for Codex, Claude Code, and other compatible tools. Install each plugin independently. A plugin can include several related skills.
 
-## <img src="plugins/speak-easy/skills/speak-easy/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Speak Easy](plugins/speak-easy/) 2.6.0
+## <img src="plugins/speak-easy/skills/speak-easy/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Speak Easy](plugins/speak-easy/) 2.7.0
 
-The full plugin now applies Speak Easy to everyday replies in Codex and Claude Code. Ask a question or follow up without naming the skill. [Two local hooks](plugins/speak-easy/#use-it-for-everyday-replies) load the writing rules and remind the assistant on each prompt.
+Tell your assistant you finally got your first order and it can celebrate with you. Ask it to tell a friend and you get the message to send. Speak Easy now [pays attention to the conversation](plugins/speak-easy/#use-it-for-everyday-replies), including what changed on a follow-up. Two local hooks apply the rules in Codex and Claude Code.
 
 **Speak Easy** writes and rewrites. **Speak Easy Style** learns how you write for messages you send as yourself. **Speak Easy Check** flags unsupported claims and scripted lines. **Speak Easy UI** cleans up text in your app.
 
-For clients without hooks, [copy the instructions](plugins/speak-easy/skills/speak-easy/SKILL.md#writing-instructions) or [download the standalone skill](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.6.0/speak-easy.zip).
+For clients without hooks, [copy the instructions](plugins/speak-easy/skills/speak-easy/SKILL.md#writing-instructions) or [download the standalone skill](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.7.0/speak-easy.zip).
 
 ### Install from GitHub
 

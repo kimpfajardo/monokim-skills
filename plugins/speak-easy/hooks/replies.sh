@@ -4,8 +4,11 @@ set -eu
 # Read the same block as speak-easy.txt, never the prompt on stdin.
 rules=$(awk '
   /^```text$/ { block = 1; next }
-  block && /^```$/ { printf "%s", text; exit }
-  block { text = text $0 "\n" }
+  block && /^```$/ { block = 0; next }
+  block { text = text $0 "\n"; next }
+  chat && /^## / { exit }
+  /^## In conversation$/ { if (text !~ /[^[:space:]]/) exit; print text; chat = 1 }
+  chat { print }
 ' "${CLAUDE_PLUGIN_ROOT:?}/skills/speak-easy/SKILL.md")
 
 if [ -z "$rules" ]; then

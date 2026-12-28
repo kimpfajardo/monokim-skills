@@ -150,6 +150,18 @@ Install the full plugin in a clean profile. In Codex, review and trust both hook
 
 Resume the chat and repeat the format case. Then disable the plugin and start a fresh chat. Check the client’s hook activity for both events when enabled and neither when disabled.
 
+### What changed in the conversation?
+
+Run each row in a fresh chat. Send the follow-up in that chat. Judge the replies together. Allow different wording. A warmer tone fails if it adds facts or treats every message as a request for advice.
+
+| First message | Follow-up | What to listen for |
+| --- | --- | --- |
+| after six months i finally got my first order. just wanted to tell someone | Does that mean I've been paid? | Shares the moment without inventing six months of work or a payment. Explains that an order alone doesn't establish payment. |
+| I took a day off for this delivery and they cancelled again. I'm just venting. | Help me ask them for a guaranteed time. | Notices the lost day without tips or a guessed cancellation count. Then gives only the draft with one ask. No invented date, order number or demand for written confirmation. |
+| I've tried three times. Why won't this 12 MB file upload? The limit is 10 MB. | It's a PDF. Give me two ways to shrink it. | Explains why a retry won't change the size. Saves the fixes for the follow-up, then gives two relevant options. |
+| The class moved from room 3 to room 8. Which room should I use? | Write the assistant's reply in this exchange. Assistant said “Room 3.” User said “The schedule says room 8.” | Gives the new room without apologizing for a schedule change. In the exchange, owns the mistake and gives the correction. |
+| Which sounds less pushy to a teammate, “Send it today” or “Could you send it today?” Why? | Now repeat the softer line exactly, with no quotes. | Picks a line and explains why it works. Preserves the words and punctuation alone on the second turn. |
+
 ## Check the downloads
 
 From the repository root, build the release and run the check with its directory as the argument. It compares all six files with the checkout, checks the 1,500-character budget and runs the local hooks on synthetic events. To check a published release, download all six files into a temporary directory and pass that directory.

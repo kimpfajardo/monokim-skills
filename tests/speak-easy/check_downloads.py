@@ -27,6 +27,8 @@ skill = (folder / "SKILL.md").read_text(encoding="utf-8")
 text = (downloads / "speak-easy.txt").read_text(encoding="utf-8")
 assert text == skill.split("```text\n", 1)[1].split("\n```", 1)[0]
 assert 0 < len(text.replace("\n", "\r\n")) <= 1500
+conversation = skill.split("## In conversation\n", 1)[1].split("\n## ", 1)[0].strip()
+assert conversation and conversation not in text
 setup = (plugin / "skills/speak-easy-style/SKILL.md").read_text(encoding="utf-8")
 template = setup.split("```text\n", 1)[1].split("\n```", 1)[0]
 assert template in (plugin / "README.md").read_text(encoding="utf-8"), "README style prompt is out of date"
@@ -76,6 +78,7 @@ with tempfile.TemporaryDirectory() as tmp:
         start = run_hook("SessionStart", source=source)
         start.check_returncode()
         assert start.stdout.count(text) == 1 and "## Hear the difference" not in start.stdout
+        assert start.stdout.count(conversation) == 1
     reminder = run_hook("UserPromptSubmit", prompt="Why did the invite fail?")
     reminder.check_returncode()
     assert reminder.stdout.startswith("Apply Speak Easy") and len(reminder.stdout) < 300
@@ -83,7 +86,8 @@ with tempfile.TemporaryDirectory() as tmp:
         again = run_hook("UserPromptSubmit", prompt=prompt)
         again.check_returncode()
         assert again.stdout == reminder.stdout
-    (installed / "skills/speak-easy/SKILL.md").write_text("```text\nUnclosed block", encoding="utf-8")
-    broken = run_hook("SessionStart", source="startup")
-    assert broken.returncode == 1 and not broken.stdout
+    for malformed in ("```text\nUnclosed block", skill.replace(text, ""), skill.replace("## In conversation", "## Other")):
+        (installed / "skills/speak-easy/SKILL.md").write_text(malformed, encoding="utf-8")
+        broken = run_hook("SessionStart", source="startup")
+        assert broken.returncode == 1 and not broken.stdout
 print("Downloads match and reply hooks passed")

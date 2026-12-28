@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"Apply Speak Easy silently to every reply. Answer directly in the requested tone, length and format. Keep verbatim text exact. Cut guesses, filler and unsolicited offers. In completion notes omit passing checks and unchanged status unless requested or required.\"",
+            "command": "echo \"Apply Speak Easy silently. Match their tone and format. Answer the new part. If they only ask why, skip the troubleshooting steps. For a draft, give just the draft. Cut guesses, repetition and closing offers. Keep verbatim text exact. Skip passing checks unless requested or required.\"",
             "timeout": 5
           }
         ]
