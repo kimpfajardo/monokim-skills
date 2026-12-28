@@ -22,3 +22,19 @@ dist/
 !/plugins/*/skills/*/agents/openai.yaml
 !/plugins/*/skills/*/assets/icon.png
 !/plugins/structly-skill/skills/structly-skill/scripts/report.mjs
+
+# Public installation guide
+!/docs/.nojekyll
+!/docs/index.html
+!/docs/style.css
+!/docs/site.js
+!/docs/assets/dawn.webp
+!/docs/assets/lockup-color.svg
+!/docs/assets/lockup-color-light.svg
+!/docs/assets/symbol-color.svg
+!/docs/assets/speak-easy.png
+!/docs/assets/structly-skill.png
+!/docs/assets/manrope-latin-wght-normal.woff2
+!/docs/assets/manrope.LICENSE
+!/docs/assets/ibm-plex-mono-latin-400-normal.woff2
+!/docs/assets/ibm-plex-mono.LICENSE

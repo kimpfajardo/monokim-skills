@@ -1,6 +1,8 @@
 # monokim skills
 
-A collection of [Agent Skills](https://agentskills.io/specification) for Codex, Claude Code, and other compatible tools. Install each plugin independently. A plugin can include several related skills.
+A collection of [Agent Skills](https://agentskills.io/specification) for Codex, Claude Code, and other compatible tools. Each plugin installs independently and can include several related skills.
+
+[Install Speak Easy or Structly](https://kimpfajardo.github.io/monokim-skills/)
 
 ## <img src="plugins/speak-easy/skills/speak-easy/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Speak Easy](plugins/speak-easy/) 2.7.1
 
