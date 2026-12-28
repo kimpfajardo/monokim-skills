@@ -10,7 +10,7 @@
     />
     <link rel="icon" href="assets/symbol-color.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/dawn.webp" as="image" />
-    <link rel="stylesheet" href="style.css?v=2.8.1" />
+    <link rel="stylesheet" href="style.css?v=2.8.2" />
     <noscript
       ><style>
         nav button,
@@ -34,7 +34,9 @@
         <use href="#bird" transform="translate(112 12) scale(.35)" />
       </svg>
       <header>
-        <img class="brand" alt="monokim" src="assets/lockup-color-light.svg" />
+        <a href="https://monokim.devkpf.com/" target="_blank" rel="noopener" aria-label="monokim portfolio">
+          <img class="brand" alt="monokim" src="assets/lockup-color-light.svg" />
+        </a>
         <nav aria-label="General">
           <button aria-haspopup="dialog" data-open="about">About</button
           ><a
@@ -60,7 +62,7 @@
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path d="M6 18 18 6M6 6h12v12" /></svg
+              <path id="external-arrow" d="M6 18 18 6M6 6h12v12" /></svg
           ></a>
         </nav>
       </header>
@@ -155,6 +157,22 @@
         </div>
       </main>
       <footer>
+        <a href="https://monokim.devkpf.com/" target="_blank" rel="noopener">
+          <span>Made by <strong>monokim</strong></span>
+          <svg
+            aria-hidden="true"
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <use href="#external-arrow" />
+          </svg>
+        </a>
         <div class="daytime glass" role="group" aria-label="Appearance">
           <button data-time="light" aria-label="Day" aria-pressed="true">
             <svg
