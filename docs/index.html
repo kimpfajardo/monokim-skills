@@ -282,15 +282,11 @@
           </svg></button
         ><span class="app"><img alt="" width="74" height="74" src="assets/speak-easy.png" /></span>
         <h2 id="speak-easy-title">Install Speak Easy</h2>
-        <p>
-          Speak Easy’s reply hooks require <code>sh</code>, <code>awk</code> and <code>cat</code>. Choose your
-          assistant and run these commands in a terminal. Skip the first command if you already added the
-          marketplace.
-        </p>
-        <div class="segment" role="group" aria-label="Choose your assistant">
+        <div class="segment" role="group" aria-label="Assistant">
           <button aria-pressed="true" data-tool="codex">Codex</button
           ><button aria-pressed="false" data-tool="claude">Claude Code</button>
         </div>
+        <p>Run these commands in your terminal. Skip the first if you’ve already added the marketplace.</p>
         <div class="snippet">
           <pre><code></code></pre>
           <button class="copy">
@@ -312,12 +308,13 @@
           </button>
         </div>
         <p data-help="codex">
-          To apply Speak Easy to everyday replies, review and trust both hooks in <code>/hooks</code> or
-          <strong>Settings → Hooks</strong>. Start a new chat.
+          Review and trust both hooks in <code>/hooks</code> or <strong>Settings → Hooks</strong>,
+          then start a new chat.
         </p>
         <p data-help="claude" hidden>
-          Start a new session with Speak Easy enabled. Check both hooks in <code>/hooks</code>.
+          Start a new session with Speak Easy enabled, then check both hooks in <code>/hooks</code>.
         </p>
+        <p>Reply hooks need <code>sh</code>, <code>awk</code> and <code>cat</code>.</p>
       </div>
     </dialog>
     <dialog id="structly-skill" aria-labelledby="structly-skill-title">
