@@ -52,8 +52,16 @@ Work in the person's own home folder. Never put a style card or a link to one in
 | --- | --- | --- |
 | Claude Code | `~/.claude/CLAUDE.md`, or `CLAUDE.md` in `CLAUDE_CONFIG_DIR` if set | `@~/.speak-easy/style.md` |
 | Codex | `~/.codex/AGENTS.md`, or `AGENTS.md` in `CODEX_HOME` if set. If a nonempty `AGENTS.override.md` sits beside it, use that. | ``Before writing a message, email or post that I'll send as myself, read `~/.speak-easy/style.md` and follow it.`` |
+| Gemini CLI and Antigravity | `~/.gemini/GEMINI.md` (shared by both) | Same as Codex |
+| Grok Build Terminal | `~/.grok/AGENTS.md` | Same as Codex |
+| GitHub Copilot CLI | `~/.copilot/copilot-instructions.md`, or `copilot-instructions.md` in `COPILOT_HOME` if set | Same as Codex |
+| OpenCode | `~/.config/opencode/AGENTS.md` | Same as Codex |
+| Pi | `~/.pi/agent/AGENTS.md` | Same as Codex |
+| Qwen Code | `~/.qwen/QWEN.md` | Same as Codex |
 
-Include an app only if its folder already exists. Create the instruction file if that folder has none. The section looks like this, with the app's line in the middle.
+Propose only the current app and any others the person names. Use the actual personal instructions path if customized. If the folder is missing, the client uses a settings screen (such as Cursor user rules), or personal file access is unavailable, offer text to paste instead. Don't search unrelated app folders. Avoid duplicate links when a client inherits another app's instructions. If an app shares a file, name both apps before asking.
+
+Only create an instruction file in an existing personal folder after approval. Use the actual sentence in the Codex row wherever the table says “Same as Codex”. The section looks like this, with the app's line in the middle.
 
 ```text
 <!-- speak-easy style: start -->
@@ -64,7 +72,8 @@ Include an app only if its folder already exists. Create the instruction file if
 Before asking, read each file and tell them about anything here that applies.
 
 - **It's already linked.** Leave the instruction file alone and update only the card.
-- **It's a symlink.** Say where it points, since it may be in a shared or public repository.
+- **It's a symlink.** Explain where it points. Never write through a link into a project or a shared folder. Offer paste-only setup if the destination isn't private.
+- **A backup already exists.** Keep it intact. Use a new backup name and include the path in the approval request.
 - **It has older pasted Speak Easy rules.** They start with “Write in the requested role, language and format”, “Write in the requested language, role and format”, “Answer naturally in the requested language” or “Write naturally in the requested language”. Say which file they're in and leave them alone. They still work beside a card. The Speak Easy README has the current text if the person wants to update it.
 
 After they say yes, run one plain command per step with full paths, so any approval prompt is easy to read.
@@ -78,11 +87,11 @@ If an app blocks a write, don't look for a way around it. Say what's done and wh
 
 ## Chat apps and pasted instructions
 
-Claude chat and ChatGPT can't read that file. Give the whole card in one text block. In Claude it goes in Settings, under Instructions for Claude. In ChatGPT it goes in Custom Instructions, where free accounts hold 1,500 characters. If older Speak Easy text is already there and both don't fit, the card replaces it. They'll need to paste again after a change.
+In Gemini web, ChatGPT, Claude chat or any client without access to personal files, skip all file operations. Offer the card for the person's private instructions or the current conversation. Give the whole card in one text block. In Claude it goes in Settings, under Instructions for Claude. In ChatGPT it goes in Custom Instructions, where free accounts hold 1,500 characters. If older instructions are already there and both don't fit, let the person choose what to keep. They'll need to paste again after a change.
 
 ## Show my style
 
-Show `~/.speak-easy/style.md` and list the instruction files that link to it.
+Show `~/.speak-easy/style.md` and list the known instruction files that link to it. If you cannot read the card, ask for the pasted version.
 
 ## That's not how I'd say it
 
@@ -90,7 +99,9 @@ Fix the draft first. If they have a card and the correction is a habit, show the
 
 ## Forget my style
 
+If this client only uses pasted text, explain where to remove it. Otherwise check the approved personal paths and ask about other linked clients before deleting a shared card. Keep the card if any client still uses it.
+
 1. List what you'll remove and ask. That's the marked section in each instruction file, `~/.speak-easy/style.md`, and any `.speak-easy-backup` copies.
 2. After a yes, remove each section, its markers and the blank line added before it. If setup created the file and nothing else is in it, delete the file.
-3. Read each instruction file again and confirm everything else is still there. Then delete the backups, the card and the empty `~/.speak-easy` folder.
+3. Read each instruction file again and confirm everything else is still there. Remove only the approved backups. Delete the card and its empty folder only if no client still uses it and the person approved removal.
 4. Say that a card pasted into a chat app has to be deleted there.

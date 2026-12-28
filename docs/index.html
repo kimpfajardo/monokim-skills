@@ -6,11 +6,11 @@
     <title>monokim skills · Speak Easy and Structly</title>
     <meta
       name="description"
-      content="Install Speak Easy to write in your own voice or Structly to trace website audit findings to code. Both work with Codex and Claude Code."
+      content="Install Speak Easy to write in your own voice or Structly to trace website audit findings to code. Find setup guides for Codex, Claude Code, Cursor, Grok Build, Gemini CLI and more."
     />
     <link rel="icon" href="assets/symbol-color.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/dawn.webp" as="image" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2.8.0" />
     <noscript
       ><style>
         nav button,
@@ -19,7 +19,7 @@
         }
       </style></noscript
     >
-    <script src="site.js" defer></script>
+    <script src="site.js?v=2.8.0" defer></script>
   </head>
   <body>
     <div class="page">
@@ -67,7 +67,7 @@
       <main>
         <div class="headline">
           <h1>Agent skills</h1>
-          <p>For Codex and Claude Code</p>
+          <p>For Codex, Claude Code, Cursor, Gemini and more</p>
         </div>
         <div class="cards">
           <article class="glass">
@@ -209,8 +209,8 @@
         ><img class="mini" width="49" alt="" src="assets/symbol-color.svg" />
         <h2 id="about-title">About these skills</h2>
         <p>
-          Kim Fajardo built these open-source plugins for Codex and Claude Code. Install either one or use
-          both in the same project.
+          Kim Fajardo built these open-source skills for AI assistants. Choose your assistant in either
+          guide to see how to install and use them.
         </p>
         <div class="aboutLinks">
           <button aria-haspopup="dialog" data-open="speak-easy">
@@ -291,10 +291,7 @@
             </svg>
           </button>
         </div>
-        <div class="segment" role="group" aria-label="Assistant">
-          <button aria-pressed="true" data-tool="codex">Codex</button
-          ><button aria-pressed="false" data-tool="claude">Claude Code</button>
-        </div>
+        <label class="client-picker">Assistant<select></select></label>
         <div class="guide-panels">
           <section
             id="speak-setup"
@@ -303,43 +300,66 @@
             aria-labelledby="speak-easy-title"
             tabindex="0"
           >
-            <p>
-              Speak Easy helps you write in your own voice. Turn on reply hooks to apply its writing
-              guidance automatically in every chat.
-            </p>
-            <h3><span aria-hidden="true">1</span> Open your terminal</h3>
-            <p>Run both commands. If you’ve already added the monokim marketplace, run only the second.</p>
-            <div class="snippet">
-              <pre><code></code></pre>
-              <button class="copy">
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M8 10q0-2 2-2h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2ZM16 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"
-                  /></svg
-                ><span aria-live="polite">Copy commands</span>
-              </button>
+            <div data-help="plugin">
+              <h3><span aria-hidden="true">1</span> Open your terminal</h3>
+              <div class="plugin-install"></div>
+              <h3><span aria-hidden="true">2</span> Set up reply hooks (optional)</h3>
+              <p data-help="codex">
+                Open <strong>Settings → Hooks</strong> in the Codex app or type <code>/hooks</code> in the CLI.
+                Review and trust both Speak Easy hooks, then start a new chat.
+              </p>
+              <p data-help="claude" hidden>
+                Start a new Claude Code session with Speak Easy enabled. Type <code>/hooks</code> and check that
+                Speak Easy appears under <code>SessionStart</code> and <code>UserPromptSubmit</code>.
+              </p>
+              <p class="requirements">
+                Hooks apply writing guidance in every chat. They require <code>sh</code>, <code>awk</code> and
+                <code>cat</code>.
+              </p>
             </div>
-            <h3><span aria-hidden="true">2</span> Set up reply hooks (optional)</h3>
-            <p data-help="codex">
-              Open <strong>Settings → Hooks</strong> in the Codex app or type <code>/hooks</code> in the CLI.
-              Review and trust both Speak Easy hooks, then start a new chat.
-            </p>
-            <p data-help="claude" hidden>
-              Start a new Claude Code session with Speak Easy enabled. Type <code>/hooks</code> and check that
-              Speak Easy appears under <code>SessionStart</code> and <code>UserPromptSubmit</code>.
-            </p>
-            <p class="requirements">
-              The hooks need <code>sh</code>, <code>awk</code> and <code>cat</code> on your system.
+            <div data-help="local" hidden>
+              <h3><span aria-hidden="true">1</span> Install four skills</h3>
+              <div class="local-install"></div>
+              <h3><span aria-hidden="true">2</span> Use in every chat (optional)</h3>
+              <p>
+                <span data-help="portable">
+                  Add the <a data-rules>writing instructions</a> to <span data-destination></span>.
+                  Keep your existing instructions.
+                </span>
+                <span data-help="cursor">
+                  In <strong>Customize → Rules</strong>, review <code>speak-easy-replies</code> and set it to
+                  <strong>Always</strong>. If the rule is unavailable, add the
+                  <a data-rules>writing instructions</a> to User Rules.
+                </span>
+              </p>
+            </div>
+            <div data-help="web" hidden>
+              <h3><span aria-hidden="true">1</span> Add Speak Easy to Gemini</h3>
+              <p>
+                <a data-bundle>Download the ZIP</a> and unzip it. In
+                <a href="https://support.google.com/gemini/answer/18977944" target="_blank" rel="noopener">Gemini Skills</a>,
+                choose <strong>Create → Upload</strong>. Select <code>speak-easy/SKILL.md</code>.
+                Review it, then choose <strong>Create</strong>.
+              </p>
+              <h3><span aria-hidden="true">2</span> Check your skills</h3>
+              <p>
+                Look for Speak Easy on the Skills page. To add Check, upload its <code>SKILL.md</code>
+                separately. If Skills is unavailable, paste the <a data-rules>writing instructions</a> into a chat.
+              </p>
+            </div>
+            <div data-help="chat" hidden>
+              <h3><span aria-hidden="true">1</span> Copy the writing instructions</h3>
+              <p>
+                Open <a data-rules>speak-easy.txt</a> and copy the text. Paste it before a draft for one chat.
+              </p>
+              <h3><span aria-hidden="true">2</span> Save for later (optional)</h3>
+              <p>
+                Add the text to ChatGPT’s Custom Instructions or Claude’s profile instructions if you have room.
+                Keep any existing instructions. Start a new chat and try a rewrite.
+              </p>
+            </div>
+            <p class="requirements" data-help="browser" hidden>
+              This setup offers writing help only. It can’t save a local style card or edit your app.
             </p>
           </section>
           <section
@@ -356,6 +376,12 @@
             <p data-help="claude" hidden>
               In Claude Code, type a command below, then your instructions.
             </p>
+            <p data-help="local" hidden>
+              Name the skill in your request. Try “Use Speak Easy to turn these notes into a short email.”
+            </p>
+            <p data-help="browser" hidden>
+              Try “Rewrite this for my team in one sentence.” Paste your draft underneath.
+            </p>
             <dl class="skill-list">
               <div>
                 <dt>Speak Easy <code data-help="claude" hidden>/speak-easy:speak-easy</code></dt>
@@ -363,19 +389,19 @@
                   Paste a draft or notes. Say who it’s for, what you want to say and how long it should be.
                 </dd>
               </div>
-              <div>
+              <div data-help="agent">
                 <dt>Speak Easy Style <code data-help="claude" hidden>/speak-easy:speak-easy-style</code></dt>
                 <dd>
                   Share 5–10 messages you wrote. Approve the style card to use your voice in future drafts.
                 </dd>
               </div>
-              <div>
+              <div data-help="checker">
                 <dt>Speak Easy Check <code data-help="claude" hidden>/speak-easy:speak-easy-check</code></dt>
                 <dd>
                   Paste a draft and notes to spot unsupported claims and stiff wording. It only edits if you ask.
                 </dd>
               </div>
-              <div>
+              <div data-help="agent">
                 <dt>Speak Easy UI <code data-help="claude" hidden>/speak-easy:speak-easy-ui</code></dt>
                 <dd>
                   Open your project and name a screen. Ask for feedback or edits to the text in your files.
@@ -439,39 +465,13 @@
         </div>
         <div class="guide-panels">
           <section id="structly-ai" class="guide-content" aria-labelledby="skill-switch" tabindex="0">
+            <label class="client-picker">Assistant<select></select></label>
             <p>
-              Use the AI skill to trace a finding to your code, find fixes shared across pages or compare two
-              audits.
+              Your assistant needs access to your website files and permission to run Node.js 22 or later.
             </p>
-            <h3><span aria-hidden="true">1</span> Install the skill</h3>
-            <p>
-              Run both commands in a terminal with Node.js 22 or later. If you’ve already added the
-              marketplace, run only the second.
-            </p>
-            <div class="snippet">
-              <div class="tool-picker" role="group" aria-label="Choose your assistant">
-                <button aria-pressed="true" data-tool="codex">Codex</button>
-                <button aria-pressed="false" data-tool="claude">Claude Code</button>
-              </div>
-              <pre><code></code></pre>
-              <button class="copy">
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path
-                    d="M8 10q0-2 2-2h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2ZM16 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"
-                  /></svg
-                ><span aria-live="polite">Copy commands</span>
-              </button>
-            </div>
+            <h3><span aria-hidden="true">1</span> Install three skills</h3>
+            <div class="plugin-install" data-help="plugin"></div>
+            <div class="local-install" data-help="local" hidden></div>
             <h3><span aria-hidden="true">2</span> Download a report</h3>
             <p>
               Audit the page with the Chrome extension. Under <strong>Export report</strong>, choose
@@ -484,7 +484,11 @@
             <p data-help="claude" hidden>
               Start a new session in your site’s project. Type <code>/structly-skill:structly-skill</code>.
             </p>
-            <p>Include the path to your JSON report and ask where to fix the issue.</p>
+            <p data-help="local" hidden>Open your website project in a new session.</p>
+            <p>
+              Try “Use Structly to trace a finding in <code>report.json</code> to my code.”
+              Replace the filename with your report’s path.
+            </p>
           </section>
           <section id="structly-extension" aria-labelledby="extension-switch" inert>
             <div class="guide-content" role="region" aria-label="Extension features" tabindex="0">
@@ -538,5 +542,73 @@
         </div>
       </div>
     </dialog>
+    <template id="commands">
+      <div class="snippet">
+        <pre><code></code></pre>
+        <button class="copy">
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M8 10q0-2 2-2h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2ZM16 5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2"
+            /></svg
+          ><span aria-live="polite">Copy commands</span>
+        </button>
+      </div>
+    </template>
+    <template id="plugin-steps">
+      <p>Run both commands. If you’ve added the marketplace, run only the second.</p>
+      <div data-commands></div>
+      <p class="requirements"><a data-update>Update instructions</a><span data-proof></span></p>
+    </template>
+    <template id="local-steps">
+      <div data-help="cursor">
+        <p>
+          In the Agents Window, open <strong>Customize → From GitHub Repository</strong>.
+          Enter the repository address and install <code data-plugin></code>.
+        </p>
+      </div>
+      <p data-help="antigravity">
+        <a data-archive>Download the Agent Plugin</a> and unzip it. Open a terminal in the folder
+        containing <code>plugin.json</code> and run this with the Antigravity CLI.
+      </p>
+      <p data-help="grok">Skip installation if Grok already lists the Claude Code plugin.</p>
+      <p data-help="gemini">In your terminal, run the command and review the skills before installing.</p>
+      <p data-help="shared">
+        Run this with Node.js 22+ and review the skills before installing. Other assistants can also
+        read <code>~/.agents/skills/</code>.
+      </p>
+      <div data-commands></div>
+      <p data-help="other">
+        <a data-bundle>Download the ZIP</a> and unzip it. Copy the <span data-count></span> skill folders
+        side by side into <strong data-target></strong>. Keep each <code>SKILL.md</code> in its own folder.
+      </p>
+      <p data-help="other">
+        If your assistant supports Agent Plugins, you can import the <a data-archive>plugin archive</a> instead.
+        See <a href="https://github.com/kimpfajardo/monokim-skills#more-clients">more clients and install paths</a>.
+      </p>
+      <p data-check></p>
+      <p class="requirements">
+        <a data-docs target="_blank" rel="noopener"></a>
+        <span data-proof></span>
+      </p>
+      <details data-help="portable">
+        <summary>Manual setup and updates</summary>
+        <p data-help="zip">
+          Instead of running the command, <a data-bundle>download the ZIP</a> and unzip it.
+          Move the <span data-count></span> skill folders side by side into <code data-folder></code>.
+          Create it if needed. Check for <code data-example></code>, then restart your assistant.
+        </p>
+        <p>Back up your edits before replacing these folders. Keep just one copy of each skill.</p>
+      </details>
+    </template>
   </body>
 </html>

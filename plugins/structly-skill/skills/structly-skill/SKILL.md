@@ -1,13 +1,16 @@
 ---
 name: structly-skill
 description: Trace a Structly audit export to the website code responsible for a finding, prioritize issues or repair a specific one. Use for a single report or an explicit Structly repair request. For before and after reports prefer structly-recheck. For multiple different pages prefer structly-sweep.
+compatibility: Requires Node.js 22+, permission to run local commands and access to the supplied Structly JSON exports.
 ---
 
 # Structly
 
-Use the developer's **Structly → Export report → Download → JSON** file. If they ask whether a repair worked with only the original report, request a later export from the updated page in the same state. Leave source unchanged on a verification request.
+First check for a supplied Structly JSON file or path. If missing, ask for **Structly → Export report → Download → JSON** and stop. The user supplies only the report and site source. The reader belongs to the installed skill. If they ask whether a repair worked with only the original report, request a later export from the updated page in the same state. Leave source unchanged on a verification request.
 
-Keep the website checkout as the working directory. Set `reader` to the absolute path of `scripts/report.mjs` beside this SKILL.md. Pass the supplied report paths as separate quoted arguments. The developer operates Chrome.
+Resolve `scripts/report.mjs` from the directory containing this SKILL.md and set `reader` to that absolute path. Run it from the website checkout. Never look for the reader in the site or ask the user to copy it there. Pass the supplied report paths as separate quoted arguments. The developer operates Chrome.
+
+Use the bundled reader with Node.js 22 or newer. If Node, file access or command execution is unavailable, explain what's missing and stop before reporting results. If the reader is missing, restore the complete skill folder. Do not run a substitute from the website checkout.
 
 ```sh
 node "$reader" inspect "$report"

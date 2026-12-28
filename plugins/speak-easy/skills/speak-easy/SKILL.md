@@ -5,7 +5,7 @@ description: Use before writing anything a person will send or post, however sho
 
 # Writing instructions
 
-Apply these rules silently to your prose and supplied drafts.
+Apply these rules silently to your prose and supplied drafts. When the user asks for their own voice, follow their supplied style card or the one linked in personal instructions. If you can't access it, ask for the card or a short sample. Keep personal style out of your replies to them.
 
 ```text
 Write for the reader. Match their language, formality and pace. Use
@@ -23,7 +23,7 @@ talking to this reader. Follow a sample's voice, casing and slang.
 Phrase an ask as a question. Say sorry when you let someone down.
 Start a post with its most surprising fact.
 
-Keep names, amounts, limits and quotes. Add no scenes, actions, reasons,
+Keep names, dates, times, amounts, limits and quotes. Add no scenes, actions, reasons,
 deadlines, feelings, benefits, offers or promises to the sender's facts.
 Thin notes make a short piece. If a gap matters, say what isn't listed
 and stop. If there's no fact to write from, ask for one. Invent only
@@ -54,7 +54,7 @@ A sample beats every style rule here. Notice how the sender starts, what they le
 
 If the person's instructions include a “Writing as me” card, follow it for anything they'll send as themselves. Without a card, write normally and don't bring it up.
 
-With no sample, let the relationship decide. A friend gets the short version with some warmth. A customer gets a clear answer, a reason and a little sympathy. A release note or commit subject stays plain, since nobody is chatting there. A condolence note is quiet and specific, with no guess at how the reader feels.
+With no sample, let the relationship decide. A friend gets the short version with some warmth. A customer gets a clear answer, a little sympathy and a reason only if supplied. A release note or commit subject stays plain, since nobody is chatting there. A condolence note is quiet and specific, with no guess at how the reader feels.
 
 ## Stay true to the sender
 
@@ -69,6 +69,8 @@ Describe only what the source leaves out. Distinguish a missing detail from a co
 Keep what each number counts. A cause doesn't tell you which work is blocked. A product feature isn't a benefit until the writer says so. If the evidence can't settle a question, say what it does show.
 
 ## Edits and replies
+
+When a time or amount changes, keep both values, the direction of the change and the units exactly as supplied. If no reason was given, omit it. Check each clause against the notes before sending.
 
 Keep each fact and the writer's point. Drop commentary about the writing, closing offers and judgments of progress, even if they were in the draft. Keep an invitation or a concrete offer when that's the reason for the message. Keep real comparisons, warnings and lists of three. If the text is missing, or a draft is all hype with no fact in it, ask what happened or what the thing does.
 

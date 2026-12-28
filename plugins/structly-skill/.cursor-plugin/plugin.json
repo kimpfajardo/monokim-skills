@@ -1,0 +1,10 @@
+{
+  "name": "structly-skill",
+  "description": "Find shared fixes across Structly audits, repair a reported issue in source, and recheck what changed.",
+  "version": "1.1.0",
+  "author": {
+    "name": "monokim"
+  },
+  "license": "MIT",
+  "logo": "skills/structly-skill/assets/icon.png"
+}

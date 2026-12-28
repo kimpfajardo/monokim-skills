@@ -1,0 +1,13 @@
+{
+  "name": "speak-easy",
+  "description": "Write in your voice, check claims and clean up app copy. Add writing guidance to everyday replies in supported clients.",
+  "version": "2.8.0",
+  "author": {
+    "name": "monokim"
+  },
+  "license": "MIT",
+  "logo": "skills/speak-easy/assets/icon.png",
+  "hooks": {
+    "hooks": {}
+  }
+}

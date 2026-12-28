@@ -358,23 +358,16 @@ dialog p a,
   margin-top: 14px;
 }
 .snippet pre {
-  --indent: 2ch;
   border-left: 2px solid #85adff;
   padding-left: 10px;
   font:
     clamp(12px, 2.3vw, 13px) / 1.65 Plex,
     monospace;
   white-space: pre-wrap;
-  text-indent: var(--indent) hanging each-line;
   overflow-wrap: anywhere;
 }
 .snippet code {
   font: inherit;
-}
-.snippet code span {
-  display: inline-block;
-  max-width: calc(100% - var(--indent));
-  text-indent: 0;
 }
 .copy {
   font-size: 13px;
@@ -587,35 +580,65 @@ dialog p a,
 #speak-usage[inert] {
   transform: translateX(20px);
 }
-#structly-ai .snippet {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-}
-#structly-ai pre {
-  grid-column: 1 / -1;
-}
-#structly-ai .copy {
-  grid-area: 1 / 2;
-  margin: 0;
-}
-.tool-picker {
+.client-picker {
   display: flex;
-  gap: 4px;
-  margin-left: -6px;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 660;
+  margin: 18px var(--gutter) 0;
+  position: relative;
 }
-.tool-picker button {
-  min-height: 36px;
-  padding: 0 12px;
-  font-size: 14px;
-  font-weight: 650;
-  color: #c2cce2;
-  border-radius: 30px;
+#structly-ai .client-picker {
+  margin-inline: 0;
 }
-.tool-picker button[aria-pressed="true"] {
+.client-picker select {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  font: inherit;
+  font-size: 16px;
   color: var(--ink);
-  background: #f5f8ff;
+  padding: 10px 32px 10px 14px;
+  border-radius: 14px;
+  border: 1px solid #aabbd9;
+  background: #ffffffa6;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.client-picker select:hover {
+  border-color: #506dba;
+}
+.client-picker::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+.guide-content :is(.local-install, .plugin-install) p {
+  margin-top: 8px;
+}
+.guide-content :is(p, details) {
+  overflow-wrap: anywhere;
+}
+.guide-content details {
+  margin-top: 12px;
+  font-size: 14px;
+}
+.guide-content summary {
+  font-weight: 660;
+  color: #163bb7;
+  cursor: pointer;
+  padding-block: 4px;
+}
+.guide-content a {
+  font-weight: 660;
+  color: #163bb7;
 }
 #structly-extension {
   display: flex;
@@ -687,7 +710,8 @@ dialog p a,
   .guide-heading .app {
     width: 40px;
   }
-  .install-guide .segment {
+  .install-guide .segment,
+  .client-picker {
     margin-top: 13px;
   }
   .guide-content h3 {
@@ -720,10 +744,6 @@ dialog p a,
   }
 }
 @media (max-width: 480px) {
-  #structly-ai .copy {
-    grid-area: auto;
-    justify-self: start;
-  }
   .feature-bubbles li {
     gap: 9px;
     padding: 12px 13px 12px 8px;
@@ -767,6 +787,13 @@ dialog p a,
   .snippet {
     padding-inline: 12px;
   }
+  .client-picker {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .client-picker select {
+    padding-left: 8px;
+  }
   .install-guide {
     --gutter: 14px;
   }
@@ -790,7 +817,7 @@ dialog p a,
   #speak-easy .surface {
     max-height: max(300px, 94dvh - 2px);
   }
-  #speak-easy .segment {
+  #speak-easy .client-picker {
     margin-top: 6px;
   }
   .guide-nav {
@@ -889,6 +916,7 @@ h1 {
   font-size: clamp(19px, 1.52vw, 24px);
   margin-top: 14px;
   letter-spacing: -0.035em;
+  text-wrap: balance;
   font-weight: 530;
   color: #283551;
 }

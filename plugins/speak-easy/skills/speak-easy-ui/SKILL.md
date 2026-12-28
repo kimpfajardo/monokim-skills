@@ -11,6 +11,8 @@ If they asked for a review only, list what you'd change and edit nothing.
 
 If they pasted copy without a project, the whole reply is the clean copy. Skip the passes and the claim check, and leave out any notes on what changed.
 
+When you can't read the project or run its checks, work only from the supplied copy or screenshots. Label unverified claims and describe proposed changes. Never claim to have edited files or tested screens you couldn't access.
+
 ## Work in this order
 
 One read always misses some. Make four passes, each from a different side, and track them in an index file.
@@ -56,7 +58,7 @@ You're done when the word search finds nothing new, every claim is settled and t
 
 When a line goes, its element goes too, along with anything that pointed at it, such as `aria-describedby` or an unused variable. Change every language together. Update tests that expect the old wording and run the project's checks.
 
-If you cleaned a whole app, stop the old habits coming back. A single screen or an app that needed no changes doesn't get this. Add the text below to the file that holds the project's instructions for AI tools, such as `AGENTS.md` or `CLAUDE.md`. Create `AGENTS.md` if there's no such file. Skip this if the file already covers it. End with the names this app uses.
+If you cleaned a whole app, stop the old habits coming back. A single screen or an app that needed no changes doesn't get this. Add the text below to the file that holds the project's instructions for AI tools, such as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` or `QWEN.md`. Create `AGENTS.md` if there's no such file. Skip this if the file already covers it. End with the names this app uses.
 
 ```text
 ## Interface text

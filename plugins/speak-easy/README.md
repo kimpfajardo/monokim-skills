@@ -1,6 +1,6 @@
 # <img src="skills/speak-easy/assets/icon.png" width="40" height="40" align="absmiddle" alt=""> Speak Easy
 
-With the [full plugin](#install-the-skill), your assistant uses Speak Easy for [everyday replies](#use-it-for-everyday-replies). You can also choose one of four skills.
+With the [Codex or Claude Code plugin](#install-the-skill), you can enable Speak Easy for [everyday replies](#use-it-for-everyday-replies). You can also choose one of four skills.
 
 | Skill | Use it to |
 | --- | --- |
@@ -21,17 +21,17 @@ Do this once. In Claude Code, start with `/speak-easy:speak-easy-style`. In Code
 
 > Learn how I write. Here are some messages I sent.
 
-Paste 5 to 10 real ones. You get back a short style card that describes your habits, such as how you start, what you leave lowercase and which phrases you use. Approve it and Speak Easy adds a link to your personal instructions, so every new session knows how you write. You have one card, and it works in all your projects. It uses the card only for things you send as yourself. Replies to you, code and messages from other people stay in a normal tone.
+Paste 5 to 10 real ones. You get back a short style card that describes your habits, such as how you start, what you leave lowercase and which phrases you use. Approve the proposed files to link it to your personal instructions. In clients without local file access, paste the card into your private settings. You have one card, and it works in all your projects. It uses the card only for things you send as yourself. Replies to you, code and messages from other people stay in a normal tone.
 
 - **Change it** by saying “that’s not how I’d say it” about a draft.
 - **See it** with “show my style”.
-- **Remove it** with “forget my style”. Do this before you uninstall, because uninstalling leaves the card and links in place. To remove them by hand, delete `~/.speak-easy` and the section marked `speak-easy style` in `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`.
+- **Remove it** with “forget my style”. Do this before you uninstall, because uninstalling leaves the card and links in place. To remove them by hand, delete `~/.speak-easy` and the section marked `speak-easy style` in each [personal instruction file](skills/speak-easy-style/SKILL.md#link-the-card) you approved. Remove pasted copies separately.
 
 Setup is optional. Speak Easy works without a card.
 
-### In Claude chat or ChatGPT
+### In chat apps
 
-Chat apps can't read the card on your computer, so it goes in your settings. If you already have a card, paste it into Instructions for Claude or ChatGPT’s Custom Instructions. If you don't, paste this into a new chat to make one.
+Chat apps can't read the card on your computer, so it goes in your settings. Paste an existing card into your private instructions in Gemini, Claude or ChatGPT. To make a card, paste this into a new chat.
 
 ````text
 Help me make a style card, so you can write messages the way I do.
@@ -90,7 +90,21 @@ The hooks need a client that supports local plugin hooks and has `sh`, `awk` and
 - In [Codex](https://developers.openai.com/codex/guides/agents-md), append it to `~/.codex/AGENTS.md`.
 - In [Claude Code](https://code.claude.com/docs/en/memory), append it to `~/.claude/CLAUDE.md`.
 
-For one project, add the same block to its instruction file, such as `AGENTS.md` or `CLAUDE.md`. In an app you control, put the block in the system instructions once. Choose one location and keep your other instructions. A pasted copy stays at that version until you replace it.
+For one project, add the same block to its instruction file, such as `AGENTS.md` or `CLAUDE.md`. In an app you control, put the block in the system instructions once. Gemini CLI and Antigravity share `~/.gemini/GEMINI.md`. The [personal instructions table](skills/speak-easy-style/SKILL.md#link-the-card) lists other clients. Choose one location and keep your other instructions. A pasted copy stays at that version until you replace it.
+
+## Install in other assistants
+
+[Choose your client](https://kimpfajardo.github.io/monokim-skills/) for Cursor / Grok Build, Gemini CLI, Antigravity, Copilot CLI, OpenCode, Pi and more. Use one method. If you already installed this plugin, skip the shared folders.
+
+To install into `~/.agents/skills/` with Node.js 22+ and npm, review the skills selected by this command.
+
+```sh
+npx skills@1.12.2 add kimpfajardo/monokim-skills -g -a universal -s "speak-easy*" --copy
+```
+
+Or extract the [skill folders](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.8.0/speak-easy-skills.zip) and put them side by side in your client's skills directory. Check for `speak-easy/SKILL.md`. If your client supports [Agent Plugins](https://agent-plugins.org/specification), it can load the [portable plugin](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.8.0/speak-easy-agent-plugin.zip). Restart the client. These portable installs omit the Claude Code and Codex hooks.
+
+For the Cursor / Grok Build desktop plugin, review the optional `speak-easy-replies` rule under **Customize → Rules**. For everyday replies in another client, [add the writing instructions](#without-hooks).
 
 ## Install the skill
 
@@ -117,6 +131,8 @@ claude plugin install speak-easy@monokim-skills
 Start a new session and [check the hooks](#use-it-for-everyday-replies).
 
 ## Update
+
+For a shared install, back up local edits and rerun the same installation command or replace only this tool’s extracted folders. With a portable plugin, use the client’s plugin manager to replace it with the new archive. Update any pasted writing instructions separately.
 
 Run the commands for your client. In Codex, [review the hooks](#use-it-for-everyday-replies) after updating. Start a new session.
 
@@ -160,8 +176,8 @@ claude plugin install speak-easy@monokim-skills
 
 ## What runs
 
-The full plugin runs [two local commands](hooks/hooks.json). [The session script](hooks/replies.sh) reads the packaged writing block and conversation guidance. The prompt hook prints a fixed reminder. Neither reads the prompt from standard input, opens project files, writes settings, saves drafts or makes network requests. The client downloads the plugin from GitHub and includes the guidance in the model’s context. The hooks guide the assistant before it answers. Check important drafts for unsupported details.
+The Codex and Claude Code plugin runs [two local commands](hooks/hooks.json). [The session script](hooks/replies.sh) reads the packaged writing block and conversation guidance. The prompt hook prints a fixed reminder. Neither reads the prompt from standard input, opens project files, writes settings, saves drafts or makes network requests. The client downloads the plugin from GitHub and includes the guidance in the model’s context. The hooks guide the assistant before it answers. Check important drafts for unsupported details.
 
-Two skills write files. Speak Easy UI edits the text in the project you point it at and adds a short section to its `AGENTS.md` or `CLAUDE.md`. Its checklist and screen-printing script are temporary files outside your project. Speak Easy Style writes only after you approve the list. It saves the card in `~/.speak-easy/style.md`, adds a marked section to your personal instruction files and keeps a backup beside each one. The card holds writing habits and up to three short lines you wrote. It leaves out names, addresses and other private details, and the other messages you paste aren’t saved to the card. Read it before you approve. Your assistant still processes what you paste under its normal data policies.
+Two skills write files. Speak Easy UI edits the text in the project you point it at and adds a short section to its project instructions. Its checklist and screen-printing script are temporary files outside your project. Speak Easy Style writes only after you approve the list. It saves the card in `~/.speak-easy/style.md`, adds a marked section to your personal instruction files and keeps a backup beside each one. The card holds writing habits and up to three short lines you wrote. It leaves out names, addresses and other private details, and the other messages you paste aren’t saved to the card. Read it before you approve. Your assistant still processes what you paste under its normal data policies.
 
 These instructions guide the model. Review important edits for changes to meaning or scope.

@@ -9,7 +9,7 @@ Read the draft as the person who will receive it. Point at the lines that would 
 
 ## What to return
 
-Start with the first list that has something in it. Leave out an empty one.
+Return only sections with actual findings. Omit empty headings and placeholder text.
 
 ```text
 **Not in your notes**
@@ -27,7 +27,7 @@ Quote only the part that's wrong, and list each passage once. The closing line i
 - Nothing was flagged: “Reads fine. Nothing to change.” That is the whole reply.
 - No notes came with the draft: say which facts you couldn't check, such as prices or names, in one sentence. Put it after the line above.
 
-The writer decides what to do next. Give a new version only when they ask for one.
+If any issue appears, never say “Reads fine” or “Nothing to change”. Remove any empty sections before responding. The writer decides what to do next. Give a new version only when they ask for one.
 
 ## Not in your notes
 

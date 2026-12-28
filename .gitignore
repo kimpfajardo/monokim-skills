@@ -11,6 +11,9 @@ dist/
 !/.gitignore
 !/.gitattributes
 !/.claude-plugin/marketplace.json
+!/.cursor-plugin/marketplace.json
+!/plugins/*/.cursor-plugin/plugin.json
+!/plugins/speak-easy/rules/speak-easy-replies.mdc
 !/LICENSE
 !/README.md
 !/plugins/*/README.md
