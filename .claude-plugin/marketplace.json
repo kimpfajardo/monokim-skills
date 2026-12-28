@@ -8,7 +8,7 @@
     {
       "name": "speak-easy",
       "source": "./plugins/speak-easy",
-      "description": "Write natural messages, teach your assistant how you write, check drafts for made-up claims and scripted lines, and clean up the copy inside an app."
+      "description": "Get natural replies on every prompt, draft messages in your voice, check claims and clean up app copy."
     },
     {
       "name": "structly-skill",

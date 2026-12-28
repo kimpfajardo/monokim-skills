@@ -4,7 +4,7 @@ Speak Easy writes what you'd say to the person reading. It apologizes when you b
 
 > fix(exports): prevent duplicate rows in CSV files
 
-The plugin has four skills. Install it once and use the one you need.
+With the [full plugin](#install-the-skill), your assistant uses Speak Easy for [everyday replies](#use-it-for-everyday-replies). You can also choose one of four skills.
 
 | Skill | Use it to |
 | --- | --- |
@@ -61,7 +61,7 @@ Paste 5 to 10 real ones. You get back a short style card that describes your hab
 - **See it** with “show my style”.
 - **Remove it** with “forget my style”. Do this before you uninstall, because uninstalling leaves the card and links in place. To remove them by hand, delete `~/.speak-easy` and the section marked `speak-easy style` in `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`.
 
-Setup is optional. Without a card, Speak Easy works as before.
+Setup is optional. Speak Easy works without a card.
 
 ### In Claude chat or ChatGPT
 
@@ -143,7 +143,28 @@ After cleaning a whole app, it adds four lines about interface text to your `AGE
 
 ## Use it for everyday replies
 
-[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
+Install or [update](#update) the full plugin once. Ask a question without naming a skill, then follow up as usual.
+
+> **You** — Write the final reply after renaming Reports to Activity. All 34 tests passed.
+>
+> **Assistant** — The Reports tab is now called Activity.
+>
+> **You** — How many tests passed?
+>
+> **Assistant** — All 34 passed.
+
+The plugin gives your assistant the [writing instructions](skills/speak-easy/SKILL.md#writing-instructions) when a session starts, resumes or compacts. Each prompt adds a short reminder to answer directly, skip guesses and keep the requested format. This covers questions, progress updates, replies and drafts. Your personal style card still applies only to drafts you’ll send as yourself.
+
+- **[Codex](https://developers.openai.com/codex/hooks/)** — Open `/hooks` in the CLI or **Settings > Hooks** in the desktop app. Review and trust Speak Easy’s `SessionStart` and `UserPromptSubmit` hooks, then start a fresh chat. Check here again after updates. You can disable both here and keep the four skills.
+- **[Claude Code](https://code.claude.com/docs/en/hooks)** — Start a new session with the plugin enabled. Check `/hooks` for both events. To turn the plugin off, run `claude plugin disable speak-easy@monokim-skills` and start a fresh chat.
+
+The hooks need a client that supports local plugin hooks and has `sh`, `awk` and `cat` on its path. If you already pasted the writing block, you can remove that copy once both hooks work. Keep any style card links.
+
+### Without hooks
+
+The individual skill ZIPs contain no hooks. Use them to call a skill on demand. For automatic replies in ChatGPT or another client without plugin hooks, use the text below.
+
+[Copy the text block](skills/speak-easy/SKILL.md#writing-instructions) or [download speak-easy.txt](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.6.0/speak-easy.txt). Paste it into your assistant’s custom instructions to make it your default. For a single chat, paste it before your request.
 
 - In [ChatGPT](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions), use Custom Instructions.
 - In [Codex](https://developers.openai.com/codex/guides/agents-md), append it to `~/.codex/AGENTS.md`.
@@ -153,13 +174,11 @@ For one project, add the same block to its instruction file, such as `AGENTS.md`
 
 ## Install the skill
 
-Use this option to draft a message, write product copy or edit existing prose. The writing skill includes the same instructions and a few editing examples. Your assistant decides when to load each skill.
+For a particular task, select Speak Easy in Codex or start your Claude Code prompt with `/speak-easy:speak-easy`. The full writing skill includes editing examples beyond the everyday rules.
 
-With many skills installed, an assistant may see only the name and miss a matching request. For a particular task, select Speak Easy in Codex or start your Claude Code prompt with `/speak-easy:speak-easy`. For everyday use, [paste the text block](skills/speak-easy/SKILL.md#writing-instructions) into your instructions. Replace any earlier copy to get the new rules.
+**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.6.0/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. Each skill has its own ZIP, so add [speak-easy-style.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.6.0/speak-easy-style.zip), [speak-easy-check.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.6.0/speak-easy-check.zip) and [speak-easy-ui.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.6.0/speak-easy-ui.zip) if you want them. For a folder-based client, copy the folders you want from [`skills/`](skills/) into its skills directory.
 
-**[Download speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.zip)** for [Claude’s custom skill uploader](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) or another client that accepts a zipped Agent Skill. Each skill has its own ZIP, so add [speak-easy-style.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy-style.zip), [speak-easy-check.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy-check.zip) and [speak-easy-ui.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy-ui.zip) if you want them. For a folder-based client, copy the folders you want from [`skills/`](skills/) into its skills directory.
-
-For a CLI install, use a version of your client with plugin support. Run the commands below in a terminal and start a new session.
+For all four skills and the reply hooks, run the commands for your client in a terminal.
 
 **Codex**
 
@@ -168,7 +187,7 @@ codex plugin marketplace add kimpfajardo/monokim-skills
 codex plugin add speak-easy@monokim-skills
 ```
 
-Type `$` and select Speak Easy. Try `Rewrite the last reply so it sounds more natural.`
+Open `/hooks` or **Settings > Hooks** and [review both hooks](#use-it-for-everyday-replies). Start a new chat.
 
 **Claude Code**
 
@@ -177,11 +196,11 @@ claude plugin marketplace add kimpfajardo/monokim-skills
 claude plugin install speak-easy@monokim-skills
 ```
 
-Try `/speak-easy:speak-easy Explain why the invite failed. It expired at noon.`
+Start a new session and try the [everyday example](#use-it-for-everyday-replies).
 
 ## Update
 
-Third-party plugins don’t update on their own by default. Run the commands for your client and start a new session.
+Run the commands for your client. In Codex, [review the hooks](#use-it-for-everyday-replies) after updating. Start a new session.
 
 **Codex**
 
@@ -201,7 +220,7 @@ If you pasted the instructions or uploaded the ZIP, replace your copy with the n
 
 ## Switch from Plainspoken
 
-Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.zip).
+Replace your previous pasted instructions with the [current text](skills/speak-easy/SKILL.md#writing-instructions). If you uploaded a ZIP, replace the old skill with [speak-easy.zip](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.6.0/speak-easy.zip).
 
 For a previous CLI install, run the commands for your client and start a new session. Update saved prompts that mention the old skill name.
 
@@ -223,7 +242,7 @@ claude plugin install speak-easy@monokim-skills
 
 ## What runs
 
-Speak Easy runs no hooks and makes no network requests. Your client downloads the package from GitHub and stores its settings and installed files locally for CLI installs. It doesn’t save your drafts.
+The full plugin runs [two local commands](hooks/hooks.json). [The session script](hooks/replies.sh) reads the packaged writing block. The prompt hook prints a fixed reminder. Neither reads the prompt from standard input, opens project files, writes settings, saves drafts or makes network requests. The client downloads the plugin from GitHub and includes the guidance in the model’s context. The hooks can guide a reply, but they can’t check or rewrite it after generation.
 
 Two skills write files. Speak Easy UI edits the text in the project you point it at and adds a short section to its `AGENTS.md` or `CLAUDE.md`. Its checklist and screen-printing script are temporary files outside your project. Speak Easy Style writes only after you approve the list. It saves the card in `~/.speak-easy/style.md`, adds a marked section to your personal instruction files and keeps a backup beside each one. The card holds writing habits and up to three short lines you wrote. It leaves out names, addresses and other private details, and the other messages you paste aren’t saved to the card. Read it before you approve. Your assistant still processes what you paste under its normal data policies.
 

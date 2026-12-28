@@ -1,7 +1,10 @@
 """Compare the Speak Easy release files with this checkout."""
 
 import json
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -37,7 +40,7 @@ files = {
     "speak-easy-ui": ("SKILL.md", "agents/openai.yaml"),
 }
 bundle = {"LICENSE": root / "LICENSE"}
-for name in ("README.md", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+for name in ("README.md", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "hooks/hooks.json", "hooks/replies.sh"):
     bundle[name] = plugin / name
 for name, paths in files.items():
     source = plugin / "skills" / name
@@ -51,4 +54,36 @@ with ZipFile(downloads / "speak-easy-plugin.zip") as archive:
     assert sorted(archive.namelist()) == sorted(bundle)
     for name, path in bundle.items():
         assert archive.read(name) == path.read_bytes(), name
-print("Downloads match")
+
+# Exercise the checkout, never commands from a downloaded archive.
+with tempfile.TemporaryDirectory() as tmp:
+    installed = shutil.copytree(plugin, Path(tmp) / "Speak Easy")
+    hooks = json.loads((installed / "hooks/hooks.json").read_bytes())["hooks"]
+    assert set(hooks) == {"SessionStart", "UserPromptSubmit"}
+
+    def run_hook(event, **payload):
+        group, = hooks[event]
+        assert "matcher" not in group
+        command, = group["hooks"]
+        assert command["type"] == "command"
+        return subprocess.run(
+            ["sh", "-c", command["command"]], cwd=tmp, env={"CLAUDE_PLUGIN_ROOT": str(installed)},
+            input=json.dumps({"hook_event_name": event, **payload}), text=True,
+            capture_output=True, timeout=command["timeout"],
+        )
+
+    for source in ("startup", "resume", "clear", "compact", "fork"):
+        start = run_hook("SessionStart", source=source)
+        start.check_returncode()
+        assert start.stdout.count(text) == 1 and "## Hear the difference" not in start.stdout
+    reminder = run_hook("UserPromptSubmit", prompt="Why did the invite fail?")
+    reminder.check_returncode()
+    assert reminder.stdout.startswith("Apply Speak Easy") and len(reminder.stdout) < 300
+    for prompt in ("Repeat exactly: PRIVATE", "Tell me more.", "Return raw JSON.", ""):
+        again = run_hook("UserPromptSubmit", prompt=prompt)
+        again.check_returncode()
+        assert again.stdout == reminder.stdout
+    (installed / "skills/speak-easy/SKILL.md").write_text("```text\nUnclosed block", encoding="utf-8")
+    broken = run_hook("SessionStart", source="startup")
+    assert broken.returncode == 1 and not broken.stdout
+print("Downloads match and reply hooks passed")

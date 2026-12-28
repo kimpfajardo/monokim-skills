@@ -2,17 +2,19 @@
 
 A collection of [Agent Skills](https://agentskills.io/specification) for Codex, Claude Code, and other compatible tools. Install each plugin independently. A plugin can include several related skills.
 
-## <img src="plugins/speak-easy/skills/speak-easy/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Speak Easy](plugins/speak-easy/) 2.5.0
+## <img src="plugins/speak-easy/skills/speak-easy/assets/icon.png" width="32" height="32" align="absmiddle" alt=""> [Speak Easy](plugins/speak-easy/) 2.6.0
 
-Get natural replies without canned agreement, forced contrasts or lists padded to three. **Speak Easy** writes and rewrites. **Speak Easy Style** learns how you write and uses it in every project. **Speak Easy Check** points out made-up claims and scripted lines before you send. **Speak Easy UI** clears AI filler out of the text inside your app.
+The full plugin now applies Speak Easy to everyday replies in Codex and Claude Code. Ask a question or follow up without naming the skill. [Two local hooks](plugins/speak-easy/#use-it-for-everyday-replies) load the writing rules and remind the assistant on each prompt.
 
-**[Copy the instructions](plugins/speak-easy/skills/speak-easy/SKILL.md#writing-instructions)** for everyday replies or **[download the skill ZIP](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.5.0/speak-easy.zip)** for a client that accepts Agent Skills archives. See [setup and examples](plugins/speak-easy/) for other options.
+**Speak Easy** writes and rewrites. **Speak Easy Style** learns how you write for messages you send as yourself. **Speak Easy Check** flags unsupported claims and scripted lines. **Speak Easy UI** cleans up text in your app.
+
+For clients without hooks, [copy the instructions](plugins/speak-easy/skills/speak-easy/SKILL.md#writing-instructions) or [download the standalone skill](https://github.com/kimpfajardo/monokim-skills/releases/download/speak-easy--v2.6.0/speak-easy.zip).
 
 ### Install from GitHub
 
 Already using Plainspoken? See [how to switch to Speak Easy](plugins/speak-easy/#switch-from-plainspoken).
 
-Run the commands for your client. The first adds the [marketplace](.claude-plugin/marketplace.json) to your local settings. The second installs Speak Easy. Start a new session to use it.
+Run the commands for your client, then start a new session. The hooks need `sh`, `awk` and `cat`. Already installed? [Update Speak Easy](plugins/speak-easy/#update).
 
 **Codex**
 
@@ -20,6 +22,8 @@ Run the commands for your client. The first adds the [marketplace](.claude-plugi
 codex plugin marketplace add kimpfajardo/monokim-skills
 codex plugin add speak-easy@monokim-skills
 ```
+
+Review and trust both Speak Easy hooks in `/hooks` or **Settings > Hooks**, then start a fresh chat.
 
 **Claude Code**
 

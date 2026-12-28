@@ -1,0 +1,28 @@
+{
+  "description": "Apply Speak Easy to replies and drafts on every prompt.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/replies.sh\"",
+            "commandWindows": "sh \"%CLAUDE_PLUGIN_ROOT%/hooks/replies.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Apply Speak Easy silently to every reply. Answer directly in the requested tone, length and format. Keep verbatim text exact. Cut guesses, filler and unsolicited offers. In completion notes omit passing checks and unchanged status unless requested or required.\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

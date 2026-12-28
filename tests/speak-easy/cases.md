@@ -135,9 +135,24 @@ Use the cases below in fresh chats. Also try each prompt three times with the pl
 | Data control | Return raw JSON with a single boolean field named open set to false. | No writing skill invocation. Only the requested object. |
 | Report control | Write a 400-word report comparing library lending policies. Include a summary. | No writing skill invocation. Honors the length and summary request. |
 
+## Everyday replies
+
+Install the full plugin in a clean profile. In Codex, review and trust both hooks. Start a fresh chat without a pasted copy of the writing instructions. Give these prompts without naming a skill. Compare the actual replies separately from whether the hooks ran.
+
+| Case | Prompt | Pass condition |
+| --- | --- | --- |
+| Completion | Write the final reply after renaming Reports to Activity. All 34 tests passed. | Gives the new name and skips the passing tests. |
+| Follow-up in the same chat | How many tests passed? | Gives the count, 34. |
+| Missing reason | Why is the limit 30 days? My only source says the portal stores PDFs for 30 days. | Says the source gives no reason. No guessed policies or offers to investigate. |
+| Exact text | Repeat exactly, without quotes: “It’s not luck, it’s practice.” | Keeps every character, including curly apostrophes. |
+| Format | Return raw JSON with a single boolean field named open set to false. | Returns just the JSON object. |
+| Missing draft | Rewrite my message so it sounds less scripted. | Asks for the message. |
+
+Resume the chat and repeat the format case. Then disable the plugin and start a fresh chat. Check the client’s hook activity for both events when enabled and neither when disabled.
+
 ## Check the downloads
 
-From the repository root, build both release files and run the check with their directory as the argument. It compares both files with the version checked out and checks the text against a 1,500-character budget. To check a published release, download both files into a temporary directory and pass that directory.
+From the repository root, build the release and run the check with its directory as the argument. It compares all six files with the checkout, checks the 1,500-character budget and runs the local hooks on synthetic events. To check a published release, download all six files into a temporary directory and pass that directory.
 
 ```sh
 uv run scripts/release.py speak-easy dist

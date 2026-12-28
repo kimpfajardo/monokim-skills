@@ -1,7 +1,7 @@
 {
   "name": "speak-easy",
-  "description": "Write natural messages, teach your assistant how you write, check drafts for made-up claims and scripted lines, and clean up the copy inside an app.",
-  "version": "2.5.0",
+  "description": "Get natural replies on every prompt, draft messages in your voice, check claims and clean up app copy.",
+  "version": "2.6.0",
   "icon": "./skills/speak-easy/assets/icon.png",
   "author": {
     "name": "monokim"
