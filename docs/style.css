@@ -617,11 +617,6 @@ dialog p a,
   color: var(--ink);
   background: #f5f8ff;
 }
-#structly-skill:has(#extension-switch[aria-pressed="true"]) .surface {
-  background:
-    linear-gradient(#f3f6ff 9%, #eef4ffbf 30%, #e4eaff17 85%),
-    url("assets/dawn.webp") center / cover;
-}
 #structly-extension {
   display: flex;
   flex-direction: column;
