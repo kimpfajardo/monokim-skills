@@ -620,6 +620,51 @@ dialog p a,
   transform: translateY(-2px) rotate(45deg);
   pointer-events: none;
 }
+/* Earlier WebKit builds misplace anchored menus in dialogs on scrolled pages. */
+@supports (appearance: base-select) and (position-try-order: most-block-size) and
+  (max-block-size: calc-size(stretch, size)) {
+  .client-picker select,
+  .client-picker select::picker(select) {
+    appearance: base-select;
+  }
+  .client-picker select::picker-icon {
+    display: none;
+  }
+  .client-picker select::picker(select) {
+    position-area: block-end;
+    position-try-fallbacks: flip-block;
+    position-try-order: most-block-size;
+    inline-size: anchor-size(self-inline);
+    block-size: min(20rem, 50dvh);
+    max-block-size: calc-size(stretch, size);
+    margin-block: 8px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: 5px;
+    border: 1px solid #aabbd9;
+    border-radius: 14px;
+    background: #f8faff;
+    color: var(--ink);
+    box-shadow: 0 10px 30px #10172d26;
+  }
+  .client-picker option {
+    padding: 9px 10px;
+    border-radius: 9px;
+    font-weight: 550;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .client-picker option:checked {
+    background: #e2ebff;
+    color: #1439ba;
+  }
+  .client-picker option:is(:hover, :focus-visible) {
+    background: #1439ba;
+    color: white;
+    outline-offset: -3px;
+  }
+}
 .guide-content :is(.local-install, .plugin-install) p {
   margin-top: 8px;
 }
