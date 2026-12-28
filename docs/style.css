@@ -336,22 +336,45 @@ dialog p a,
   font-size: 14px;
   font-weight: 670;
 }
+:not(pre) > code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.06em 0.4em;
+  border: 1px solid #b5c8f5;
+  border-radius: 5px;
+  background: #e0eaff;
+  color: #143aa3;
+  font:
+    13px/1.3 Plex,
+    monospace;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
 .snippet {
-  padding: 18px;
+  padding: 15px 16px;
   background: #111727;
   color: #eaf1ff;
   border-radius: 17px;
   margin-top: 14px;
 }
 .snippet pre {
+  --indent: 2ch;
+  border-left: 2px solid #85adff;
+  padding-left: 10px;
   font:
-    13px/1.65 Plex,
+    clamp(12px, 2.3vw, 13px) / 1.65 Plex,
     monospace;
   white-space: pre-wrap;
+  text-indent: var(--indent) hanging each-line;
   overflow-wrap: anywhere;
 }
 .snippet code {
   font: inherit;
+}
+.snippet code span {
+  display: inline-block;
+  max-width: calc(100% - var(--indent));
+  text-indent: 0;
 }
 .copy {
   font-size: 13px;
@@ -440,19 +463,12 @@ dialog p a,
 }
 .guide-content .snippet {
   margin-top: 12px;
-  padding: 15px 16px;
-}
-.guide-content pre {
-  font-size: clamp(12px, 2.3vw, 13px);
 }
 .guide-content .copy {
   margin-top: 9px;
 }
-.guide-content code,
 .guide-content kbd {
   font-family: Plex, monospace;
-}
-.guide-content kbd {
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 1px 5px;
@@ -475,11 +491,6 @@ dialog p a,
   text-wrap: pretty;
 }
 .skill-list code {
-  color: #173fba;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
-  overflow-wrap: anywhere;
   user-select: all;
 }
 .guide-nav {
@@ -540,6 +551,12 @@ dialog p a,
   }
 }
 @media (max-width: 365px) {
+  #structly-skill .surface {
+    padding-inline: 14px;
+  }
+  .snippet {
+    padding-inline: 12px;
+  }
   #speak-easy {
     --gutter: 14px;
   }

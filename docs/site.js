@@ -51,6 +51,12 @@ function bindSwitch(group, update) {
   update(group.querySelector('[aria-pressed="true"]'));
 }
 
+function commandArgument(value) {
+  const span = document.createElement("span");
+  span.textContent = value;
+  return span;
+}
+
 for (const snippet of document.querySelectorAll(".snippet")) {
   const dialog = snippet.closest("dialog");
   const text = snippet.querySelector("code");
@@ -64,10 +70,12 @@ for (const snippet of document.querySelectorAll(".snippet")) {
   bindSwitch(dialog.querySelector(".segment"), (button) => {
     const tool = button.dataset.tool;
     const action = tool === "codex" ? "add" : "install";
-    text.textContent = [
-      `${tool} plugin marketplace add kimpfajardo/monokim-skills`,
-      `${tool} plugin ${action} ${dialog.id}@monokim-skills`,
-    ].join("\n");
+    text.replaceChildren(
+      `${tool} plugin marketplace add `,
+      commandArgument("kimpfajardo/monokim-skills"),
+      `\n${tool} plugin ${action} `,
+      commandArgument(`${dialog.id}@monokim-skills`),
+    );
     for (const help of dialog.querySelectorAll("[data-help]")) help.hidden = help.dataset.help !== tool;
     dialog.querySelector(".guide-content")?.scrollTo(0, 0);
     reset();
