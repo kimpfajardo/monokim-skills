@@ -4,3 +4,21 @@ __pycache__/
 dist/
 .env
 .env.*
+
+# Only distribution files belong in this repository.
+*
+!*/
+!/.gitignore
+!/.gitattributes
+!/.claude-plugin/marketplace.json
+!/LICENSE
+!/README.md
+!/plugins/*/README.md
+!/plugins/*/.claude-plugin/plugin.json
+!/plugins/*/.codex-plugin/plugin.json
+!/plugins/*/hooks/hooks.json
+!/plugins/*/hooks/replies.sh
+!/plugins/*/skills/*/SKILL.md
+!/plugins/*/skills/*/agents/openai.yaml
+!/plugins/*/skills/*/assets/icon.png
+!/plugins/structly-skill/skills/structly-skill/scripts/report.mjs

@@ -9,14 +9,7 @@ The words in an app are for the person using it. An AI-built app often talks to 
 
 If they asked for a review only, list what you'd change and edit nothing.
 
-If they pasted copy without a project, the whole reply is the clean copy. Skip the passes and the claim check, and leave out any notes on what changed. “Welcome to Your Invoicing Haven! Here you can manage all your invoices. Rated 4.9 by 300 studios. Button: Let's get you paid. Free for up to 5 clients.” gets this reply.
-
-```text
-Invoices
-Rated 4.9 by 300 studios
-Button: New invoice
-Free for up to 5 clients
-```
+If they pasted copy without a project, the whole reply is the clean copy. Skip the passes and the claim check, and leave out any notes on what changed.
 
 ## Work in this order
 
@@ -33,16 +26,16 @@ List the project's files and read the brief. Then write two temporary files outs
 **The index** tracks what's done.
 
 ```text
-Files:   [ ] layout  [ ] invoices  [ ] settings  [ ] reminder email
-Words:   [ ] focused  [ ] freelancers  [ ] SQLite  [ ] fake  [ ] welcome
-Claims:  [ ] backed up hourly (server)  [ ] rated 4.9 stars (no source)  [ ] 90 days (code ok)
-Names:   [ ] client, customer, contact  [ ] delete, bin
-Screens: [ ] invoices  [ ] invoices, empty  [ ] settings
+Files:   [ ] source locations
+Words:   [ ] terms to check
+Claims:  [ ] claim and supporting evidence
+Names:   [ ] competing terms for each concept
+Screens: [ ] pages and states
 Kept:
 ```
 
 - **Files** are all the places that can put words in front of someone. Include the layout, navigation, footer, page metadata, app manifest, error lists, component defaults, emails, notifications and every translation.
-- **Words** come from the brief, meaning how the app was described in the chat, README, project instructions or product docs. Take its adjectives, complaints, audience, technical choices and corrections. “Build a focused, no-nonsense invoicing app for freelancers who hate accounting software. Use SQLite. Stop showing fake clients” gives focused, no-nonsense, freelancers, accounting software, SQLite and fake. With no brief, use any adjective or audience that turns up on several screens. Add filler such as welcome, simply, easily, just, seamless, oops, let's and journey.
+- **Words** come from the brief, meaning how the app was described in the chat, README, project instructions or product docs. Take its adjectives, complaints, audience, technical choices and corrections. With no brief, use any adjective or audience that turns up on several screens. Add filler such as welcome, simply, easily, just, seamless, oops, let's and journey.
 - **Claims** are anything the app could get wrong, such as a number, a time, a guarantee, a feature or a review. Note what backs each one.
 - **Names** are things that go by more than one word.
 
@@ -76,34 +69,13 @@ If you cleaned a whole app, stop the old habits coming back. A single screen or 
 
 Last, delete the index and the print script and forget them. Then reply. The diff shows the edits, so keep the reply this short. Say where you cleaned and where the rule went, then list what the owner has to do.
 
-```text
-Cleaned the text on every screen, in the reminder email and in both languages. New text now has a rule in `AGENTS.md`.
-
-**Needs you**
-- Put these back if they're real: the 4.9 star rating and the quote from Priya N.
-- Confirm the limit is 8 clients. The text said 10, but the code stops at 8.
-- Check on the server that invoices are backed up hourly.
-- Send me the company name for the footer.
-- Ask a German speaker to check the reminder email.
-```
-
-Every line is a job for the owner and starts with its verb. Group similar ones. A failed check or a pass you couldn't finish gets a line too. What you kept, renamed or tidied isn't a job, so it stays out. With nothing to do, leave out “Needs you”.
+Group any remaining tasks under **Needs you**. Every line is a job for the owner and starts with its verb. Group similar ones. A failed check or a pass you couldn't finish gets a line too. What you kept, renamed or tidied isn't a job, so it stays out. With nothing to do, leave out “Needs you”.
 
 ## Cut copy about the app
 
 Read each line as someone who came to get something done and never saw the brief. If it doesn't help them do it, it goes.
 
-| The line repeats | Example | Put there instead |
-| --- | --- | --- |
-| The brief | “Your focused invoicing workspace” | “Invoices” |
-| The audience | “Built for freelancers like you” | Nothing |
-| The reason for a design | “We kept this page short on purpose” | Nothing |
-| What it isn't | “No bloat. Not another accounting tool.” | Nothing |
-| A correction the maker asked for | “Your actual clients, no sample data” | “Clients” |
-| How it was built | “Stored in SQLite, so there's no cloud” | What it means for them. “Saved on this computer only.” |
-| The screen itself | “Here you can view all of your invoices” | Nothing |
-
-This covers tab titles, link previews and app descriptions too. Those say what the app does. “Send invoices and track who has paid.”
+Remove copy that repeats the brief, audience, requested design choices, excluded features, revisions or obvious screen content. Keep the name of the page or object where needed. Explain implementation details only through the direct consequences for the user. Apply this to tab titles, link previews and app descriptions too.
 
 ## Say less
 

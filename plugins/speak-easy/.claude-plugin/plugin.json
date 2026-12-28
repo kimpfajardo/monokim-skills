@@ -1,7 +1,7 @@
 {
   "name": "speak-easy",
   "description": "Get natural replies on every prompt, draft messages in your voice, check claims and clean up app copy.",
-  "version": "2.7.0",
+  "version": "2.7.1",
   "icon": "./skills/speak-easy/assets/icon.png",
   "author": {
     "name": "monokim"
