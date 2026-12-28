@@ -268,7 +268,13 @@
       <div class="surface">
         <div class="guide-heading">
           <span class="app"><img alt="" width="48" height="48" src="assets/speak-easy.png" /></span>
-          <h2 id="speak-easy-title" tabindex="-1">Install Speak Easy</h2>
+          <h2 id="speak-easy-title" tabindex="-1">
+            <span class="guide-verb">
+              <span data-screen="setup">Install</span>
+              <span data-screen="usage" inert>Using</span>
+            </span>
+            Speak Easy
+          </h2>
           <button class="close round" aria-label="Close" autofocus>
             <svg
               aria-hidden="true"
@@ -289,8 +295,14 @@
           <button aria-pressed="true" data-tool="codex">Codex</button
           ><button aria-pressed="false" data-tool="claude">Claude Code</button>
         </div>
-        <div class="guide-content" role="region" aria-labelledby="speak-easy-title" tabindex="0">
-          <div id="speak-setup">
+        <div class="guide-panels">
+          <section
+            id="speak-setup"
+            class="guide-content"
+            data-screen="setup"
+            aria-labelledby="speak-easy-title"
+            tabindex="0"
+          >
             <p>
               Speak Easy helps you write in your own voice. Turn on reply hooks to apply its writing
               guidance automatically in every chat.
@@ -329,8 +341,15 @@
             <p class="requirements">
               The hooks need <code>sh</code>, <code>awk</code> and <code>cat</code> on your system.
             </p>
-          </div>
-          <div id="speak-usage" hidden>
+          </section>
+          <section
+            id="speak-usage"
+            class="guide-content"
+            data-screen="usage"
+            aria-labelledby="speak-easy-title"
+            tabindex="0"
+            inert
+          >
             <p data-help="codex">
               In Codex, type <kbd>$</kbd>, pick a skill and add your instructions to the same message.
             </p>
@@ -363,24 +382,30 @@
                 </dd>
               </div>
             </dl>
-          </div>
+          </section>
         </div>
         <div class="guide-nav">
           <button class="cta" aria-controls="speak-setup speak-usage">
-            <span>How to use Speak Easy</span>
-            <svg
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 12h16m-7-7 7 7-7 7" />
-            </svg>
+            <span data-screen="setup">
+              How to use Speak Easy
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+                <path
+                  id="guide-arrow"
+                  d="M4 12h16m-7-7 7 7-7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span data-screen="usage" inert>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+                <use href="#guide-arrow" />
+              </svg>
+              Back to installation
+            </span>
           </button>
         </div>
       </div>
@@ -412,7 +437,7 @@
             Chrome extension
           </button>
         </div>
-        <div class="structly-panels">
+        <div class="guide-panels">
           <section id="structly-ai" class="guide-content" aria-labelledby="skill-switch" tabindex="0">
             <p>
               Use the AI skill to trace a finding to your code, find fixes shared across pages or compare two

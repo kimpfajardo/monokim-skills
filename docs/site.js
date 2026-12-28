@@ -20,7 +20,7 @@ if (typeof HTMLDialogElement !== "undefined") {
       if (current) current.close();
       else opener = control;
       const dialog = document.getElementById(control.dataset.open);
-      if (dialog === speak) showUsage(false);
+      if (dialog === speak) showGuide("setup");
       if (dialog === structly) select("#skill-switch").click();
       dialog.showModal();
     };
@@ -78,7 +78,7 @@ for (const snippet of document.querySelectorAll(".snippet")) {
       commandArgument(`${dialog.id}@monokim-skills`),
     );
     for (const help of dialog.querySelectorAll("[data-help]")) help.hidden = help.dataset.help !== tool;
-    dialog.querySelector(".guide-content")?.scrollTo(0, 0);
+    dialog.querySelector(".guide-content:not([inert])").scrollTop = 0;
     reset();
   });
   copy.onclick = async () => {
@@ -100,17 +100,17 @@ for (const snippet of document.querySelectorAll(".snippet")) {
 
 const speak = select("#speak-easy");
 const guideButton = speak.querySelector(".guide-nav button");
-function showUsage(usage) {
-  const heading = select("#speak-easy-title");
-  select("#speak-setup").hidden = usage;
-  select("#speak-usage").hidden = !usage;
-  heading.textContent = usage ? "Using Speak Easy" : "Install Speak Easy";
-  guideButton.querySelector("span").textContent = usage ? "Back to installation" : "How to use Speak Easy";
-  speak.querySelector(".guide-content").scrollTop = 0;
+function showGuide(screen) {
+  for (const part of speak.querySelectorAll("[data-screen]")) {
+    const inactive = part.dataset.screen !== screen;
+    part.toggleAttribute("inert", inactive);
+    part.setAttribute("aria-hidden", String(inactive));
+  }
+  speak.querySelector(".guide-content:not([inert])").scrollTop = 0;
   speak.scrollTop = 0;
-  if (speak.open) heading.focus({ preventScroll: true });
+  if (speak.open) select("#speak-easy-title").focus({ preventScroll: true });
 }
-guideButton.onclick = () => showUsage(select("#speak-usage").hidden);
+guideButton.onclick = () => showGuide(select("#speak-usage").hasAttribute("inert") ? "usage" : "setup");
 
 const structly = select("#structly-skill");
 bindSwitch(structly.querySelector(".segment"), (button) => {
