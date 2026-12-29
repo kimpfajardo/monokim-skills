@@ -924,13 +924,41 @@ dialog p a,
   z-index: -1;
   background: linear-gradient(#091543c9, #34307f78 52%, #101c509c);
 }
-.flock {
+.flock,
+.stars {
   position: absolute;
   z-index: -1;
   right: 13vw;
   top: 26%;
   width: min(9vw, 164px);
   fill: #364465ad;
+  pointer-events: none;
+}
+.stars,
+.night .flock {
+  display: none;
+}
+.night .stars {
+  display: block;
+  fill: #f5f9ff;
+  filter: drop-shadow(0 0 3px #bcd8ff);
+}
+.stars use {
+  animation: shimmer 3.8s ease-in-out infinite;
+}
+.stars use:nth-of-type(2) {
+  animation-delay: -1.3s;
+}
+.stars use:nth-of-type(3) {
+  animation-delay: -2.6s;
+}
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 .git {
   background: #ffffff3b;
@@ -1071,9 +1099,6 @@ footer a:hover strong {
 .night .shade {
   opacity: 1;
 }
-.night .flock {
-  fill: #fff9;
-}
 .night .headline,
 .night .headline p,
 .night header {
@@ -1129,6 +1154,9 @@ footer a:hover strong {
   }
 }
 @media (max-width: 800px) {
+  .stars {
+    right: 11%;
+  }
   .cards {
     gap: 14px;
   }
@@ -1147,7 +1175,8 @@ footer a:hover strong {
   .landscape {
     background-size: auto 100%;
   }
-  .flock {
+  .flock,
+  .stars {
     width: 65px;
     top: 25%;
     right: 5%;
@@ -1209,6 +1238,12 @@ footer a:hover strong {
   }
   footer {
     padding-bottom: 24px;
+  }
+}
+@media (max-width: 560px) {
+  .stars {
+    top: 9%;
+    width: min(65px, 20vw);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
